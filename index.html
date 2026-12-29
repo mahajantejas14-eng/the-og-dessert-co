@@ -2464,21 +2464,32 @@
     }
 
     function renderBrandAssets() {
-      document.getElementById('nav-logo').innerHTML = renderSmartImageHTML('images/logo.png', 'The OG Dessert Co Logo', 'logo', '', 'w-full h-full object-cover', true);
-      document.getElementById('footer-logo').innerHTML = renderSmartImageHTML('images/logo.png', 'The OG Dessert Co Logo', 'logo', '', 'w-full h-full object-cover', true);
-      document.getElementById('hero-spread-container').innerHTML = renderSmartImageHTML('images/hero-spread.png', 'The OG Dessert Co Signature Spread', 'hero', '', 'w-full h-full object-cover', true);
+  document.getElementById('nav-logo').innerHTML = renderSmartImageHTML('images/logo.png', 'The OG Dessert Co Logo', 'logo', '', 'w-full h-full object-cover', true);
+  document.getElementById('footer-logo').innerHTML = renderSmartImageHTML('images/logo.png', 'The OG Dessert Co Logo', 'logo', '', 'w-full h-full object-cover', true);
 
-      const footerWa = document.getElementById('footer-whatsapp-link');
-      if (footerWa && CONFIG.whatsappNumber) footerWa.href = `https://wa.me/${CONFIG.whatsappNumber}`;
+  const heroContainer = document.getElementById('hero-spread-container');
+  heroContainer.classList.remove('img-shimmer');
+  heroContainer.innerHTML = `
+    <div class="w-full h-full bg-gradient-to-br from-deep-sage via-[#4E614D] to-sage flex flex-col items-center justify-center p-6 text-center relative">
+      <div class="w-24 h-24 sm:w-28 sm:h-28 mb-3 rounded-full overflow-hidden border-2 border-gold/65 shadow-luxury bg-ivory p-0.5">
+        ${renderSmartImageHTML('images/logo.png', 'The OG Dessert Co Logo', 'logo', '', 'w-full h-full object-cover rounded-full', true)}
+      </div>
+      <p class="font-serif text-xl sm:text-2xl text-ivory font-semibold">The OG Dessert Co</p>
+      <p class="text-xs text-gold tracking-widest uppercase mt-1">Tiramisu • Brownies • Tres Leches</p>
+    </div>
+  `;
 
-      const partyBtn = document.getElementById('party-inquiry-link');
-      if (partyBtn) {
-        const partyMsg = encodeURIComponent('Hello The OG Dessert Co! ✦ I would like to inquire about a Bulk / Party / Gifting order in Pune.\n\nEvent Date: \nApproximate Guests / Boxes: ');
-        partyBtn.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${partyMsg}`;
-      }
+  const footerWa = document.getElementById('footer-whatsapp-link');
+  if (footerWa && CONFIG.whatsappNumber) footerWa.href = `https://wa.me/${CONFIG.whatsappNumber}`;
 
-      syncStoreLinksUI();
-    }
+  const partyBtn = document.getElementById('party-inquiry-link');
+  if (partyBtn) {
+    const partyMsg = encodeURIComponent('Hello The OG Dessert Co! ✦ I would like to inquire about a Bulk / Party / Gifting order in Pune.\n\nEvent Date: \nApproximate Guests / Boxes: ');
+    partyBtn.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${partyMsg}`;
+  }
+
+  syncStoreLinksUI();
+}
 
     function renderReviews() {
       const grid = document.getElementById('reviews-grid');
