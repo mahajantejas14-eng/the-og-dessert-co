@@ -25,16 +25,17 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="The OG Dessert Co" />
   <meta property="og:locale" content="en_IN" />
+  <meta property="og:url" content="https://mahajantejas14-eng.github.io/the-og-dessert-co/" />
   <meta property="og:title" content="The OG Dessert Co — Royal Indulgence, Delivered | Pimple Saudagar, Pune" />
   <meta property="og:description" content="100% Eggless artisanal dessert cloud kitchen in Pimple Saudagar, Pune. Signature Tiramisu Tubs, Gooey Fudge Brownies & Chilled Tres Leches delivered daily 4 PM – 1 AM." />
-  <meta property="og:image" content="images/hero-spread.png" />
+  <meta property="og:image" content="https://mahajantejas14-eng.github.io/the-og-dessert-co/images/hero-spread.png" />
   <meta property="og:image:alt" content="The OG Dessert Co Signature Dessert Spread — Tiramisu Tubs, Fudge Brownies & Tres Leches" />
 
   <!-- Twitter / X Large Card Preview -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="The OG Dessert Co — Royal Indulgence, Delivered" />
   <meta name="twitter:description" content="100% Eggless Signature Tiramisu Tubs, Gooey Fudge Brownies & Chilled Tres Leches in Pimple Saudagar, Pune. Open daily 4 PM – 1 AM." />
-  <meta name="twitter:image" content="images/hero-spread.png" />
+  <meta name="twitter:image" content="https://mahajantejas14-eng.github.io/the-og-dessert-co/images/hero-spread.png" />
 
   <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -389,9 +390,7 @@
           </p>
 
           <!-- Dynamic Live Promo Strip (Auto-hides if Admin turns Offers OFF) -->
-          <div id="hero-promo-strip" class="inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-2xl bg-gold-light/70 border border-gold/45 text-xs text-espresso">
-            <!-- Populated dynamically from offers.json -->
-          </div>
+          <div id="hero-promo-strip" class="inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-2xl bg-gold-light/70 border border-gold/45 text-xs text-espresso"></div>
 
           <!-- Dual CTAs -->
           <div class="flex flex-wrap items-center gap-3 pt-1">
@@ -839,7 +838,7 @@
         <button onclick="openWhatsAppModal()" class="w-full py-3.5 rounded-full bg-deep-sage text-ivory text-sm font-semibold hover:bg-forest-dark transition-all shadow-soft">
           Checkout via WhatsApp
         </button>
-        <button onclick="openZomatoModal()" class="w-full py-3 rounded-full bg-ivory border border-gold/60 text-forest-dark text-xs font-semibold hover:bg-gold-light/60 transition-all">
+        <button onclick="openZomatoModal()" class="w-full py-3.5 rounded-full bg-ivory border border-gold/60 text-forest-dark text-xs font-semibold hover:bg-gold-light/60 transition-all">
           Order on Zomato
         </button>
       </div>
@@ -847,15 +846,15 @@
   </aside>
 
   <!-- =========================================================
-       ADMIN LOGIN & LIVE DISCOUNT MANAGER MODAL
+       CLEAN ADMIN LOGIN & LIVE DISCOUNT MANAGER MODAL
   ========================================================== -->
   <div id="admin-modal" onclick="closeAdminModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-dark/70 backdrop-blur-sm">
     <div onclick="event.stopPropagation()" class="bg-ivory rounded-3xl max-w-xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-gold/40 overflow-hidden">
       <!-- Modal Header -->
       <div class="px-6 py-4 bg-forest-dark text-ivory flex items-center justify-between">
         <div>
-          <span class="text-[10px] font-bold uppercase tracking-widest text-gold">Owner Control Panel</span>
-          <h3 class="font-serif text-xl font-semibold text-ivory">Admin — Live Discounts</h3>
+          <span id="admin-modal-subtitle" class="text-[10px] font-bold uppercase tracking-widest text-gold">Store Portal</span>
+          <h3 id="admin-modal-title" class="font-serif text-xl font-semibold text-ivory">Admin Sign In</h3>
         </div>
         <div class="flex items-center gap-2">
           <button id="admin-logout-btn" onclick="adminLogout()" class="hidden px-3 py-1 rounded-full bg-ivory/10 text-xs font-semibold text-gold hover:bg-ivory/20 transition-colors">
@@ -867,47 +866,37 @@
         </div>
       </div>
 
-      <!-- VIEW 1: ADMIN LOGIN FORM -->
+      <!-- VIEW 1: CLEAN ADMIN LOGIN FORM (NO INTERNAL DETAILS EXPOSED) -->
       <div id="admin-login-view" class="p-6 overflow-y-auto space-y-4">
         <p class="text-xs text-deep-sage/80 leading-relaxed">
-          Sign in with your GitHub Fine-Grained Access Token to edit, toggle ON/OFF, and publish discounts live to <code class="px-1.5 py-0.5 rounded bg-cream text-forest-dark font-semibold">offers.json</code> for all customers.
+          Authorized store owner access only. Enter your passkey to continue.
         </p>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label for="admin-gh-owner" class="block text-[11px] font-semibold text-deep-sage mb-1">GitHub Username</label>
-            <input id="admin-gh-owner" type="text" placeholder="mahajantejas14-eng" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-deep-sage/15 text-xs text-forest-dark focus:outline-none focus:border-gold" />
-          </div>
-          <div>
-            <label for="admin-gh-repo" class="block text-[11px] font-semibold text-deep-sage mb-1">Repository Name</label>
-            <input id="admin-gh-repo" type="text" placeholder="your-repo-name" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-deep-sage/15 text-xs text-forest-dark focus:outline-none focus:border-gold" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div class="sm:col-span-2">
-            <label for="admin-gh-token" class="block text-[11px] font-semibold text-deep-sage mb-1">Admin Access Token (GitHub PAT)</label>
-            <input id="admin-gh-token" type="password" placeholder="github_pat_..." onkeydown="if(event.key==='Enter'){ handleAdminLogin(); }" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-deep-sage/15 text-xs text-forest-dark focus:outline-none focus:border-gold" />
-          </div>
-          <div>
-            <label for="admin-gh-branch" class="block text-[11px] font-semibold text-deep-sage mb-1">Branch</label>
-            <input id="admin-gh-branch" type="text" value="main" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-deep-sage/15 text-xs text-forest-dark focus:outline-none focus:border-gold" />
-          </div>
+        <div>
+          <label for="admin-gh-token" class="block text-[11px] font-semibold text-deep-sage mb-1.5">Admin Passkey</label>
+          <input
+            id="admin-gh-token"
+            type="password"
+            autocomplete="current-password"
+            placeholder="••••••••••••"
+            onkeydown="if(event.key==='Enter'){ handleAdminLogin(); }"
+            class="w-full px-4 py-3 rounded-xl bg-cream border border-deep-sage/15 text-sm text-forest-dark placeholder:text-deep-sage/40 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20"
+          />
         </div>
 
         <label class="inline-flex items-center gap-2 text-xs text-deep-sage cursor-pointer select-none">
           <input id="admin-remember" type="checkbox" checked class="rounded border-deep-sage/30 accent-deep-sage" />
-          <span>Remember login on this device only</span>
+          <span>Keep me signed in on this device</span>
         </label>
 
         <p id="admin-login-error" class="hidden text-xs font-medium text-red-700 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2"></p>
 
         <button id="admin-login-submit" onclick="handleAdminLogin()" class="w-full py-3.5 rounded-full bg-deep-sage text-ivory text-sm font-semibold hover:bg-forest-dark transition-all shadow-soft">
-          Verify &amp; Login as Admin
+          Sign In
         </button>
       </div>
 
-      <!-- VIEW 2: ADMIN DISCOUNT DASHBOARD -->
+      <!-- VIEW 2: ADMIN DISCOUNT DASHBOARD (ONLY VISIBLE AFTER VERIFIED LOGIN) -->
       <div id="admin-dashboard-view" class="hidden flex-1 flex-col min-h-0">
         <div class="p-5 sm:p-6 overflow-y-auto space-y-5 flex-1">
           <!-- Master Toggle + Free Delivery Threshold -->
@@ -953,7 +942,7 @@
             Close
           </button>
           <button id="admin-publish-btn" onclick="publishAdminOffersToGitHub()" class="flex-1 py-3 rounded-full bg-deep-sage text-ivory text-xs sm:text-sm font-semibold hover:bg-forest-dark transition-all shadow-soft">
-            Save &amp; Publish Live for All Users
+            Save &amp; Publish Live
           </button>
         </div>
       </div>
@@ -1230,14 +1219,11 @@
     async function loadLiveOffers() {
       try {
         const res = await fetch(`./offers.json?t=${Date.now()}`, { cache: 'no-store' });
-        if (!res.ok) throw new Error('offers.json not found');
+        if (!res.ok) throw new Error('offers not found');
         const data = await res.json();
         OFFERS_STATE = normalizeOffersPayload(data);
-      } catch (e) {
-        // Fallback smoothly to DEFAULT_OFFERS if offers.json not created yet
-      }
+      } catch (e) {}
 
-      // If saved coupon was turned OFF by admin, clear it
       if (appliedCouponCode && !getActiveCouponByCode(appliedCouponCode)) {
         appliedCouponCode = '';
         saveCouponToStorage();
@@ -1278,16 +1264,16 @@
     }
 
     // ---------------------------------------------------------
-    // 1. ADMIN LOGIN & GITHUB LIVE PUBLISH ENGINE
+    // 1. SILENT BACKGROUND REPO DETECTION & ADMIN AUTH ENGINE
     // ---------------------------------------------------------
-    let adminSession = null; // { owner, repo, branch, token }
+    let adminSession = null;
     let adminDraftOffers = null;
 
     function detectGitHubRepoFromUrl() {
       const host = window.location.hostname || '';
       const pathParts = window.location.pathname.split('/').filter(Boolean);
       let owner = 'mahajantejas14-eng';
-      let repo = 'mahajantejas14-eng.github.io';
+      let repo = 'the-og-dessert-co';
 
       if (host.endsWith('.github.io')) {
         owner = host.replace('.github.io', '');
@@ -1315,12 +1301,7 @@
 
     function openAdminModal() {
       const saved = adminSession || loadSavedAdminSession();
-      const detected = detectGitHubRepoFromUrl();
-
-      document.getElementById('admin-gh-owner').value = (saved && saved.owner) || detected.owner;
-      document.getElementById('admin-gh-repo').value = (saved && saved.repo) || detected.repo;
-      document.getElementById('admin-gh-branch').value = (saved && saved.branch) || detected.branch;
-      document.getElementById('admin-gh-token').value = (saved && saved.token) || '';
+      document.getElementById('admin-gh-token').value = '';
       document.getElementById('admin-login-error').classList.add('hidden');
       document.getElementById('admin-save-status').classList.add('hidden');
 
@@ -1345,6 +1326,8 @@
     }
 
     function showAdminLoginView() {
+      document.getElementById('admin-modal-subtitle').textContent = 'Store Portal';
+      document.getElementById('admin-modal-title').textContent = 'Admin Sign In';
       document.getElementById('admin-login-view').classList.remove('hidden');
       document.getElementById('admin-dashboard-view').classList.add('hidden');
       document.getElementById('admin-dashboard-view').classList.remove('flex');
@@ -1353,6 +1336,8 @@
 
     function showAdminDashboard() {
       adminDraftOffers = JSON.parse(JSON.stringify(OFFERS_STATE));
+      document.getElementById('admin-modal-subtitle').textContent = 'Owner Control Panel';
+      document.getElementById('admin-modal-title').textContent = 'Admin — Live Discounts';
       document.getElementById('admin-login-view').classList.add('hidden');
       document.getElementById('admin-dashboard-view').classList.remove('hidden');
       document.getElementById('admin-dashboard-view').classList.add('flex');
@@ -1365,9 +1350,7 @@
     }
 
     async function handleAdminLogin() {
-      const owner = document.getElementById('admin-gh-owner').value.trim();
-      const repo = document.getElementById('admin-gh-repo').value.trim();
-      const branch = document.getElementById('admin-gh-branch').value.trim() || 'main';
+      const { owner, repo, branch } = detectGitHubRepoFromUrl();
       const token = document.getElementById('admin-gh-token').value.trim();
       const remember = document.getElementById('admin-remember').checked;
       const errEl = document.getElementById('admin-login-error');
@@ -1375,14 +1358,14 @@
 
       errEl.classList.add('hidden');
 
-      if (!owner || !repo || !token) {
-        errEl.textContent = 'Please enter GitHub Username, Repository Name, and your Admin Access Token.';
+      if (!token) {
+        errEl.textContent = 'Please enter your admin passkey.';
         errEl.classList.remove('hidden');
         return;
       }
 
       btn.disabled = true;
-      btn.textContent = 'Verifying with GitHub...';
+      btn.textContent = 'Signing in...';
 
       try {
         const res = await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`, {
@@ -1393,22 +1376,18 @@
           cache: 'no-store'
         });
 
-        if (res.status === 401) {
-          throw new Error('Invalid token. Please check your GitHub Personal Access Token.');
-        }
-        if (res.status === 404) {
-          throw new Error('Repository not found. Check your GitHub Username and Repository Name.');
+        if (res.status === 401 || res.status === 403) {
+          throw new Error('Invalid passkey. Access denied.');
         }
         if (!res.ok) {
-          throw new Error(`GitHub verification failed (Error ${res.status}).`);
+          throw new Error('Unable to sign in right now. Please try again.');
         }
 
         const repoData = await res.json();
         if (repoData.permissions && repoData.permissions.push === false) {
-          throw new Error('This token has read-only access. Enable "Contents: Read and write" permission on the token.');
+          throw new Error('This passkey does not have edit permissions.');
         }
 
-        // Also pull latest offers.json directly from GitHub API so Admin always edits freshest data
         const fileRes = await fetch(
           `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/offers.json?ref=${encodeURIComponent(branch)}`,
           {
@@ -1434,14 +1413,15 @@
           try { localStorage.setItem(CONFIG.adminCredsStorageKey, JSON.stringify(adminSession)); } catch (e) {}
         }
 
+        document.getElementById('admin-gh-token').value = '';
         showAdminDashboard();
-        showToast('Logged in as Admin!');
+        showToast('Signed in as Admin');
       } catch (err) {
-        errEl.textContent = err.message || 'Login failed. Please verify your details.';
+        errEl.textContent = err.message || 'Invalid passkey. Access denied.';
         errEl.classList.remove('hidden');
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Verify & Login as Admin';
+        btn.textContent = 'Sign In';
       }
     }
 
@@ -1452,7 +1432,7 @@
       if (navLabel) navLabel.textContent = 'Admin';
       document.getElementById('admin-gh-token').value = '';
       showAdminLoginView();
-      showToast('Logged out of Admin');
+      showToast('Signed out');
     }
 
     function renderAdminDashboard() {
@@ -1570,14 +1550,13 @@
       const jsonContent = JSON.stringify(cleanedPayload, null, 2) + '\n';
 
       btn.disabled = true;
-      btn.textContent = 'Publishing to GitHub...';
+      btn.textContent = 'Publishing Changes...';
       statusEl.classList.add('hidden');
 
       try {
         const { owner, repo, branch, token } = adminSession;
         const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/offers.json`;
 
-        // 1. Get existing file SHA (if offers.json already exists)
         let sha = null;
         const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, {
           headers: {
@@ -1591,7 +1570,6 @@
           sha = existing.sha;
         }
 
-        // 2. Commit updated offers.json directly to GitHub repo
         const body = {
           message: 'Update live discounts via Admin Panel',
           content: utf8ToBase64(jsonContent),
@@ -1610,11 +1588,9 @@
         });
 
         if (!putRes.ok) {
-          const errData = await putRes.json().catch(() => ({}));
-          throw new Error(errData.message || `GitHub commit failed (Error ${putRes.status})`);
+          throw new Error('Could not save changes. Please verify your passkey and try again.');
         }
 
-        // 3. Apply immediately on current page too
         OFFERS_STATE = cleanedPayload;
         adminDraftOffers = JSON.parse(JSON.stringify(cleanedPayload));
         if (appliedCouponCode && !getActiveCouponByCode(appliedCouponCode)) {
@@ -1626,16 +1602,16 @@
         renderAdminDashboard();
 
         statusEl.className = 'rounded-2xl px-4 py-3 text-xs font-medium bg-emerald-50 border border-emerald-200 text-emerald-900';
-        statusEl.innerHTML = '✓ <strong>Published to GitHub!</strong> Updated in <code>offers.json</code> — live for all customers in ~30–60 seconds.';
+        statusEl.innerHTML = '✓ <strong>Saved &amp; published live!</strong> Updates will appear for all customers in ~30–60 seconds.';
         statusEl.classList.remove('hidden');
         showToast('Discounts published live!');
       } catch (err) {
         statusEl.className = 'rounded-2xl px-4 py-3 text-xs font-medium bg-red-50 border border-red-200 text-red-800';
-        statusEl.textContent = `Could not publish: ${err.message}`;
+        statusEl.textContent = err.message || 'Could not save changes. Please try again.';
         statusEl.classList.remove('hidden');
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Save & Publish Live for All Users';
+        btn.textContent = 'Save & Publish Live';
       }
     }
 
@@ -2467,7 +2443,6 @@
         return;
       }
 
-      // Free Delivery Nudge Progress Bar
       const threshold = OFFERS_STATE.freeDeliveryThreshold;
       if (progressWrap && threshold > 0) {
         progressWrap.classList.remove('hidden');
@@ -2482,7 +2457,6 @@
         progressWrap.classList.add('hidden');
       }
 
-      // Coupon Section Visibility & Dynamic Chips
       const couponSection = document.getElementById('cart-coupon-section');
       const couponInputRow = document.getElementById('coupon-input-row');
       const couponChips = document.getElementById('coupon-quick-chips');
@@ -2806,10 +2780,8 @@
       renderMenu();
       renderCart();
 
-      // Load latest live discounts from offers.json
       loadLiveOffers();
 
-      // Show active dot if admin session already saved on this device
       if (loadSavedAdminSession()) {
         const navLabel = document.getElementById('nav-admin-label');
         if (navLabel) navLabel.textContent = 'Admin ●';
