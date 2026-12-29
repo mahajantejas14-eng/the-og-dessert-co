@@ -1,10 +1,10 @@
 {
-  "offersEnabled": true,
+  "offersEnabled": false,
   "freeDeliveryThreshold": 499,
   "coupons": [
     {
       "code": "OG10",
-      "enabled": true,
+      "enabled": false,
       "type": "percent",
       "value": 10,
       "maxDiscount": 150,
@@ -12,7 +12,7 @@
     },
     {
       "code": "FIRST50",
-      "enabled": true,
+      "enabled": false,
       "type": "flat",
       "value": 50,
       "maxDiscount": 0,
