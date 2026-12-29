@@ -103,6 +103,17 @@
       border-bottom: 1px solid rgba(200, 162, 82, 0.22);
     }
 
+    /* Image Shimmer Placeholder */
+    @keyframes shimmerMove {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .img-shimmer {
+      background: linear-gradient(110deg, #F3ECE0 25%, #FBF7EF 45%, #EFE4CF 65%, #F3ECE0 85%);
+      background-size: 220% 100%;
+      animation: shimmerMove 1.4s ease-in-out infinite;
+    }
+
     /* Scroll Reveal Animations */
     .reveal {
       opacity: 0;
@@ -162,6 +173,11 @@
       background-color: #1E7E34;
       border-radius: 50%;
     }
+
+    /* Smooth FAQ Accordion Chevron */
+    .faq-item[open] .faq-chevron {
+      transform: rotate(180deg);
+    }
   </style>
 </head>
 <body class="paper-texture antialiased selection:bg-gold/30 selection:text-forest-dark">
@@ -174,7 +190,7 @@
       <div class="flex items-center justify-between h-20">
         <!-- Brand Logo & Name -->
         <a href="#top" class="flex items-center gap-3 group focus:outline-none">
-          <div id="nav-logo" class="w-12 h-12 shrink-0 rounded-full overflow-hidden transition-transform duration-300 group-hover:scale-105"></div>
+          <div id="nav-logo" class="w-12 h-12 shrink-0 rounded-full overflow-hidden img-shimmer transition-transform duration-300 group-hover:scale-105"></div>
           <div class="leading-tight">
             <span class="block font-serif text-lg sm:text-xl font-semibold tracking-tight text-forest-dark">The OG Dessert Co</span>
             <span class="block text-[11px] uppercase tracking-[0.18em] text-sage font-medium">Pimple Saudagar • Pune</span>
@@ -182,10 +198,11 @@
         </a>
 
         <!-- Desktop Navigation Links -->
-        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-deep-sage/85">
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-deep-sage/85">
           <a href="#menu" class="hover:text-gold transition-colors">Menu</a>
           <a href="#menu" onclick="selectCategory('Combos & Dessert Boxes')" class="hover:text-gold transition-colors">Combos</a>
-          <a href="#about" class="hover:text-gold transition-colors">About</a>
+          <a href="#gifting" class="hover:text-gold transition-colors">Party Orders</a>
+          <a href="#faq" class="hover:text-gold transition-colors">FAQs</a>
         </nav>
 
         <!-- Right Actions -->
@@ -213,17 +230,18 @@
     </div>
 
     <!-- Mobile Dropdown -->
-    <div id="mobile-menu" class="hidden md:hidden bg-ivory/95 backdrop-blur-md border-t border-gold/20 px-4 py-4 space-y-3">
-      <a href="#menu" onclick="toggleMobileMenu()" class="block py-2 text-sm font-medium text-deep-sage">Explore Menu</a>
-      <a href="#menu" onclick="selectCategory('Combos & Dessert Boxes'); toggleMobileMenu();" class="block py-2 text-sm font-medium text-deep-sage">Combos &amp; Boxes</a>
-      <a href="#about" onclick="toggleMobileMenu()" class="block py-2 text-sm font-medium text-deep-sage">About Our Craft</a>
-      <button onclick="toggleMobileMenu(); handleInstagramClick();" class="block w-full text-left py-2 text-sm font-medium text-deep-sage">Instagram</button>
+    <div id="mobile-menu" class="hidden md:hidden bg-ivory/95 backdrop-blur-md border-t border-gold/20 px-4 py-4 space-y-2.5">
+      <a href="#menu" onclick="toggleMobileMenu()" class="block py-1.5 text-sm font-medium text-deep-sage">Explore Menu</a>
+      <a href="#menu" onclick="selectCategory('Combos & Dessert Boxes'); toggleMobileMenu();" class="block py-1.5 text-sm font-medium text-deep-sage">Combos &amp; Boxes</a>
+      <a href="#gifting" onclick="toggleMobileMenu()" class="block py-1.5 text-sm font-medium text-deep-sage">Party &amp; Bulk Orders</a>
+      <a href="#faq" onclick="toggleMobileMenu()" class="block py-1.5 text-sm font-medium text-deep-sage">FAQs &amp; Care Guide</a>
+      <button onclick="toggleMobileMenu(); handleInstagramClick();" class="block w-full text-left py-1.5 text-sm font-medium text-deep-sage">Instagram</button>
       <button onclick="toggleMobileMenu(); openZomatoModal();" class="w-full py-2.5 rounded-full bg-deep-sage text-ivory text-xs font-semibold">Order on Zomato</button>
     </div>
   </header>
 
   <!-- =========================================================
-  2. EDITORIAL HERO SECTION (WITH 16:9 SPREAD SHOWCASE)
+  2. EDITORIAL HERO SECTION (LIVE IST STATUS + 16:9 SPREAD)
   ========================================================== -->
   <section id="top" class="relative pt-28 pb-12 sm:pt-36 sm:pb-20 hero-mesh overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -231,15 +249,15 @@
 
         <!-- Left Editorial Copy -->
         <div class="lg:col-span-6 space-y-5 reveal">
-          <!-- Live Status Pill -->
-          <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-ivory/95 border border-gold/35 shadow-soft text-xs font-medium text-deep-sage">
+          <!-- Dynamic IST Live Status Pill -->
+          <div id="live-status-pill" class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-ivory/95 border border-gold/35 shadow-soft text-xs font-medium text-deep-sage">
             <span class="relative flex h-2.5 w-2.5">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-600"></span>
+              <span id="status-ping" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
+              <span id="status-dot" class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-600"></span>
             </span>
-            <span>Pimple Saudagar, Pune</span>
+            <span id="status-text" class="font-semibold text-emerald-800">Open Now • Delivering Fresh</span>
             <span class="text-gold">•</span>
-            <span class="font-semibold text-emerald-800">100% Eggless</span>
+            <span>Pimple Saudagar</span>
             <span class="text-gold">•</span>
             <span>4 PM – 1 AM</span>
           </div>
@@ -274,7 +292,7 @@
             </div>
             <div class="flex items-center gap-1.5">
               <span class="text-gold">✦</span>
-              <span>Freshly Crafted Daily</span>
+              <span>Free Delivery Above ₹499</span>
             </div>
             <div class="flex items-center gap-1.5">
               <span class="text-gold">✦</span>
@@ -286,7 +304,7 @@
         <!-- Right 16:9 Hero Spread Showcase -->
         <div class="lg:col-span-6 reveal">
           <div class="relative rounded-3xl bg-ivory p-2.5 sm:p-3 border border-gold/35 shadow-luxury">
-            <div id="hero-spread-container" class="relative w-full aspect-video rounded-2xl overflow-hidden bg-gradient-to-br from-sage-light via-cream to-gold-light">
+            <div id="hero-spread-container" class="relative w-full aspect-video rounded-2xl overflow-hidden img-shimmer">
               <!-- Populated by smart image loader with images/hero-spread.png -->
             </div>
             <!-- Floating Rating Strip -->
@@ -310,16 +328,16 @@
   <section id="menu" class="py-10 sm:py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-      <!-- Section Heading & Search -->
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-6 reveal">
+      <!-- Section Heading, Search & Smart Dietary/Bestseller Toggles -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-6 reveal">
         <div>
           <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold">17 Handcrafted Delights</span>
           <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-forest-dark mt-1.5">Order Your Craving</h2>
         </div>
 
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto">
           <!-- Instant Search Input -->
-          <div class="relative flex-1 sm:w-72">
+          <div class="relative flex-1 sm:w-64">
             <svg class="w-4 h-4 text-sage absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
             <input
               id="menu-search"
@@ -330,15 +348,26 @@
             />
           </div>
 
-          <!-- Bestsellers Only Toggle -->
-          <button
-            id="bestseller-toggle"
-            onclick="toggleBestsellersOnly()"
-            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-ivory border border-deep-sage/15 text-xs font-semibold text-deep-sage hover:border-gold transition-all shadow-soft whitespace-nowrap"
-          >
-            <span class="text-gold">★</span>
-            <span>Bestsellers Only</span>
-          </button>
+          <!-- Filter Toggles Row -->
+          <div class="flex items-center gap-2">
+            <button
+              id="bestseller-toggle"
+              onclick="toggleBestsellersOnly()"
+              class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full bg-ivory border border-deep-sage/15 text-xs font-semibold text-deep-sage hover:border-gold transition-all shadow-soft whitespace-nowrap"
+            >
+              <span class="text-gold">★</span>
+              <span>Bestsellers</span>
+            </button>
+
+            <button
+              id="nutfree-toggle"
+              onclick="toggleNutFreeOnly()"
+              class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full bg-ivory border border-deep-sage/15 text-xs font-semibold text-deep-sage hover:border-gold transition-all shadow-soft whitespace-nowrap"
+            >
+              <span>🌿</span>
+              <span>Nut-Free</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -357,7 +386,7 @@
       <!-- Empty Search State -->
       <div id="menu-empty" class="hidden text-center py-16 bg-ivory rounded-3xl border border-deep-sage/10">
         <p class="font-serif text-xl text-forest-dark">No desserts matched your filter.</p>
-        <p class="text-sm text-deep-sage/70 mt-1">Try clearing your search or turning off the Bestsellers filter.</p>
+        <p class="text-sm text-deep-sage/70 mt-1">Try clearing your search or turning off the Bestsellers / Nut-Free filters.</p>
         <button onclick="resetFilters()" class="mt-4 px-5 py-2.5 rounded-full bg-deep-sage text-ivory text-xs font-semibold">Show All Desserts</button>
       </div>
     </div>
@@ -366,7 +395,7 @@
   <!-- =========================================================
   4. ABOUT OUR CRAFT (BENTO HIGHLIGHTS)
   ========================================================== -->
-  <section id="about" class="py-12 sm:py-16">
+  <section id="about" class="py-10 sm:py-14">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
         <div class="bento-card rounded-3xl bg-ivory border border-deep-sage/10 p-6 space-y-2.5">
@@ -399,14 +428,99 @@
   </section>
 
   <!-- =========================================================
-  5. EDITORIAL FOOTER
+  5. PARTY, BIRTHDAY & CORPORATE GIFTING BANNER
   ========================================================== -->
-  <footer class="bg-forest-dark text-ivory pt-14 pb-28 md:pb-12 mt-8">
+  <section id="gifting" class="py-6 sm:py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-forest-dark via-deep-sage to-[#4A5E49] text-ivory border border-gold/40 p-7 sm:p-10 shadow-luxury">
+        <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-gold/15 blur-3xl pointer-events-none"></div>
+        <div class="relative grid md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-8 space-y-3">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ivory/10 border border-gold/40 text-gold text-[11px] font-bold uppercase tracking-widest">
+              ✦ Celebrations &amp; Gifting
+            </span>
+            <h2 class="font-serif text-2xl sm:text-4xl font-semibold text-ivory leading-tight">
+              Hosting a Birthday, House Party, or Office Celebration?
+            </h2>
+            <p class="text-xs sm:text-sm text-ivory/80 max-w-2xl leading-relaxed">
+              Pre-order curated <strong class="text-gold font-semibold">Assorted Brownie Gift Boxes</strong>, party packs of <strong class="text-ivory">Signature Tiramisu &amp; Tres Leches Tubs</strong>, and custom handwritten gift notes for events across Pune.
+            </p>
+          </div>
+          <div class="md:col-span-4 flex md:justify-end">
+            <a id="party-inquiry-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-gold text-forest-dark text-xs sm:text-sm font-bold hover:bg-gold-light transition-all shadow-gold-glow">
+              <span>Bulk / Party Order on WhatsApp</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+  6. COMPACT FAQ & DESSERT CARE ACCORDION
+  ========================================================== -->
+  <section id="faq" class="py-10 sm:py-14">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="text-center mb-8">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold">Good To Know</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-forest-dark mt-1.5">FAQs &amp; Care Guide</h2>
+      </div>
+
+      <div class="space-y-3">
+        <details class="faq-item rounded-2xl bg-ivory border border-deep-sage/12 p-5 shadow-soft" open>
+          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-serif text-base sm:text-lg font-semibold text-forest-dark">
+            <span>Are all your desserts 100% Eggless &amp; Pure Veg?</span>
+            <svg class="faq-chevron w-5 h-5 text-gold shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+          </summary>
+          <p class="mt-3 text-xs sm:text-sm text-deep-sage/80 leading-relaxed">
+            Yes! Our entire kitchen is <strong>100% Pure Veg and Eggless</strong>. Every tiramisu tub, Belgian chocolate brownie, and tres leches milk cake is crafted without eggs or gelatin.
+          </p>
+        </details>
+
+        <details class="faq-item rounded-2xl bg-ivory border border-deep-sage/12 p-5 shadow-soft">
+          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-serif text-base sm:text-lg font-semibold text-forest-dark">
+            <span>How should I store &amp; enjoy my desserts?</span>
+            <svg class="faq-chevron w-5 h-5 text-gold shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+          </summary>
+          <p class="mt-3 text-xs sm:text-sm text-deep-sage/80 leading-relaxed">
+            <strong>Tiramisu &amp; Tres Leches Tubs:</strong> Keep refrigerated and enjoy chilled within 48 hours for peak flavour.<br />
+            <strong>Fudge Brownies:</strong> Store airtight up to 4 days — microwave for <strong>15 seconds</strong> before eating for a molten, gooey center.
+          </p>
+        </details>
+
+        <details class="faq-item rounded-2xl bg-ivory border border-deep-sage/12 p-5 shadow-soft">
+          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-serif text-base sm:text-lg font-semibold text-forest-dark">
+            <span>Which areas in Pune do you deliver to?</span>
+            <svg class="faq-chevron w-5 h-5 text-gold shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+          </summary>
+          <p class="mt-3 text-xs sm:text-sm text-deep-sage/80 leading-relaxed">
+            We deliver freshly prepared orders daily from <strong>4:00 PM – 1:00 AM</strong> across <strong>Pimple Saudagar, Wakad, Rahatani, Pimple Gurav, Kalewadi, and Baner</strong>. Orders above ₹499 qualify for free delivery in nearby zones.
+          </p>
+        </details>
+
+        <details class="faq-item rounded-2xl bg-ivory border border-deep-sage/12 p-5 shadow-soft">
+          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-serif text-base sm:text-lg font-semibold text-forest-dark">
+            <span>Can I pre-order for a specific time or add a gift note?</span>
+            <svg class="faq-chevron w-5 h-5 text-gold shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+          </summary>
+          <p class="mt-3 text-xs sm:text-sm text-deep-sage/80 leading-relaxed">
+            Absolutely! Even before 4:00 PM, you can add items to your bag, mention your preferred delivery slot or handwritten birthday note in the WhatsApp checkout form, and send it directly to us.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+  7. EDITORIAL FOOTER
+  ========================================================== -->
+  <footer class="bg-forest-dark text-ivory pt-14 pb-28 md:pb-12 mt-4">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-ivory/15">
         <div class="md:col-span-5 space-y-4">
           <div class="flex items-center gap-3.5">
-            <div id="footer-logo" class="w-14 h-14 rounded-full overflow-hidden shrink-0"></div>
+            <div id="footer-logo" class="w-14 h-14 rounded-full overflow-hidden shrink-0 img-shimmer"></div>
             <div>
               <h3 class="font-serif text-xl font-semibold text-ivory">The OG Dessert Co</h3>
               <p class="text-xs text-gold tracking-widest uppercase">Royal Indulgence, Delivered</p>
@@ -449,6 +563,36 @@
   </footer>
 
   <!-- =========================================================
+       FLOATING ZOMATO-STYLE QUICK MENU JUMP BUTTON & SHEET
+  ========================================================== -->
+  <button
+    id="floating-menu-btn"
+    onclick="toggleQuickMenu(true)"
+    aria-label="Quick jump to menu categories"
+    class="fixed right-4 bottom-5 md:right-6 md:bottom-6 z-30 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-forest-dark text-ivory border border-gold/60 shadow-luxury hover:bg-deep-sage transition-all text-xs font-bold tracking-wide"
+  >
+    <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+    <span>MENU</span>
+  </button>
+
+  <div id="quick-menu-modal" onclick="toggleQuickMenu(false)" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-4 bg-forest-dark/60 backdrop-blur-sm">
+    <div onclick="event.stopPropagation()" class="bg-forest-dark text-ivory rounded-3xl w-full max-w-sm border border-gold/40 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-ivory/15 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-gold">Jump to Section</span>
+          <h3 class="font-serif text-lg font-semibold text-ivory">Dessert Menu</h3>
+        </div>
+        <button onclick="toggleQuickMenu(false)" aria-label="Close Menu Jump" class="p-1.5 rounded-full hover:bg-ivory/10 text-ivory/80">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="quick-menu-list" class="p-3 space-y-1">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
        MOBILE FLOATING STICKY CART BAR
   ========================================================== -->
   <div id="mobile-cart-bar" class="fixed bottom-4 inset-x-4 z-30 md:hidden hidden">
@@ -462,7 +606,7 @@
   </div>
 
   <!-- =========================================================
-       SLIDE-OVER CART DRAWER
+       SLIDE-OVER CART DRAWER (WITH FREE DELIVERY PROGRESS BAR)
   ========================================================== -->
   <div id="cart-backdrop" onclick="toggleCart(false)" class="fixed inset-0 bg-forest-dark/50 backdrop-blur-sm z-50 hidden transition-opacity"></div>
   <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-ivory z-50 shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col">
@@ -479,6 +623,17 @@
         <button onclick="toggleCart(false)" aria-label="Close Cart" class="p-2 rounded-full hover:bg-deep-sage/10 text-deep-sage">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
+      </div>
+    </div>
+
+    <!-- Free Delivery Progress Nudge Bar -->
+    <div id="cart-progress-wrap" class="hidden px-5 py-3 bg-gold-light/65 border-b border-gold/30 space-y-1.5">
+      <div class="flex items-center justify-between text-xs font-semibold text-espresso">
+        <span id="cart-progress-text">Add ₹499 more for FREE Delivery</span>
+        <span id="cart-progress-pct" class="text-[11px] text-deep-sage">0%</span>
+      </div>
+      <div class="w-full h-1.5 rounded-full bg-ivory overflow-hidden">
+        <div id="cart-progress-bar" class="h-full rounded-full bg-gradient-to-r from-gold to-deep-sage transition-all duration-300" style="width: 0%"></div>
       </div>
     </div>
 
@@ -518,7 +673,7 @@
       <!-- Action Buttons -->
       <div class="grid grid-cols-1 gap-2.5 pt-1">
         <button onclick="openWhatsAppModal()" class="w-full py-3.5 rounded-full bg-deep-sage text-ivory text-sm font-semibold hover:bg-forest-dark transition-all shadow-soft">
-          Order via WhatsApp
+          Checkout via WhatsApp
         </button>
         <button onclick="openZomatoModal()" class="w-full py-3.5 rounded-full bg-ivory border border-gold/60 text-forest-dark text-xs font-semibold hover:bg-gold-light/60 transition-all">
           Order on Zomato
@@ -528,13 +683,13 @@
   </aside>
 
   <!-- =========================================================
-       PHOTO LIGHTBOX ZOOM MODAL
+       PHOTO LIGHTBOX ZOOM MODAL (WITH 1-TAP SHARE)
   ========================================================== -->
-  <div id="lightbox-modal" onclick="closeLightbox(event)" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-dark/70 backdrop-blur-sm">
+  <div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-dark/70 backdrop-blur-sm">
     <div onclick="event.stopPropagation()" class="bg-ivory rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-gold/35">
       <!-- Square Image Container -->
       <div class="relative w-full aspect-square bg-cream">
-        <div id="lightbox-img-wrap" class="w-full h-full"></div>
+        <div id="lightbox-img-wrap" class="w-full h-full img-shimmer"></div>
         <button onclick="closeLightbox()" aria-label="Close" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-ivory/90 text-forest-dark flex items-center justify-center shadow-soft hover:bg-ivory">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
@@ -552,9 +707,13 @@
         <h3 id="lightbox-title" class="font-serif text-2xl font-semibold text-forest-dark leading-snug"></h3>
         <p id="lightbox-desc" class="text-xs sm:text-sm text-deep-sage/80 leading-relaxed"></p>
         <div id="lightbox-allergens" class="flex flex-wrap gap-1.5 pt-1"></div>
-        <div class="pt-3">
-          <button id="lightbox-add-btn" class="w-full py-3.5 rounded-full bg-deep-sage text-ivory text-sm font-semibold hover:bg-forest-dark transition-all shadow-soft">
+        <div class="pt-3 flex items-center gap-2.5">
+          <button id="lightbox-add-btn" class="flex-1 py-3.5 rounded-full bg-deep-sage text-ivory text-sm font-semibold hover:bg-forest-dark transition-all shadow-soft">
             Add to Bag
+          </button>
+          <button id="lightbox-share-btn" aria-label="Share this dessert" title="Share this dessert" class="px-4 py-3.5 rounded-full bg-cream border border-gold/55 text-forest-dark hover:bg-gold-light/70 transition-all inline-flex items-center gap-1.5 text-xs font-semibold">
+            <svg class="w-4 h-4 text-deep-sage" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z"/></svg>
+            <span>Share</span>
           </button>
         </div>
       </div>
@@ -564,8 +723,8 @@
   <!-- =========================================================
        DATE NIGHT BOX CUSTOMIZER MODAL
   ========================================================== -->
-  <div id="customizer-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-dark/60 backdrop-blur-sm">
-    <div class="bg-ivory rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-gold/30 overflow-hidden">
+  <div id="customizer-modal" onclick="closeCustomizer()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-dark/60 backdrop-blur-sm">
+    <div onclick="event.stopPropagation()" class="bg-ivory rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-gold/30 overflow-hidden">
       <div class="px-6 py-5 bg-cream border-b border-deep-sage/10 flex items-center justify-between">
         <div>
           <span class="text-[11px] font-bold uppercase tracking-widest text-gold">Serves 2 • Base ₹519</span>
@@ -607,21 +766,60 @@
   </div>
 
   <!-- =========================================================
-       WHATSAPP ORDER PREVIEW & COPY MODAL
+       SMART WHATSAPP CHECKOUT MODAL (SAVED CUSTOMER DETAILS)
   ========================================================== -->
-  <div id="whatsapp-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-dark/60 backdrop-blur-sm">
-    <div class="bg-ivory rounded-3xl max-w-md w-full p-6 shadow-2xl border border-gold/30 space-y-4">
+  <div id="whatsapp-modal" onclick="closeWhatsAppModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-dark/60 backdrop-blur-sm">
+    <div onclick="event.stopPropagation()" class="bg-ivory rounded-3xl max-w-md w-full max-h-[92vh] overflow-y-auto p-6 shadow-2xl border border-gold/30 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="font-serif text-xl font-semibold text-forest-dark">WhatsApp Order Summary</h3>
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-gold">Direct Cloud Kitchen Order</span>
+          <h3 class="font-serif text-xl font-semibold text-forest-dark">WhatsApp Checkout</h3>
+        </div>
         <button onclick="closeWhatsAppModal()" class="p-1.5 rounded-full hover:bg-deep-sage/10 text-deep-sage">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
-      <p class="text-xs text-deep-sage/75">Copy your formatted order or open WhatsApp directly to confirm delivery in Pimple Saudagar / Pune.</p>
-      <textarea id="whatsapp-order-text" readonly rows="8" class="w-full p-3.5 rounded-2xl bg-cream border border-deep-sage/15 text-xs font-mono text-forest-dark focus:outline-none"></textarea>
+
+      <!-- Quick Customer Details Form (Auto-saved in localStorage) -->
+      <div class="space-y-2.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label for="wa-cust-name" class="block text-[11px] font-semibold text-deep-sage mb-1">Your Name</label>
+            <input id="wa-cust-name" type="text" placeholder="e.g. Rohan" oninput="syncWhatsAppOrderText()" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-deep-sage/15 text-xs text-forest-dark placeholder:text-deep-sage/45 focus:outline-none focus:border-gold" />
+          </div>
+          <div>
+            <label for="wa-cust-area" class="block text-[11px] font-semibold text-deep-sage mb-1">Area (Pune)</label>
+            <select id="wa-cust-area" onchange="syncWhatsAppOrderText()" class="w-full px-3 py-2 rounded-xl bg-cream border border-deep-sage/15 text-xs text-forest-dark focus:outline-none focus:border-gold">
+              <option value="Pimple Saudagar">Pimple Saudagar</option>
+              <option value="Wakad">Wakad</option>
+              <option value="Rahatani">Rahatani</option>
+              <option value="Baner">Baner</option>
+              <option value="Pimple Gurav">Pimple Gurav</option>
+              <option value="Other Pune Area">Other Pune Area</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="wa-cust-address" class="block text-[11px] font-semibold text-deep-sage mb-1">Flat / Society &amp; Landmark</label>
+          <input id="wa-cust-address" type="text" placeholder="e.g. B-402, Roseland Residency, near Kokane Chowk" oninput="syncWhatsAppOrderText()" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-deep-sage/15 text-xs text-forest-dark placeholder:text-deep-sage/45 focus:outline-none focus:border-gold" />
+        </div>
+
+        <div>
+          <label for="wa-cust-note" class="block text-[11px] font-semibold text-deep-sage mb-1">Special Note / Gift Message (Optional)</label>
+          <input id="wa-cust-note" type="text" placeholder="e.g. Happy Birthday note / Deliver at 9 PM" oninput="syncWhatsAppOrderText()" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-deep-sage/15 text-xs text-forest-dark placeholder:text-deep-sage/45 focus:outline-none focus:border-gold" />
+        </div>
+      </div>
+
+      <!-- Live Order Message Preview -->
+      <div>
+        <span class="block text-[11px] font-semibold text-sage mb-1">Order Preview</span>
+        <textarea id="whatsapp-order-text" readonly rows="7" class="w-full p-3 rounded-2xl bg-cream border border-deep-sage/15 text-[11px] font-mono text-forest-dark focus:outline-none"></textarea>
+      </div>
+
       <div class="flex gap-2.5">
         <button onclick="copyWhatsAppOrder()" class="flex-1 py-3 rounded-full bg-ivory border border-gold/60 text-forest-dark text-xs font-semibold hover:bg-gold-light/60 transition-all">Copy Order</button>
-        <a id="whatsapp-direct-link" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 rounded-full bg-deep-sage text-ivory text-xs font-semibold text-center hover:bg-forest-dark transition-all">Open WhatsApp</a>
+        <a id="whatsapp-direct-link" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 rounded-full bg-deep-sage text-ivory text-xs font-semibold text-center hover:bg-forest-dark transition-all shadow-soft">Send on WhatsApp</a>
       </div>
     </div>
   </div>
@@ -629,8 +827,8 @@
   <!-- =========================================================
        ZOMATO INFO MODAL
   ========================================================== -->
-  <div id="zomato-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-dark/60 backdrop-blur-sm">
-    <div class="bg-ivory rounded-3xl max-w-md w-full p-6 shadow-2xl border border-gold/30 text-center space-y-4">
+  <div id="zomato-modal" onclick="closeZomatoModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-dark/60 backdrop-blur-sm">
+    <div onclick="event.stopPropagation()" class="bg-ivory rounded-3xl max-w-md w-full p-6 shadow-2xl border border-gold/30 text-center space-y-4">
       <div class="w-12 h-12 mx-auto rounded-full bg-red-50 text-red-600 flex items-center justify-center font-serif font-bold text-xl border border-red-200">Z</div>
       <h3 id="zomato-modal-title" class="font-serif text-2xl font-semibold text-forest-dark">Order on Zomato</h3>
       <p id="zomato-modal-text" class="text-sm text-deep-sage/80 leading-relaxed">
@@ -664,9 +862,12 @@
       whatsappNumber: '917588406143',
       zomatoStoreUrl: '', // Paste your exact Zomato restaurant URL here once live
       instagramUrl: '',   // Paste your Instagram profile URL here once created (e.g. 'https://instagram.com/theogdessertco')
+      siteUrl: 'https://mahajantejas14-eng.github.io/',
       storeTimings: '4:00 PM – 1:00 AM',
       packagingFee: 20,
-      cartStorageKey: 'og_dessert_co_cart_v1'
+      freeDeliveryThreshold: 499,
+      cartStorageKey: 'og_dessert_co_cart_v1',
+      customerStorageKey: 'og_dessert_co_customer_v1'
     };
 
     // ---------------------------------------------------------
@@ -714,14 +915,14 @@
     }
 
     // ---------------------------------------------------------
-    // 2. SMART MULTI-EXTENSION IMAGE LOADER & TAB FAVICON SYNC
+    // 2. SMART IMAGE LOADER (SHIMMER + FALLBACK) & TAB FAVICON SYNC
     // ---------------------------------------------------------
     function syncTabFavicon() {
       const exts = ['png', 'jpg', 'jpeg', 'webp'];
       let idx = 0;
 
       function tryNext() {
-        if (idx >= exts.length) return; // Keeps built-in OG SVG badge if no file found
+        if (idx >= exts.length) return;
         const src = `images/logo.${exts[idx]}`;
         const probe = new Image();
         probe.onload = () => {
@@ -771,10 +972,18 @@
           data-fallback="${fallbackType}"
           data-name="${safeAlt}"
           data-cat="${safeCat}"
-          class="${extraClasses}"
+          class="${extraClasses} opacity-0 transition-opacity duration-300"
+          onload="handleSmartImageLoad(this)"
           onerror="handleSmartImageError(this)"
         />
       `;
+    }
+
+    function handleSmartImageLoad(img) {
+      img.classList.remove('opacity-0');
+      if (img.parentElement) {
+        img.parentElement.classList.remove('img-shimmer');
+      }
     }
 
     function handleSmartImageError(img) {
@@ -788,6 +997,7 @@
 
       const parent = img.parentElement;
       if (!parent) return;
+      parent.classList.remove('img-shimmer');
       const type = img.dataset.fallback;
 
       if (type === 'logo') {
@@ -806,7 +1016,38 @@
     }
 
     // ---------------------------------------------------------
-    // 3. COMPLETE MENU DATA (17 ITEMS WITH EXACT IMAGE PATHS)
+    // 3. LIVE IST KITCHEN STATUS (OPEN 4:00 PM – 1:00 AM IST)
+    // ---------------------------------------------------------
+    function updateLiveKitchenStatus() {
+      const now = new Date();
+      // Convert local clock to IST (UTC + 5:30)
+      const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+      const istDate = new Date(utcMs + 5.5 * 3600000);
+      const hour = istDate.getHours();
+
+      // Open from 16:00 (4 PM) through 00:59 (1 AM)
+      const isOpen = hour >= 16 || hour < 1;
+
+      const ping = document.getElementById('status-ping');
+      const dot = document.getElementById('status-dot');
+      const text = document.getElementById('status-text');
+      if (!ping || !dot || !text) return;
+
+      if (isOpen) {
+        ping.className = 'animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75';
+        dot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-600';
+        text.className = 'font-semibold text-emerald-800';
+        text.textContent = 'Open Now • Delivering Fresh';
+      } else {
+        ping.className = 'animate-ping absolute inline-flex h-full w-full rounded-full bg-gold opacity-75';
+        dot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-gold';
+        text.className = 'font-semibold text-espresso';
+        text.textContent = 'Opens at 4 PM • Pre-Order Now';
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 4. COMPLETE MENU DATA (17 ITEMS WITH EXACT IMAGE PATHS)
     // ---------------------------------------------------------
     const CATEGORIES = [
       'All',
@@ -1053,7 +1294,7 @@
     ];
 
     // ---------------------------------------------------------
-    // 4. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+    // 5. STATE, LOCALSTORAGE PERSISTENCE & SCROLL LOCK
     // ---------------------------------------------------------
     function loadCartFromStorage() {
       try {
@@ -1079,21 +1320,45 @@
     function saveCartToStorage() {
       try {
         localStorage.setItem(CONFIG.cartStorageKey, JSON.stringify(cart));
+      } catch (e) {}
+    }
+
+    function loadCustomerDetails() {
+      try {
+        const saved = localStorage.getItem(CONFIG.customerStorageKey);
+        return saved ? JSON.parse(saved) : { name: '', area: 'Pimple Saudagar', address: '', note: '' };
       } catch (e) {
-        // Ignore storage quota/privacy restrictions gracefully
+        return { name: '', area: 'Pimple Saudagar', address: '', note: '' };
       }
+    }
+
+    function saveCustomerDetails(details) {
+      try {
+        localStorage.setItem(CONFIG.customerStorageKey, JSON.stringify(details));
+      } catch (e) {}
     }
 
     let activeCategory = 'All';
     let searchQuery = '';
     let bestsellersOnly = false;
+    let nutFreeOnly = false;
     let cart = loadCartFromStorage();
+    let isCartOpen = false;
 
     let selectedTubId = TUB_OPTIONS[0].id;
     let selectedBrownies = {};
 
+    function syncBodyScrollLock() {
+      const overlayIds = ['lightbox-modal', 'customizer-modal', 'whatsapp-modal', 'zomato-modal', 'quick-menu-modal'];
+      const anyModalOpen = overlayIds.some(id => {
+        const el = document.getElementById(id);
+        return el && !el.classList.contains('hidden');
+      });
+      document.body.style.overflow = (anyModalOpen || isCartOpen) ? 'hidden' : '';
+    }
+
     // ---------------------------------------------------------
-    // 5. RENDER BRAND LOGOS, HERO SPREAD & LINKS
+    // 6. RENDER BRAND ASSETS, LINKS & PARTY INQUIRY
     // ---------------------------------------------------------
     function renderBrandAssets() {
       document.getElementById('nav-logo').innerHTML = renderSmartImageHTML('images/logo.png', 'The OG Dessert Co Logo', 'logo');
@@ -1103,6 +1368,14 @@
       const footerWa = document.getElementById('footer-whatsapp-link');
       if (footerWa && CONFIG.whatsappNumber) {
         footerWa.href = `https://wa.me/${CONFIG.whatsappNumber}`;
+      }
+
+      const partyBtn = document.getElementById('party-inquiry-link');
+      if (partyBtn) {
+        const partyMsg = encodeURIComponent(
+          'Hello The OG Dessert Co! ✦ I would like to inquire about a Bulk / Party / Gifting order in Pune.\n\nEvent Date: \nApproximate Guests / Boxes: '
+        );
+        partyBtn.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${partyMsg}`;
       }
 
       const zomatoTitle = document.getElementById('zomato-modal-title');
@@ -1132,8 +1405,12 @@
     }
 
     // ---------------------------------------------------------
-    // 6. RENDER CATEGORY PILLS & ZOMATO-STYLE HORIZONTAL CARDS
+    // 7. CATEGORY PILLS, QUICK MENU JUMP & MENU CARDS
     // ---------------------------------------------------------
+    function slugifyCat(cat) {
+      return 'cat-' + cat.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    }
+
     function renderCategoryPills() {
       const container = document.getElementById('category-pills');
       const shortLabels = {
@@ -1159,6 +1436,48 @@
           </button>
         `;
       }).join('');
+
+      // Populate floating Quick Menu Jump sheet
+      const quickList = document.getElementById('quick-menu-list');
+      if (quickList) {
+        const realCats = CATEGORIES.filter(c => c !== 'All');
+        quickList.innerHTML = realCats.map(cat => {
+          const count = MENU_ITEMS.filter(i => i.category === cat).length;
+          return `
+            <button onclick="jumpToCategory('${cat}')" class="w-full px-4 py-3 rounded-2xl flex items-center justify-between text-left hover:bg-ivory/10 transition-colors">
+              <span class="text-sm font-medium text-ivory">${cat}</span>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-gold/20 text-gold">${count}</span>
+            </button>
+          `;
+        }).join('');
+      }
+    }
+
+    function toggleQuickMenu(open) {
+      const modal = document.getElementById('quick-menu-modal');
+      if (open) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+      syncBodyScrollLock();
+    }
+
+    function jumpToCategory(cat) {
+      toggleQuickMenu(false);
+      // Reset category filter so target section is visible and scrollable
+      if (activeCategory !== 'All' && activeCategory !== cat) {
+        activeCategory = 'All';
+        renderCategoryPills();
+        renderMenu();
+      }
+      const target = document.getElementById(slugifyCat(cat));
+      if (target) {
+        const y = target.getBoundingClientRect().top + window.scrollY - 140;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
     }
 
     function selectCategory(cat) {
@@ -1172,16 +1491,27 @@
       renderMenu();
     }
 
-    function toggleBestsellersOnly() {
-      bestsellersOnly = !bestsellersOnly;
-      const btn = document.getElementById('bestseller-toggle');
-      if (bestsellersOnly) {
+    function styleFilterChip(btnId, isActive) {
+      const btn = document.getElementById(btnId);
+      if (!btn) return;
+      if (isActive) {
         btn.classList.add('bg-gold-light', 'border-gold', 'text-espresso');
         btn.classList.remove('bg-ivory', 'border-deep-sage/15', 'text-deep-sage');
       } else {
         btn.classList.remove('bg-gold-light', 'border-gold', 'text-espresso');
         btn.classList.add('bg-ivory', 'border-deep-sage/15', 'text-deep-sage');
       }
+    }
+
+    function toggleBestsellersOnly() {
+      bestsellersOnly = !bestsellersOnly;
+      styleFilterChip('bestseller-toggle', bestsellersOnly);
+      renderMenu();
+    }
+
+    function toggleNutFreeOnly() {
+      nutFreeOnly = !nutFreeOnly;
+      styleFilterChip('nutfree-toggle', nutFreeOnly);
       renderMenu();
     }
 
@@ -1189,10 +1519,10 @@
       activeCategory = 'All';
       searchQuery = '';
       bestsellersOnly = false;
+      nutFreeOnly = false;
       document.getElementById('menu-search').value = '';
-      const btn = document.getElementById('bestseller-toggle');
-      btn.classList.remove('bg-gold-light', 'border-gold', 'text-espresso');
-      btn.classList.add('bg-ivory', 'border-deep-sage/15', 'text-deep-sage');
+      styleFilterChip('bestseller-toggle', false);
+      styleFilterChip('nutfree-toggle', false);
       renderCategoryPills();
       renderMenu();
     }
@@ -1244,7 +1574,7 @@
               role="button"
               tabindex="0"
               aria-label="Zoom ${item.name} photo"
-              class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden border border-gold/25 bg-cream cursor-zoom-in group shadow-soft"
+              class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden border border-gold/25 bg-cream img-shimmer cursor-zoom-in group shadow-soft"
             >
               ${renderSmartImageHTML(item.image, item.name, 'item', item.category, 'w-full h-full object-cover transition-transform duration-300 group-hover:scale-105')}
             </div>
@@ -1264,11 +1594,12 @@
       const filtered = MENU_ITEMS.filter(item => {
         const matchesCat = activeCategory === 'All' || item.category === activeCategory;
         const matchesBest = !bestsellersOnly || item.bestseller;
+        const matchesNutFree = !nutFreeOnly || !item.allergens.includes('Nuts');
         const matchesSearch = !searchQuery ||
           item.name.toLowerCase().includes(searchQuery) ||
           item.desc.toLowerCase().includes(searchQuery) ||
           item.category.toLowerCase().includes(searchQuery);
-        return matchesCat && matchesBest && matchesSearch;
+        return matchesCat && matchesBest && matchesNutFree && matchesSearch;
       });
 
       if (filtered.length === 0) {
@@ -1284,7 +1615,7 @@
       container.innerHTML = catsToRender.map(cat => {
         const items = filtered.filter(i => i.category === cat);
         return `
-          <div class="space-y-4">
+          <div id="${slugifyCat(cat)}" class="space-y-4 scroll-mt-36">
             <div class="flex items-center justify-between border-b border-deep-sage/10 pb-2">
               <h3 class="font-serif text-xl sm:text-2xl font-semibold text-forest-dark">${cat}</h3>
               <span class="text-xs font-semibold text-sage">${items.length} item${items.length > 1 ? 's' : ''}</span>
@@ -1298,13 +1629,32 @@
     }
 
     // ---------------------------------------------------------
-    // 7. PHOTO LIGHTBOX MODAL
+    // 8. PHOTO LIGHTBOX MODAL & 1-TAP SHARE
     // ---------------------------------------------------------
+    function shareDessertItem(item) {
+      const shareText = `Look at this ${item.name} (₹${item.price}) from The OG Dessert Co, Pimple Saudagar! 🍰✨`;
+      const shareUrl = `${CONFIG.siteUrl}#menu`;
+
+      if (navigator.share) {
+        navigator.share({
+          title: `${item.name} — The OG Dessert Co`,
+          text: shareText,
+          url: shareUrl
+        }).catch(() => {});
+      } else {
+        const waShare = `https://wa.me/?text=${encodeURIComponent(`${shareText}\n${shareUrl}`)}`;
+        window.open(waShare, '_blank', 'noopener,noreferrer');
+      }
+    }
+
     function openLightbox(itemId) {
       const item = MENU_ITEMS.find(m => m.id === itemId);
       if (!item) return;
 
-      document.getElementById('lightbox-img-wrap').innerHTML = renderSmartImageHTML(item.image, item.name, 'item', item.category, 'w-full h-full object-cover');
+      const wrap = document.getElementById('lightbox-img-wrap');
+      wrap.classList.add('img-shimmer');
+      wrap.innerHTML = renderSmartImageHTML(item.image, item.name, 'item', item.category, 'w-full h-full object-cover');
+
       document.getElementById('lightbox-title').textContent = item.name;
       document.getElementById('lightbox-weight').textContent = item.weight;
       document.getElementById('lightbox-price').textContent = `₹${item.price}`;
@@ -1331,19 +1681,24 @@
         addBtn.onclick = () => { addToCart(item.id); closeLightbox(); };
       }
 
+      const shareBtn = document.getElementById('lightbox-share-btn');
+      shareBtn.onclick = () => shareDessertItem(item);
+
       const modal = document.getElementById('lightbox-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      syncBodyScrollLock();
     }
 
     function closeLightbox() {
       const modal = document.getElementById('lightbox-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
+      syncBodyScrollLock();
     }
 
     // ---------------------------------------------------------
-    // 8. CART LOGIC (WITH ITEM THUMBNAILS & PERSISTENCE)
+    // 9. CART LOGIC (PERSISTENCE + FREE DELIVERY PROGRESS BAR)
     // ---------------------------------------------------------
     function addToCart(id) {
       const item = MENU_ITEMS.find(m => m.id === id);
@@ -1403,10 +1758,15 @@
       const container = document.getElementById('cart-items-container');
       const footer = document.getElementById('cart-footer');
       const clearBtn = document.getElementById('clear-cart-btn');
+      const progressWrap = document.getElementById('cart-progress-wrap');
+      const progressText = document.getElementById('cart-progress-text');
+      const progressPct = document.getElementById('cart-progress-pct');
+      const progressBar = document.getElementById('cart-progress-bar');
       const navCount = document.getElementById('nav-cart-count');
       const mobileBar = document.getElementById('mobile-cart-bar');
       const mobileCount = document.getElementById('mobile-bar-count');
       const mobileTotal = document.getElementById('mobile-bar-total');
+      const floatingMenuBtn = document.getElementById('floating-menu-btn');
 
       const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
       const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
@@ -1417,17 +1777,23 @@
       void navCount.offsetWidth;
       if (totalQty > 0) navCount.classList.add('badge-pop');
 
+      // Mobile sticky cart bar & lift floating Menu pill cleanly above it
       if (totalQty > 0) {
         mobileBar.classList.remove('hidden');
         mobileCount.textContent = `${totalQty} item${totalQty > 1 ? 's' : ''}`;
         mobileTotal.textContent = `₹${grandTotal}`;
+        floatingMenuBtn.classList.remove('bottom-5');
+        floatingMenuBtn.classList.add('bottom-20');
       } else {
         mobileBar.classList.add('hidden');
+        floatingMenuBtn.classList.remove('bottom-20');
+        floatingMenuBtn.classList.add('bottom-5');
       }
 
       if (cart.length === 0) {
         footer.classList.add('hidden');
         if (clearBtn) clearBtn.classList.add('hidden');
+        if (progressWrap) progressWrap.classList.add('hidden');
         container.innerHTML = `
           <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-3">
             <div class="w-16 h-16 rounded-full bg-cream flex items-center justify-center text-gold text-2xl">✦</div>
@@ -1439,6 +1805,20 @@
         return;
       }
 
+      // Free Delivery Nudge Progress Bar
+      if (progressWrap) {
+        progressWrap.classList.remove('hidden');
+        const remaining = Math.max(0, CONFIG.freeDeliveryThreshold - subtotal);
+        const pct = Math.min(100, Math.round((subtotal / CONFIG.freeDeliveryThreshold) * 100));
+        progressBar.style.width = `${pct}%`;
+        progressPct.textContent = `${pct}%`;
+        if (remaining > 0) {
+          progressText.innerHTML = `Add <strong>₹${remaining}</strong> more to unlock <strong>FREE Delivery</strong>`;
+        } else {
+          progressText.innerHTML = `✦ <strong>FREE Delivery Unlocked!</strong> (Nearby Pune zones)`;
+        }
+      }
+
       footer.classList.remove('hidden');
       if (clearBtn) clearBtn.classList.remove('hidden');
       document.getElementById('cart-subtotal').textContent = `₹${subtotal}`;
@@ -1446,7 +1826,7 @@
 
       container.innerHTML = cart.map(item => `
         <div class="p-3.5 rounded-2xl bg-cream/75 border border-deep-sage/10 flex items-center gap-3">
-          <div class="w-14 h-14 rounded-xl overflow-hidden shrink-0 border border-gold/25 bg-ivory">
+          <div class="w-14 h-14 rounded-xl overflow-hidden shrink-0 border border-gold/25 bg-ivory img-shimmer">
             ${renderSmartImageHTML(item.image, item.name, 'item', item.category)}
           </div>
           <div class="flex-1 min-w-0">
@@ -1466,6 +1846,7 @@
     function toggleCart(open) {
       const backdrop = document.getElementById('cart-backdrop');
       const drawer = document.getElementById('cart-drawer');
+      isCartOpen = open;
       if (open) {
         backdrop.classList.remove('hidden');
         requestAnimationFrame(() => drawer.classList.remove('translate-x-full'));
@@ -1473,10 +1854,11 @@
         drawer.classList.add('translate-x-full');
         setTimeout(() => backdrop.classList.add('hidden'), 280);
       }
+      syncBodyScrollLock();
     }
 
     // ---------------------------------------------------------
-    // 9. DATE NIGHT BOX CUSTOMIZER
+    // 10. DATE NIGHT BOX CUSTOMIZER
     // ---------------------------------------------------------
     function openCustomizer() {
       selectedTubId = TUB_OPTIONS[0].id;
@@ -1485,12 +1867,14 @@
       const modal = document.getElementById('customizer-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      syncBodyScrollLock();
     }
 
     function closeCustomizer() {
       const modal = document.getElementById('customizer-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
+      syncBodyScrollLock();
     }
 
     function selectTub(id) {
@@ -1594,40 +1978,70 @@
     }
 
     // ---------------------------------------------------------
-    // 10. WHATSAPP, ZOMATO & TOAST
+    // 11. SMART WHATSAPP CHECKOUT, ZOMATO & TOAST
     // ---------------------------------------------------------
-    function openWhatsAppModal() {
-      if (cart.length === 0) return;
+    function syncWhatsAppOrderText() {
+      const name = document.getElementById('wa-cust-name').value.trim();
+      const area = document.getElementById('wa-cust-area').value;
+      const address = document.getElementById('wa-cust-address').value.trim();
+      const note = document.getElementById('wa-cust-note').value.trim();
+
+      saveCustomerDetails({ name, area, address, note });
+
       const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
       const grandTotal = subtotal + CONFIG.packagingFee;
+      const freeDeliveryUnlocked = subtotal >= CONFIG.freeDeliveryThreshold;
 
       const lines = [
         'Hello The OG Dessert Co! ✦',
-        'I would like to place an order (Pimple Saudagar, Pune):',
+        `I would like to place an order (${area}, Pune):`,
         '',
         ...cart.map(i => `• ${i.qty}x ${i.name} (${i.meta}) — ₹${i.price * i.qty}`),
         '',
         `Subtotal: ₹${subtotal}`,
         `Spill-Proof Packaging: ₹${CONFIG.packagingFee}`,
+        ...(freeDeliveryUnlocked ? ['Delivery: FREE (₹499+ Offer)'] : []),
         `Grand Total: ₹${grandTotal}`,
         '',
-        'Delivery Address: '
+        `Name: ${name || '[Please add name]'}`,
+        `Area: ${area}`,
+        `Address: ${address || '[Please add flat / society]'}`
       ];
+
+      if (note) {
+        lines.push(`Special Note: ${note}`);
+      }
+
       const msg = lines.join('\n');
       document.getElementById('whatsapp-order-text').value = msg;
 
       const waBase = CONFIG.whatsappNumber ? `https://wa.me/${CONFIG.whatsappNumber}` : 'https://wa.me/';
       document.getElementById('whatsapp-direct-link').href = `${waBase}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function openWhatsAppModal() {
+      if (cart.length === 0) return;
+
+      // Pre-fill saved customer details
+      const saved = loadCustomerDetails();
+      document.getElementById('wa-cust-name').value = saved.name || '';
+      document.getElementById('wa-cust-area').value = saved.area || 'Pimple Saudagar';
+      document.getElementById('wa-cust-address').value = saved.address || '';
+      document.getElementById('wa-cust-note').value = saved.note || '';
+
+      syncWhatsAppOrderText();
 
       const modal = document.getElementById('whatsapp-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      syncBodyScrollLock();
     }
 
     function closeWhatsAppModal() {
       const modal = document.getElementById('whatsapp-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
+      syncBodyScrollLock();
     }
 
     function copyWhatsAppOrder() {
@@ -1657,12 +2071,14 @@
       const modal = document.getElementById('zomato-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      syncBodyScrollLock();
     }
 
     function closeZomatoModal() {
       const modal = document.getElementById('zomato-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
+      syncBodyScrollLock();
     }
 
     function toggleMobileMenu() {
@@ -1681,10 +2097,23 @@
     }
 
     // ---------------------------------------------------------
-    // 11. INITIALIZATION
+    // 12. ESC KEY HANDLER & INITIALIZATION
     // ---------------------------------------------------------
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (!document.getElementById('whatsapp-modal').classList.contains('hidden')) return closeWhatsAppModal();
+      if (!document.getElementById('zomato-modal').classList.contains('hidden')) return closeZomatoModal();
+      if (!document.getElementById('lightbox-modal').classList.contains('hidden')) return closeLightbox();
+      if (!document.getElementById('customizer-modal').classList.contains('hidden')) return closeCustomizer();
+      if (!document.getElementById('quick-menu-modal').classList.contains('hidden')) return toggleQuickMenu(false);
+      if (isCartOpen) return toggleCart(false);
+    });
+
     document.addEventListener('DOMContentLoaded', () => {
       syncTabFavicon();
+      updateLiveKitchenStatus();
+      setInterval(updateLiveKitchenStatus, 60000);
+
       renderBrandAssets();
       renderCategoryPills();
       renderMenu();
