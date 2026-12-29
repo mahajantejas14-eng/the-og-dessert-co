@@ -8,6 +8,13 @@
   <meta name="theme-color" content="#3F4F3E" />
   <link rel="canonical" href="https://mahajantejas14-eng.github.io/" />
 
+  <!-- PWA / Install as App Support -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="The OG Co" />
+
   <!-- Instant Built-in OG Emblem Favicon (Auto-upgraded to images/logo.* if present) -->
   <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%238A9A86' stroke='%23C8A252' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23F8F4EC' stroke='%23C8A252' stroke-width='1.5'/%3E%3Cpath d='M25 22l2-5 3 2.5 2-3.5 2 3.5 3-2.5 2 5z' fill='%23C8A252'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='21' font-weight='700' fill='%233F4F3E'%3EOG%3C/text%3E%3C/svg%3E" />
   <link id="dynamic-apple-icon" rel="apple-touch-icon" href="images/logo.png" />
@@ -126,10 +133,10 @@
     }
 
     /* Card Hover Lift */
-    .menu-card, .bento-card {
+    .menu-card, .bento-card, .review-card {
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
     }
-    .menu-card:hover, .bento-card:hover {
+    .menu-card:hover, .bento-card:hover, .review-card:hover {
       transform: translateY(-3px);
       box-shadow: 0 18px 36px -14px rgba(63, 79, 62, 0.13);
       border-color: rgba(200, 162, 82, 0.55);
@@ -201,6 +208,7 @@
         <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-deep-sage/85">
           <a href="#menu" class="hover:text-gold transition-colors">Menu</a>
           <a href="#menu" onclick="selectCategory('Combos & Dessert Boxes')" class="hover:text-gold transition-colors">Combos</a>
+          <a href="#reviews" class="hover:text-gold transition-colors">Reviews</a>
           <a href="#gifting" class="hover:text-gold transition-colors">Party Orders</a>
           <a href="#faq" class="hover:text-gold transition-colors">FAQs</a>
         </nav>
@@ -233,6 +241,7 @@
     <div id="mobile-menu" class="hidden md:hidden bg-ivory/95 backdrop-blur-md border-t border-gold/20 px-4 py-4 space-y-2.5">
       <a href="#menu" onclick="toggleMobileMenu()" class="block py-1.5 text-sm font-medium text-deep-sage">Explore Menu</a>
       <a href="#menu" onclick="selectCategory('Combos & Dessert Boxes'); toggleMobileMenu();" class="block py-1.5 text-sm font-medium text-deep-sage">Combos &amp; Boxes</a>
+      <a href="#reviews" onclick="toggleMobileMenu()" class="block py-1.5 text-sm font-medium text-deep-sage">Customer Reviews</a>
       <a href="#gifting" onclick="toggleMobileMenu()" class="block py-1.5 text-sm font-medium text-deep-sage">Party &amp; Bulk Orders</a>
       <a href="#faq" onclick="toggleMobileMenu()" class="block py-1.5 text-sm font-medium text-deep-sage">FAQs &amp; Care Guide</a>
       <button onclick="toggleMobileMenu(); handleInstagramClick();" class="block w-full text-left py-1.5 text-sm font-medium text-deep-sage">Instagram</button>
@@ -241,7 +250,7 @@
   </header>
 
   <!-- =========================================================
-  2. EDITORIAL HERO SECTION (LIVE IST STATUS + 16:9 SPREAD)
+  2. EDITORIAL HERO SECTION (LIVE IST STATUS + LAUNCH OFFER)
   ========================================================== -->
   <section id="top" class="relative pt-28 pb-12 sm:pt-36 sm:pb-20 hero-mesh overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -273,8 +282,18 @@
             Freshly crafted daily in small batches. Velvety <strong class="text-forest-dark font-semibold">Signature Tiramisu Tubs</strong>, molten <strong class="text-forest-dark font-semibold">Gooey Fudge Brownies</strong>, and chilled <strong class="text-forest-dark font-semibold">Tres Leches</strong> — delivered across Pimple Saudagar &amp; Pune.
           </p>
 
+          <!-- Launch Promo Strip (1-tap copy / apply) -->
+          <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-2xl bg-gold-light/70 border border-gold/45 text-xs text-espresso">
+            <span class="font-bold">✦ Direct Order Offer:</span>
+            <span>Use</span>
+            <button onclick="copyCouponCode('OG10')" class="px-2 py-0.5 rounded-md bg-forest-dark text-gold font-mono font-bold tracking-wider hover:bg-deep-sage transition-colors">OG10</button>
+            <span>for <strong>10% OFF</strong> or</span>
+            <button onclick="copyCouponCode('FIRST50')" class="px-2 py-0.5 rounded-md bg-forest-dark text-gold font-mono font-bold tracking-wider hover:bg-deep-sage transition-colors">FIRST50</button>
+            <span>(₹50 off ₹399+)</span>
+          </div>
+
           <!-- Dual CTAs -->
-          <div class="flex flex-wrap items-center gap-3 pt-2">
+          <div class="flex flex-wrap items-center gap-3 pt-1">
             <a href="#menu" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-deep-sage text-ivory text-sm font-semibold hover:bg-forest-dark transition-all shadow-luxury">
               <span>Explore Menu</span>
               <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3"/></svg>
@@ -393,9 +412,31 @@
   </section>
 
   <!-- =========================================================
-  4. ABOUT OUR CRAFT (BENTO HIGHLIGHTS)
+  4. CUSTOMER REVIEWS STRIP ("PIMPLE SAUDAGAR LOVES US")
   ========================================================== -->
-  <section id="about" class="py-10 sm:py-14">
+  <section id="reviews" class="py-10 sm:py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold">Taster &amp; Customer Love</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-forest-dark mt-1.5">Pimple Saudagar Loves Us</h2>
+        </div>
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-ivory border border-gold/35 shadow-soft text-xs font-semibold text-forest-dark self-start sm:self-auto">
+          <span class="text-gold text-sm">★★★★★</span>
+          <span>4.9 / 5 Average Rating</span>
+        </div>
+      </div>
+
+      <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Populated from REVIEWS array in JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+  5. ABOUT OUR CRAFT (BENTO HIGHLIGHTS)
+  ========================================================== -->
+  <section id="about" class="py-8 sm:py-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
         <div class="bento-card rounded-3xl bg-ivory border border-deep-sage/10 p-6 space-y-2.5">
@@ -428,7 +469,7 @@
   </section>
 
   <!-- =========================================================
-  5. PARTY, BIRTHDAY & CORPORATE GIFTING BANNER
+  6. PARTY, BIRTHDAY & CORPORATE GIFTING BANNER
   ========================================================== -->
   <section id="gifting" class="py-6 sm:py-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
@@ -458,7 +499,7 @@
   </section>
 
   <!-- =========================================================
-  6. COMPACT FAQ & DESSERT CARE ACCORDION
+  7. COMPACT FAQ & DESSERT CARE ACCORDION
   ========================================================== -->
   <section id="faq" class="py-10 sm:py-14">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
@@ -505,7 +546,7 @@
             <svg class="faq-chevron w-5 h-5 text-gold shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
           </summary>
           <p class="mt-3 text-xs sm:text-sm text-deep-sage/80 leading-relaxed">
-            Absolutely! Even before 4:00 PM, you can add items to your bag, mention your preferred delivery slot or handwritten birthday note in the WhatsApp checkout form, and send it directly to us.
+            Absolutely! Even before 4:00 PM, you can add items to your bag, apply promo code <strong>OG10</strong>, mention your preferred delivery slot or handwritten birthday note in the WhatsApp checkout form, and send it directly to us.
           </p>
         </details>
       </div>
@@ -513,7 +554,7 @@
   </section>
 
   <!-- =========================================================
-  7. EDITORIAL FOOTER
+  8. EDITORIAL FOOTER (WITH AUTO-DETECT PWA INSTALL BUTTON)
   ========================================================== -->
   <footer class="bg-forest-dark text-ivory pt-14 pb-28 md:pb-12 mt-4">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -551,6 +592,7 @@
             <button onclick="handleInstagramClick()" class="text-left text-ivory/80 hover:text-gold transition-colors">Follow on Instagram →</button>
             <button onclick="openCustomizer()" class="text-left text-ivory/80 hover:text-gold transition-colors">Customize Date Night Box →</button>
             <button onclick="toggleCart(true)" class="text-left text-ivory/80 hover:text-gold transition-colors">View Your Bag →</button>
+            <button id="install-app-btn" onclick="triggerPWAInstall()" class="hidden text-left text-gold font-semibold hover:underline">✦ Install Dessert App →</button>
           </div>
         </div>
       </div>
@@ -606,12 +648,12 @@
   </div>
 
   <!-- =========================================================
-       SLIDE-OVER CART DRAWER (WITH FREE DELIVERY PROGRESS BAR)
+       SLIDE-OVER CART DRAWER (FREE DELIVERY + COUPON ENGINE)
   ========================================================== -->
   <div id="cart-backdrop" onclick="toggleCart(false)" class="fixed inset-0 bg-forest-dark/50 backdrop-blur-sm z-50 hidden transition-opacity"></div>
   <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-ivory z-50 shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col">
     <!-- Drawer Header -->
-    <div class="px-6 py-5 border-b border-deep-sage/10 flex items-center justify-between bg-cream/70">
+    <div class="px-6 py-4 border-b border-deep-sage/10 flex items-center justify-between bg-cream/70">
       <div>
         <h3 class="font-serif text-xl font-semibold text-forest-dark">Your Dessert Bag</h3>
         <p class="text-xs text-sage">Pimple Saudagar • 100% Eggless</p>
@@ -627,7 +669,7 @@
     </div>
 
     <!-- Free Delivery Progress Nudge Bar -->
-    <div id="cart-progress-wrap" class="hidden px-5 py-3 bg-gold-light/65 border-b border-gold/30 space-y-1.5">
+    <div id="cart-progress-wrap" class="hidden px-5 py-2.5 bg-gold-light/65 border-b border-gold/30 space-y-1.5">
       <div class="flex items-center justify-between text-xs font-semibold text-espresso">
         <span id="cart-progress-text">Add ₹499 more for FREE Delivery</span>
         <span id="cart-progress-pct" class="text-[11px] text-deep-sage">0%</span>
@@ -643,22 +685,59 @@
     </div>
 
     <!-- Drawer Footer -->
-    <div id="cart-footer" class="border-t border-deep-sage/10 bg-cream/80 p-5 space-y-4 hidden">
+    <div id="cart-footer" class="border-t border-deep-sage/10 bg-cream/85 p-4 sm:p-5 space-y-3.5 hidden">
       <!-- Quick 1-Tap Upsells -->
       <div class="space-y-1.5">
         <p class="text-[11px] font-bold uppercase tracking-wider text-sage">Pair With Warm Dips</p>
-        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5">
           <button onclick="addToCart('addon-choco-dip')" class="shrink-0 px-3 py-1.5 rounded-full bg-ivory border border-gold/40 text-xs font-medium text-deep-sage hover:border-gold">+ Choco Dip ₹39</button>
           <button onclick="addToCart('addon-nutella-dip')" class="shrink-0 px-3 py-1.5 rounded-full bg-ivory border border-gold/40 text-xs font-medium text-deep-sage hover:border-gold">+ Nutella Dip ₹59</button>
           <button onclick="addToCart('addon-crumble')" class="shrink-0 px-3 py-1.5 rounded-full bg-ivory border border-gold/40 text-xs font-medium text-deep-sage hover:border-gold">+ Crumble ₹39</button>
         </div>
       </div>
 
+      <!-- Launch Promo / Coupon Code Engine -->
+      <div class="border-t border-deep-sage/10 pt-3 space-y-2">
+        <div id="coupon-input-row" class="flex gap-2">
+          <input
+            id="coupon-input"
+            type="text"
+            placeholder="Promo code (e.g. OG10)"
+            onkeydown="if(event.key==='Enter'){ applyCouponFromInput(); }"
+            class="flex-1 px-3.5 py-2 rounded-xl bg-ivory border border-deep-sage/15 text-xs uppercase tracking-wider font-semibold text-forest-dark placeholder:normal-case placeholder:tracking-normal placeholder:font-normal placeholder:text-deep-sage/45 focus:outline-none focus:border-gold"
+          />
+          <button onclick="applyCouponFromInput()" class="px-4 py-2 rounded-xl bg-forest-dark text-gold text-xs font-bold hover:bg-deep-sage transition-colors">
+            Apply
+          </button>
+        </div>
+
+        <!-- 1-Tap Available Coupon Chips -->
+        <div id="coupon-quick-chips" class="flex flex-wrap items-center gap-1.5">
+          <span class="text-[10px] font-semibold text-sage">Offers:</span>
+          <button onclick="applyCoupon('OG10')" class="px-2.5 py-0.5 rounded-full bg-ivory border border-dashed border-gold text-[10px] font-bold text-espresso hover:bg-gold-light transition-colors">OG10 (10% off)</button>
+          <button onclick="applyCoupon('FIRST50')" class="px-2.5 py-0.5 rounded-full bg-ivory border border-dashed border-gold text-[10px] font-bold text-espresso hover:bg-gold-light transition-colors">FIRST50 (₹50 off ₹399+)</button>
+        </div>
+
+        <!-- Applied Coupon Pill / Status -->
+        <div id="coupon-applied-box" class="hidden items-center justify-between px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-xs">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-emerald-700 font-bold">✓</span>
+            <span id="coupon-applied-label" class="font-semibold text-emerald-900 truncate">OG10 applied</span>
+          </div>
+          <button onclick="removeCoupon()" class="text-[11px] font-bold text-red-700 hover:underline shrink-0 ml-2">Remove</button>
+        </div>
+        <p id="coupon-hint" class="hidden text-[11px] font-medium text-amber-800"></p>
+      </div>
+
       <!-- Bill Breakdown -->
-      <div class="space-y-1.5 text-sm border-t border-deep-sage/10 pt-3">
+      <div class="space-y-1 text-sm border-t border-deep-sage/10 pt-3">
         <div class="flex justify-between text-deep-sage/80">
           <span>Item Subtotal</span>
           <span id="cart-subtotal">₹0</span>
+        </div>
+        <div id="cart-discount-row" class="hidden justify-between text-emerald-700 font-medium">
+          <span id="cart-discount-label">Promo Discount</span>
+          <span id="cart-discount-amount">-₹0</span>
         </div>
         <div class="flex justify-between text-deep-sage/80">
           <span>Spill-Proof Packaging</span>
@@ -671,11 +750,11 @@
       </div>
 
       <!-- Action Buttons -->
-      <div class="grid grid-cols-1 gap-2.5 pt-1">
+      <div class="grid grid-cols-1 gap-2 pt-0.5">
         <button onclick="openWhatsAppModal()" class="w-full py-3.5 rounded-full bg-deep-sage text-ivory text-sm font-semibold hover:bg-forest-dark transition-all shadow-soft">
           Checkout via WhatsApp
         </button>
-        <button onclick="openZomatoModal()" class="w-full py-3.5 rounded-full bg-ivory border border-gold/60 text-forest-dark text-xs font-semibold hover:bg-gold-light/60 transition-all">
+        <button onclick="openZomatoModal()" class="w-full py-3 rounded-full bg-ivory border border-gold/60 text-forest-dark text-xs font-semibold hover:bg-gold-light/60 transition-all">
           Order on Zomato
         </button>
       </div>
@@ -819,7 +898,7 @@
 
       <div class="flex gap-2.5">
         <button onclick="copyWhatsAppOrder()" class="flex-1 py-3 rounded-full bg-ivory border border-gold/60 text-forest-dark text-xs font-semibold hover:bg-gold-light/60 transition-all">Copy Order</button>
-        <a id="whatsapp-direct-link" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 rounded-full bg-deep-sage text-ivory text-xs font-semibold text-center hover:bg-forest-dark transition-all shadow-soft">Send on WhatsApp</a>
+        <a id="whatsapp-direct-link" href="#" target="_blank" rel="noopener noreferrer" onclick="trackEvent('whatsapp_order_sent')" class="flex-1 py-3 rounded-full bg-deep-sage text-ivory text-xs font-semibold text-center hover:bg-forest-dark transition-all shadow-soft">Send on WhatsApp</a>
       </div>
     </div>
   </div>
@@ -856,7 +935,7 @@
   ========================================================== -->
   <script>
     // ---------------------------------------------------------
-    // OWNER CONFIGURATION (Update your live links anytime here!)
+    // OWNER CONFIGURATION (Update links, offers & analytics IDs here!)
     // ---------------------------------------------------------
     const CONFIG = {
       whatsappNumber: '917588406143',
@@ -866,9 +945,111 @@
       storeTimings: '4:00 PM – 1:00 AM',
       packagingFee: 20,
       freeDeliveryThreshold: 499,
+      // Free Visitor Analytics (leave blank until you create your free IDs)
+      clarityId: '',       // Microsoft Clarity Project ID (clarity.microsoft.com)
+      gaMeasurementId: '', // Google Analytics 4 ID (e.g. 'G-XXXXXXXXXX')
+      // LocalStorage Keys
       cartStorageKey: 'og_dessert_co_cart_v1',
-      customerStorageKey: 'og_dessert_co_customer_v1'
+      customerStorageKey: 'og_dessert_co_customer_v1',
+      couponStorageKey: 'og_dessert_co_coupon_v1'
     };
+
+    // Launch Promo Codes (Edit or add more codes anytime)
+    const COUPONS = {
+      OG10: {
+        code: 'OG10',
+        type: 'percent',
+        value: 10,
+        maxDiscount: 150,
+        minOrder: 0,
+        label: '10% OFF (up to ₹150)'
+      },
+      FIRST50: {
+        code: 'FIRST50',
+        type: 'flat',
+        value: 50,
+        minOrder: 399,
+        label: '₹50 OFF on ₹399+'
+      }
+    };
+
+    // Customer Reviews (Replace with your latest customer quotes anytime!)
+    const REVIEWS = [
+      {
+        name: 'Aditi Kulkarni',
+        area: 'Pimple Saudagar',
+        rating: 5,
+        ordered: 'Lotus Biscoff Tiramisu',
+        quote: 'Honestly the creamiest eggless tiramisu I have had in Pune. Not overly sweet, super fresh mascarpone, and the spill-proof tub arrived chilled.'
+      },
+      {
+        name: 'Siddharth Deshmukh',
+        area: 'Wakad',
+        rating: 5,
+        ordered: 'Date Night Box',
+        quote: 'Ordered the Date Night Box at 11:30 PM — microwaved the Nutella brownie for 15 seconds like they suggested and it was pure molten heaven.'
+      },
+      {
+        name: 'Neha Joshi',
+        area: 'Rahatani',
+        rating: 5,
+        ordered: 'Rasmalai Tres Leches',
+        quote: 'The saffron cardamom milk soak is spot on! Loved the packaging too — already planning to order the Assorted Brownie Box for my sister’s birthday.'
+      }
+    ];
+
+    // ---------------------------------------------------------
+    // 0. FREE VISITOR ANALYTICS LOADER (CLARITY + GA4) & PWA HOOK
+    // ---------------------------------------------------------
+    function initAnalytics() {
+      if (CONFIG.clarityId) {
+        (function(c, l, a, r, i, t, y) {
+          c[a] = c[a] || function() { (c[a].q = c[a].q || []).push(arguments); };
+          t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+          y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, 'clarity', 'script', CONFIG.clarityId);
+      }
+
+      if (CONFIG.gaMeasurementId) {
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = `https://www.googletagmanager.com/gtag/js?id=${CONFIG.gaMeasurementId}`;
+        document.head.appendChild(script);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function() { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', CONFIG.gaMeasurementId);
+      }
+    }
+
+    function trackEvent(eventName, params = {}) {
+      try {
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', eventName, params);
+        }
+        if (typeof window.clarity === 'function') {
+          window.clarity('event', eventName);
+        }
+      } catch (e) {}
+    }
+
+    let deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById('install-app-btn');
+      if (btn) btn.classList.remove('hidden');
+    });
+
+    function triggerPWAInstall() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      deferredInstallPrompt.userChoice.finally(() => {
+        deferredInstallPrompt = null;
+        const btn = document.getElementById('install-app-btn');
+        if (btn) btn.classList.add('hidden');
+      });
+    }
 
     // ---------------------------------------------------------
     // 1. CUSTOM SVG BRAND EMBLEM & CATEGORY PLACEHOLDERS
@@ -1020,12 +1201,10 @@
     // ---------------------------------------------------------
     function updateLiveKitchenStatus() {
       const now = new Date();
-      // Convert local clock to IST (UTC + 5:30)
       const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
       const istDate = new Date(utcMs + 5.5 * 3600000);
       const hour = istDate.getHours();
 
-      // Open from 16:00 (4 PM) through 00:59 (1 AM)
       const isOpen = hour >= 16 || hour < 1;
 
       const ping = document.getElementById('status-ping');
@@ -1323,6 +1502,22 @@
       } catch (e) {}
     }
 
+    function loadCouponFromStorage() {
+      try {
+        const code = (localStorage.getItem(CONFIG.couponStorageKey) || '').toUpperCase();
+        return COUPONS[code] ? code : '';
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function saveCouponToStorage() {
+      try {
+        if (appliedCouponCode) localStorage.setItem(CONFIG.couponStorageKey, appliedCouponCode);
+        else localStorage.removeItem(CONFIG.couponStorageKey);
+      } catch (e) {}
+    }
+
     function loadCustomerDetails() {
       try {
         const saved = localStorage.getItem(CONFIG.customerStorageKey);
@@ -1343,6 +1538,7 @@
     let bestsellersOnly = false;
     let nutFreeOnly = false;
     let cart = loadCartFromStorage();
+    let appliedCouponCode = loadCouponFromStorage();
     let isCartOpen = false;
 
     let selectedTubId = TUB_OPTIONS[0].id;
@@ -1358,7 +1554,7 @@
     }
 
     // ---------------------------------------------------------
-    // 6. RENDER BRAND ASSETS, LINKS & PARTY INQUIRY
+    // 6. RENDER BRAND ASSETS, REVIEWS, LINKS & PARTY INQUIRY
     // ---------------------------------------------------------
     function renderBrandAssets() {
       document.getElementById('nav-logo').innerHTML = renderSmartImageHTML('images/logo.png', 'The OG Dessert Co Logo', 'logo');
@@ -1389,11 +1585,34 @@
         zomatoLink.textContent = 'Open Zomato';
       } else {
         zomatoTitle.textContent = 'Launching on Zomato Soon';
-        zomatoText.innerHTML = `Our Zomato storefront for <strong class="text-forest-dark">The OG Dessert Co</strong> (Pimple Saudagar, Pune) is going live soon! Until then, order fresh daily from <strong>${CONFIG.storeTimings}</strong> directly via WhatsApp.`;
+        zomatoText.innerHTML = `Our Zomato storefront for <strong class="text-forest-dark">The OG Dessert Co</strong> (Pimple Saudagar, Pune) is going live soon! Until then, order fresh daily from <strong>${CONFIG.storeTimings}</strong> directly via WhatsApp (use code <strong>OG10</strong> for 10% OFF).`;
         const directMsg = encodeURIComponent('Hello The OG Dessert Co! ✦ I would like to place a dessert order in Pimple Saudagar, Pune.');
         zomatoLink.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${directMsg}`;
         zomatoLink.textContent = 'Order on WhatsApp';
       }
+    }
+
+    function renderReviews() {
+      const grid = document.getElementById('reviews-grid');
+      if (!grid) return;
+      grid.innerHTML = REVIEWS.map(r => `
+        <article class="review-card rounded-3xl bg-ivory border border-deep-sage/12 p-6 flex flex-col justify-between gap-4 shadow-soft">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-gold text-sm tracking-wider">${'★'.repeat(r.rating)}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-cream text-[10px] font-semibold text-deep-sage">${r.ordered}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-deep-sage/85 leading-relaxed">“${r.quote}”</p>
+          </div>
+          <div class="pt-3 border-t border-deep-sage/10 flex items-center justify-between">
+            <div>
+              <p class="font-serif text-sm font-semibold text-forest-dark">${r.name}</p>
+              <p class="text-[11px] text-sage">${r.area}, Pune</p>
+            </div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">Verified</span>
+          </div>
+        </article>
+      `).join('');
     }
 
     function handleInstagramClick() {
@@ -1402,6 +1621,20 @@
       } else {
         showToast('Instagram page launching soon!');
       }
+    }
+
+    function copyCouponCode(code) {
+      if (cart.length > 0) {
+        applyCoupon(code);
+        toggleCart(true);
+        return;
+      }
+      appliedCouponCode = code;
+      saveCouponToStorage();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).catch(() => {});
+      }
+      showToast(`Code ${code} saved — add desserts to apply!`);
     }
 
     // ---------------------------------------------------------
@@ -1437,7 +1670,6 @@
         `;
       }).join('');
 
-      // Populate floating Quick Menu Jump sheet
       const quickList = document.getElementById('quick-menu-list');
       if (quickList) {
         const realCats = CATEGORIES.filter(c => c !== 'All');
@@ -1467,7 +1699,6 @@
 
     function jumpToCategory(cat) {
       toggleQuickMenu(false);
-      // Reset category filter so target section is visible and scrollable
       if (activeCategory !== 'All' && activeCategory !== cat) {
         activeCategory = 'All';
         renderCategoryPills();
@@ -1634,6 +1865,7 @@
     function shareDessertItem(item) {
       const shareText = `Look at this ${item.name} (₹${item.price}) from The OG Dessert Co, Pimple Saudagar! 🍰✨`;
       const shareUrl = `${CONFIG.siteUrl}#menu`;
+      trackEvent('share_dessert', { item_name: item.name });
 
       if (navigator.share) {
         navigator.share({
@@ -1650,6 +1882,8 @@
     function openLightbox(itemId) {
       const item = MENU_ITEMS.find(m => m.id === itemId);
       if (!item) return;
+
+      trackEvent('view_item', { item_name: item.name, price: item.price });
 
       const wrap = document.getElementById('lightbox-img-wrap');
       wrap.classList.add('img-shimmer');
@@ -1698,8 +1932,81 @@
     }
 
     // ---------------------------------------------------------
-    // 9. CART LOGIC (PERSISTENCE + FREE DELIVERY PROGRESS BAR)
+    // 9. CART LOGIC, FREE DELIVERY BAR & COUPON ENGINE
     // ---------------------------------------------------------
+    function calculateCartTotals() {
+      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+      let discount = 0;
+      let activeCoupon = null;
+      let couponHint = '';
+
+      if (appliedCouponCode && COUPONS[appliedCouponCode]) {
+        const coupon = COUPONS[appliedCouponCode];
+        if (subtotal >= coupon.minOrder) {
+          activeCoupon = coupon;
+          if (coupon.type === 'percent') {
+            discount = Math.round((subtotal * coupon.value) / 100);
+            if (coupon.maxDiscount) discount = Math.min(discount, coupon.maxDiscount);
+          } else if (coupon.type === 'flat') {
+            discount = Math.min(subtotal, coupon.value);
+          }
+        } else if (subtotal > 0) {
+          const need = coupon.minOrder - subtotal;
+          couponHint = `Add ₹${need} more to unlock code ${coupon.code} (${coupon.label}).`;
+        }
+      }
+
+      const grandTotal = subtotal > 0 ? Math.max(0, subtotal - discount) + CONFIG.packagingFee : 0;
+      return { totalQty, subtotal, discount, activeCoupon, couponHint, grandTotal };
+    }
+
+    function applyCouponFromInput() {
+      const input = document.getElementById('coupon-input');
+      if (!input) return;
+      const code = input.value.trim().toUpperCase();
+      if (!code) {
+        showToast('Enter a promo code like OG10');
+        return;
+      }
+      applyCoupon(code);
+    }
+
+    function applyCoupon(rawCode) {
+      const code = (rawCode || '').trim().toUpperCase();
+      const coupon = COUPONS[code];
+      if (!coupon) {
+        showToast('Invalid promo code. Try OG10 or FIRST50.');
+        return;
+      }
+
+      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      if (subtotal > 0 && subtotal < coupon.minOrder) {
+        const need = coupon.minOrder - subtotal;
+        showToast(`Add ₹${need} more to use ${coupon.code}`);
+        appliedCouponCode = code;
+        saveCouponToStorage();
+        renderCart();
+        return;
+      }
+
+      appliedCouponCode = code;
+      saveCouponToStorage();
+      const input = document.getElementById('coupon-input');
+      if (input) input.value = '';
+      renderCart();
+      trackEvent('apply_coupon', { coupon: code });
+      showToast(`Promo ${code} applied!`);
+    }
+
+    function removeCoupon() {
+      appliedCouponCode = '';
+      saveCouponToStorage();
+      renderCart();
+      showToast('Promo code removed');
+    }
+
     function addToCart(id) {
       const item = MENU_ITEMS.find(m => m.id === id);
       if (!item) return;
@@ -1722,6 +2029,7 @@
       saveCartToStorage();
       renderMenu();
       renderCart();
+      trackEvent('add_to_cart', { item_name: item.name, value: item.price });
       showToast(`Added ${item.name}`);
     }
 
@@ -1748,7 +2056,9 @@
     function clearCart() {
       if (cart.length === 0) return;
       cart = [];
+      appliedCouponCode = '';
       saveCartToStorage();
+      saveCouponToStorage();
       renderMenu();
       renderCart();
       showToast('Bag cleared');
@@ -1768,16 +2078,13 @@
       const mobileTotal = document.getElementById('mobile-bar-total');
       const floatingMenuBtn = document.getElementById('floating-menu-btn');
 
-      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
-      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-      const grandTotal = subtotal > 0 ? subtotal + CONFIG.packagingFee : 0;
+      const { totalQty, subtotal, discount, activeCoupon, couponHint, grandTotal } = calculateCartTotals();
 
       navCount.textContent = totalQty;
       navCount.classList.remove('badge-pop');
       void navCount.offsetWidth;
       if (totalQty > 0) navCount.classList.add('badge-pop');
 
-      // Mobile sticky cart bar & lift floating Menu pill cleanly above it
       if (totalQty > 0) {
         mobileBar.classList.remove('hidden');
         mobileCount.textContent = `${totalQty} item${totalQty > 1 ? 's' : ''}`;
@@ -1798,7 +2105,7 @@
           <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-3">
             <div class="w-16 h-16 rounded-full bg-cream flex items-center justify-center text-gold text-2xl">✦</div>
             <h4 class="font-serif text-lg font-semibold text-forest-dark">Your bag is empty</h4>
-            <p class="text-xs text-deep-sage/70 max-w-xs">Add a chilled Tiramisu tub, gooey brownie, or build your own Date Night Box.</p>
+            <p class="text-xs text-deep-sage/70 max-w-xs">Add a chilled Tiramisu tub, gooey brownie, or build your own Date Night Box. Use code <strong>OG10</strong> for 10% off!</p>
             <button onclick="toggleCart(false)" class="mt-2 px-5 py-2.5 rounded-full bg-deep-sage text-ivory text-xs font-semibold">Browse Menu</button>
           </div>
         `;
@@ -1817,6 +2124,42 @@
         } else {
           progressText.innerHTML = `✦ <strong>FREE Delivery Unlocked!</strong> (Nearby Pune zones)`;
         }
+      }
+
+      // Coupon UI State
+      const couponInputRow = document.getElementById('coupon-input-row');
+      const couponChips = document.getElementById('coupon-quick-chips');
+      const couponAppliedBox = document.getElementById('coupon-applied-box');
+      const couponAppliedLabel = document.getElementById('coupon-applied-label');
+      const couponHintEl = document.getElementById('coupon-hint');
+      const discountRow = document.getElementById('cart-discount-row');
+      const discountLabel = document.getElementById('cart-discount-label');
+      const discountAmount = document.getElementById('cart-discount-amount');
+
+      if (activeCoupon && discount > 0) {
+        couponInputRow.classList.add('hidden');
+        couponChips.classList.add('hidden');
+        couponAppliedBox.classList.remove('hidden');
+        couponAppliedBox.classList.add('flex');
+        couponAppliedLabel.textContent = `${activeCoupon.code} applied — You save ₹${discount}!`;
+        discountRow.classList.remove('hidden');
+        discountRow.classList.add('flex');
+        discountLabel.textContent = `Promo (${activeCoupon.code})`;
+        discountAmount.textContent = `-₹${discount}`;
+      } else {
+        couponInputRow.classList.remove('hidden');
+        couponChips.classList.remove('hidden');
+        couponAppliedBox.classList.add('hidden');
+        couponAppliedBox.classList.remove('flex');
+        discountRow.classList.add('hidden');
+        discountRow.classList.remove('flex');
+      }
+
+      if (couponHint) {
+        couponHintEl.textContent = couponHint;
+        couponHintEl.classList.remove('hidden');
+      } else {
+        couponHintEl.classList.add('hidden');
       }
 
       footer.classList.remove('hidden');
@@ -1974,6 +2317,7 @@
       renderMenu();
       renderCart();
       toggleCart(true);
+      trackEvent('add_to_cart', { item_name: 'Date Night Box (Custom)', value: finalPrice });
       showToast('Custom Date Night Box added!');
     }
 
@@ -1988,8 +2332,7 @@
 
       saveCustomerDetails({ name, area, address, note });
 
-      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
-      const grandTotal = subtotal + CONFIG.packagingFee;
+      const { subtotal, discount, activeCoupon, grandTotal } = calculateCartTotals();
       const freeDeliveryUnlocked = subtotal >= CONFIG.freeDeliveryThreshold;
 
       const lines = [
@@ -1999,6 +2342,7 @@
         ...cart.map(i => `• ${i.qty}x ${i.name} (${i.meta}) — ₹${i.price * i.qty}`),
         '',
         `Subtotal: ₹${subtotal}`,
+        ...(activeCoupon && discount > 0 ? [`Promo (${activeCoupon.code}): -₹${discount}`] : []),
         `Spill-Proof Packaging: ₹${CONFIG.packagingFee}`,
         ...(freeDeliveryUnlocked ? ['Delivery: FREE (₹499+ Offer)'] : []),
         `Grand Total: ₹${grandTotal}`,
@@ -2022,7 +2366,6 @@
     function openWhatsAppModal() {
       if (cart.length === 0) return;
 
-      // Pre-fill saved customer details
       const saved = loadCustomerDetails();
       document.getElementById('wa-cust-name').value = saved.name || '';
       document.getElementById('wa-cust-area').value = saved.area || 'Pimple Saudagar';
@@ -2030,6 +2373,7 @@
       document.getElementById('wa-cust-note').value = saved.note || '';
 
       syncWhatsAppOrderText();
+      trackEvent('begin_checkout', { value: calculateCartTotals().grandTotal });
 
       const modal = document.getElementById('whatsapp-modal');
       modal.classList.remove('hidden');
@@ -2110,11 +2454,13 @@
     });
 
     document.addEventListener('DOMContentLoaded', () => {
+      initAnalytics();
       syncTabFavicon();
       updateLiveKitchenStatus();
       setInterval(updateLiveKitchenStatus, 60000);
 
       renderBrandAssets();
+      renderReviews();
       renderCategoryPills();
       renderMenu();
       renderCart();
