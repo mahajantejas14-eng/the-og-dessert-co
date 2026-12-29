@@ -526,36 +526,6 @@
       </div>
     </div>
   </div>
-
-  <!-- =========================================================
-       OWNER PREVIEW: TEST LOCAL PHOTOS MODAL
-  ========================================================== -->
-  <div id="owner-preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-dark/65 backdrop-blur-sm">
-    <div class="bg-ivory rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-gold/35 space-y-4">
-      <div class="flex items-center justify-between">
-        <div>
-          <span class="text-[10px] font-bold uppercase tracking-widest text-gold">Owner Tool</span>
-          <h3 class="font-serif text-xl font-semibold text-forest-dark">Test Local Photos Live</h3>
-        </div>
-        <button onclick="closeOwnerPreviewModal()" class="p-1.5 rounded-full hover:bg-deep-sage/10 text-deep-sage">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
-      </div>
-      <p class="text-xs text-deep-sage/80 leading-relaxed">
-        Select your renamed image files (e.g. <code class="bg-cream px-1.5 py-0.5 rounded">classic-tiramisu.png</code>, <code class="bg-cream px-1.5 py-0.5 rounded">hero-spread.png</code>, <code class="bg-cream px-1.5 py-0.5 rounded">logo.png</code>) from your device to preview them live on this page before uploading to GitHub's <code class="bg-cream px-1.5 py-0.5 rounded">images/</code> folder.
-      </p>
-      <label class="block w-full p-6 rounded-2xl border-2 border-dashed border-gold/60 bg-cream/60 text-center cursor-pointer hover:bg-gold-light/40 transition-colors">
-        <input id="local-photo-input" type="file" accept="image/*" multiple onchange="handleLocalPhotoUpload(this.files)" class="hidden" />
-        <span class="block font-serif text-base font-semibold text-forest-dark">Click to Select Image Files</span>
-        <span class="block text-xs text-sage mt-1">Supports .png, .jpg, .jpeg, .webp (stays private in your browser)</span>
-      </label>
-      <div id="local-upload-status" class="text-xs text-emerald-800 font-medium hidden"></div>
-      <div class="flex justify-end pt-2">
-        <button onclick="closeOwnerPreviewModal()" class="px-5 py-2.5 rounded-full bg-deep-sage text-ivory text-xs font-semibold">Done</button>
-      </div>
-    </div>
-  </div>
-
   <!-- =========================================================
        WHATSAPP ORDER PREVIEW & COPY MODAL
   ========================================================== -->
