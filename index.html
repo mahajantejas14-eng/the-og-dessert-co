@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The OG Dessert Co — Royal Indulgence, Delivered | Pimple Saudagar, Pune</title>
+  <meta name="description" content="100% Eggless artisanal dessert cloud kitchen in Pimple Saudagar, Pune. Signature Tiramisu Tubs, Gooey Fudge Brownies, and Chilled Tres Leches delivered daily 5 PM – 1 AM." />
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F8F4EC',
+            ivory: '#FFFDF9',
+            sage: '#8A9A86',
+            'sage-light': '#E9EFE7',
+            'deep-sage': '#2E3B2D',
+            gold: '#C8A252',
+            'gold-light': '#F4EBD7',
+            espresso: '#3A261D',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -10px rgba(46, 59, 45, 0.08)',
+            'luxury': '0 20px 50px -15px rgba(46, 59, 45, 0.14)',
+            'gold-glow': '0 10px 25px -5px rgba(200, 162, 82, 0.28)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-cream: #F8F4EC;
+      --surface-ivory: #FFFDF9;
+      --brand-sage: #8A9A86;
+      --deep-sage: #2E3B2D;
+      --champagne-gold: #C8A252;
+      --espresso-cocoa: #3A261D;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--deep-sage);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle paper grain overlay */
+    .paper-texture {
+      background-image: radial-gradient(rgba(46, 59, 45, 0.035) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* Ambient Hero Mesh Glow */
+    .hero-mesh {
+      background:
+        radial-gradient(circle at 15% 20%, rgba(138, 154, 134, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(200, 162, 82, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(58, 38, 29, 0.06) 0%, transparent 50%);
+    }
+
+    /* Glassmorphism Navbar */
+    .glass-nav {
+      background: rgba(248, 244, 236, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(200, 162, 82, 0.2);
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Bento Card Hover */
+    .bento-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .bento-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px -15px rgba(46, 59, 45, 0.12);
+      border-color: rgba(200, 162, 82, 0.5);
+    }
+
+    /* Floating Animation */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+
+    /* Cart Badge Pop */
+    @keyframes badgePop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.35); }
+      100% { transform: scale(1); }
+    }
+    .badge-pop {
+      animation: badgePop 0.3s ease-out;
+    }
+
+    /* Hide scrollbar for horizontal pill filters */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Custom Veg Dot */
+    .veg-dot {
+      width: 14px;
+      height: 14px;
+      border: 1.5px solid #1E7E34;
+      border-radius: 3px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .veg-dot::after {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background-color: #1E7E34;
+      border-radius: 50%;
+    }
+  </style>
+</head>
+<body class="paper-texture antialiased selection:bg-gold/30 selection:text-deep-sage">
+
+  <!-- =========================================================
+       1. GLASSMORPHIC STICKY NAVBAR
+  ========================================================== -->
+  <header class="glass-nav fixed top-0 inset-x-0 z-40 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo & Name -->
+        <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+          <div id="nav-logo" class="w-12 h-12 shrink-0 transition-transform duration-300 group-hover:scale-105"></div>
+          <div class="leading-tight">
+            <span class="block font-serif text-lg sm:text-xl font-semibold tracking-tight text-deep-sage">The OG Dessert Co</span>
+            <span class="block text-[11px] uppercase tracking-[0.18em] text-sage font-medium">Pimple Saudagar • Pune</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-deep-sage/80">
+          <a href="#menu" class="hover:text-gold transition-colors">Menu</a>
+          <a href="#combos" onclick="selectCategory('Combos & Dessert Boxes')" class="hover:text-gold transition-colors">Combos</a>
+          <a href="#craft" class="hover:text-gold transition-colors">Our Craft</a>
+          <a href="#reviews" class="hover:text-gold transition-colors">Reviews</a>
+        </nav>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <button onclick="openZomatoModal()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-deep-sage text-ivory text-xs font-semibold tracking-wide hover:bg-espresso transition-all shadow-soft">
+            <span>Order on Zomato</span>
+            <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+          </button>
+
+          <!-- Cart Trigger -->
+          <button onclick="toggleCart(true)" aria-label="Open Cart" class="relative inline-flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-ivory border border-gold/40 text-deep-sage hover:border-gold hover:shadow-gold-glow transition-all">
+            <svg class="w-5 h-5 text-deep-sage" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"/>
+            </svg>
+            <span class="hidden sm:inline text-xs font-semibold">Bag</span>
+            <span id="nav-cart-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-gold text-ivory text-[11px] font-bold">0</span>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button onclick="toggleMobileMenu()" aria-label="Menu" class="md:hidden p-2.5 rounded-full bg-ivory border border-deep-sage/10 text-deep-sage">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-ivory/95 backdrop-blur-md border-t border-gold/20 px-4 py-4 space-y-3">
+      <a href="#menu" onclick="toggleMobileMenu()" class="block py-2 text-sm font-medium text-deep-sage">Explore Menu</a>
+      <a href="#menu" onclick="selectCategory('Combos & Dessert Boxes'); toggleMobileMenu();" class="block py-2 text-sm font-medium text-deep-sage">Combos & Boxes</a>
+      <a href="#craft" onclick="toggleMobileMenu()" class="block py-2 text-sm font-medium text-deep-sage">Our Craft & Guide</a>
+      <a href="#reviews" onclick="toggleMobileMenu()" class="block py-2 text-sm font-medium text-deep-sage">Pune Reviews</a>
+      <button onclick="toggleMobileMenu(); openZomatoModal();" class="w-full py-2.5 rounded-full bg-deep-sage text-ivory text-xs font-semibold">Order on Zomato</button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       2. EDITORIAL HERO SECTION
+  ========================================================== -->
+  <section id="top" class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 hero-mesh overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+        <!-- Left Editorial Copy -->
+        <div class="lg:col-span-6 space-y-6 reveal">
+          <!-- Live Status Pill -->
+          <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-ivory/90 border border-gold/35 shadow-soft text-xs font-medium text-deep-sage">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-600"></span>
+            </span>
+            <span>Open Tonight • 5 PM – 1 AM</span>
+            <span class="text-gold">•</span>
+            <span>Pimple Saudagar, Pune</span>
+            <span class="text-gold">•</span>
+            <span class="font-semibold text-emerald-800">100% Eggless</span>
+          </div>
+
+          <!-- Headline -->
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-deep-sage leading-[1.08]">
+            Royal Indulgence, <br />
+            <span class="italic text-gold font-medium">Delivered.</span>
+          </h1>
+
+          <!-- Subcopy -->
+          <p class="text-base sm:text-lg text-deep-sage/75 max-w-xl leading-relaxed">
+            Small-batch artisanal desserts crafted for Pune's evening &amp; late-night cravings. Velvety <strong class="text-deep-sage font-semibold">Tiramisu Tubs</strong>, molten <strong class="text-deep-sage font-semibold">Gooey Fudge Brownies</strong>, and chilled <strong class="text-deep-sage font-semibold">Tres Leches</strong> — delivered fresh from our Pimple Saudagar cloud kitchen.
+          </p>
+
+          <!-- Dual CTAs -->
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="#menu" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-deep-sage text-ivory text-sm font-semibold hover:bg-espresso transition-all shadow-luxury">
+              <span>Explore Menu</span>
+              <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3"/></svg>
+            </a>
+            <button onclick="openCustomizer()" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-ivory border border-gold/60 text-deep-sage text-sm font-semibold hover:bg-gold-light/60 hover:border-gold transition-all shadow-soft">
+              <span>Customize Date Night Box</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-gold/20 text-espresso font-bold">₹519</span>
+            </button>
+          </div>
+
+          <!-- Micro Trust Indicators -->
+          <div class="pt-4 flex flex-wrap items-center gap-6 text-xs text-deep-sage/70 border-t border-deep-sage/10">
+            <div class="flex items-center gap-2">
+              <span class="veg-dot"></span>
+              <span>100% Pure Veg &amp; Eggless</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-gold text-sm">✦</span>
+              <span>Belgian Dark Chocolate</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-gold text-sm">✦</span>
+              <span>Spill-Proof 250 ml Tubs</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Showcase Card -->
+        <div class="lg:col-span-6 reveal">
+          <div class="relative rounded-3xl bg-ivory/90 border border-gold/30 p-6 sm:p-8 shadow-luxury overflow-hidden">
+            <!-- Decorative corner accent -->
+            <div class="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-sage/15 blur-2xl pointer-events-none"></div>
+            <div class="absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-gold/15 blur-2xl pointer-events-none"></div>
+
+            <!-- Top Emblem Row -->
+            <div class="relative flex items-center justify-between mb-6">
+              <div class="flex items-center gap-3">
+                <div id="hero-logo" class="w-14 h-14"></div>
+                <div>
+                  <p class="font-serif text-base font-semibold text-deep-sage">Signature Collection</p>
+                  <p class="text-xs text-sage">Freshly Chilled &amp; Baked Daily</p>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-sage-light text-deep-sage text-[11px] font-semibold tracking-wide uppercase">3 Hero Crafts</span>
+            </div>
+
+            <!-- Layered Aesthetic Dessert Preview Cards (CSS/SVG Art) -->
+            <div class="relative grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <!-- Preview 1: Tiramisu -->
+              <div onclick="selectCategory('Signature Tiramisu Tubs'); document.getElementById('menu').scrollIntoView();" class="cursor-pointer group rounded-2xl bg-gradient-to-b from-[#F4ECE1] to-[#E6D8C5] p-4 border border-gold/25 hover:border-gold transition-all">
+                <div class="h-24 rounded-xl bg-ivory/70 flex flex-col items-center justify-center mb-3 relative overflow-hidden">
+                  <!-- Stylized Tiramisu Layers SVG -->
+                  <svg class="w-16 h-16 transition-transform duration-500 group-hover:scale-110" viewBox="0 0 80 80" fill="none">
+                    <rect x="14" y="22" width="52" height="42" rx="10" fill="#FFFDF9" stroke="#C8A252" stroke-width="2"/>
+                    <rect x="16" y="48" width="48" height="12" rx="4" fill="#6F4E37"/>
+                    <rect x="16" y="36" width="48" height="12" fill="#F5E6CA"/>
+                    <rect x="16" y="26" width="48" height="10" rx="3" fill="#4A2E1F"/>
+                    <circle cx="32" cy="24" r="3" fill="#3A261D"/>
+                    <circle cx="42" cy="23" r="3.5" fill="#3A261D"/>
+                    <circle cx="50" cy="25" r="2.5" fill="#3A261D"/>
+                  </svg>
+                </div>
+                <span class="text-[10px] uppercase tracking-wider font-bold text-espresso/70">Chilled Tub</span>
+                <h3 class="font-serif text-sm font-semibold text-deep-sage mt-0.5">Classic Tiramisu</h3>
+                <p class="text-xs font-bold text-gold mt-1">₹249</p>
+              </div>
+
+              <!-- Preview 2: Brownie -->
+              <div onclick="selectCategory('Gooey Fudge Brownies'); document.getElementById('menu').scrollIntoView();" class="cursor-pointer group rounded-2xl bg-gradient-to-b from-[#EDE3DC] to-[#DFCFC3] p-4 border border-gold/25 hover:border-gold transition-all">
+                <div class="h-24 rounded-xl bg-ivory/70 flex flex-col items-center justify-center mb-3 relative overflow-hidden">
+                  <!-- Stylized Gooey Brownie SVG -->
+                  <svg class="w-16 h-16 transition-transform duration-500 group-hover:scale-110" viewBox="0 0 80 80" fill="none">
+                    <rect x="14" y="28" width="52" height="34" rx="6" fill="#3A261D"/>
+                    <path d="M14 34C22 30 30 36 40 32C50 28 58 35 66 31V40H14V34Z" fill="#593A2C"/>
+                    <path d="M22 38C26 48 34 45 38 54C42 46 50 48 56 38" stroke="#24140E" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="28" cy="33" r="2.5" fill="#C8A252"/>
+                    <circle cx="48" cy="34" r="2" fill="#C8A252"/>
+                  </svg>
+                </div>
+                <span class="text-[10px] uppercase tracking-wider font-bold text-espresso/70">Warm Melt</span>
+                <h3 class="font-serif text-sm font-semibold text-deep-sage mt-0.5">Gooey Brownies</h3>
+                <p class="text-xs font-bold text-gold mt-1">From ₹149</p>
+              </div>
+
+              <!-- Preview 3: Tres Leches -->
+              <div onclick="selectCategory('Chilled Tres Leches Tubs'); document.getElementById('menu').scrollIntoView();" class="cursor-pointer group rounded-2xl bg-gradient-to-b from-[#F5EFE0] to-[#EAE0C8] p-4 border border-gold/25 hover:border-gold transition-all">
+                <div class="h-24 rounded-xl bg-ivory/70 flex flex-col items-center justify-center mb-3 relative overflow-hidden">
+                  <!-- Stylized Tres Leches SVG -->
+                  <svg class="w-16 h-16 transition-transform duration-500 group-hover:scale-110" viewBox="0 0 80 80" fill="none">
+                    <rect x="14" y="24" width="52" height="40" rx="10" fill="#FFFDF9" stroke="#8A9A86" stroke-width="2"/>
+                    <rect x="16" y="42" width="48" height="20" rx="6" fill="#F3E5AB"/>
+                    <path d="M18 42C24 34 32 34 40 38C48 34 56 34 62 42H18Z" fill="#FFFDF9"/>
+                    <circle cx="35" cy="35" r="2" fill="#8A9A86"/>
+                    <circle cx="44" cy="34" r="2" fill="#C8A252"/>
+                    <circle cx="40" cy="32" r="1.8" fill="#D9777F"/>
+                  </svg>
+                </div>
+                <span class="text-[10px] uppercase tracking-wider font-bold text-espresso/70">Milk Cake</span>
+                <h3 class="font-serif text-sm font-semibold text-deep-sage mt-0.5">Tres Leches Tubs</h3>
+                <p class="text-xs font-bold text-gold mt-1">From ₹229</p>
+              </div>
+            </div>
+
+            <!-- Floating Rating Pill -->
+            <div class="mt-6 flex items-center justify-between gap-3 rounded-2xl bg-deep-sage text-ivory px-4 py-3.5 shadow-soft animate-float">
+              <div class="flex items-center gap-2.5">
+                <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-gold text-deep-sage text-xs font-bold">4.9 ★</span>
+                <p class="text-xs sm:text-sm font-medium leading-snug">Pune's Favourite Late-Night Dessert Cloud Kitchen</p>
+              </div>
+              <span class="hidden sm:inline text-[11px] text-gold font-semibold whitespace-nowrap">Pimple Saudagar</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. MODERN BENTO GRID (WHY THE OG)
+  ========================================================== -->
+  <section id="craft" class="py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10 reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold">The OG Standard</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-deep-sage mt-2">Crafted for Pure Indulgence</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 reveal">
+        <!-- Bento 1 (Wide) -->
+        <div class="md:col-span-7 bento-card rounded-3xl bg-ivory border border-deep-sage/10 p-6 sm:p-8 flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-4">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-semibold border border-emerald-200">
+              <span class="veg-dot"></span> 100% Eggless Artisanal Craft
+            </span>
+            <span class="text-gold text-xl">✦</span>
+          </div>
+          <div>
+            <h3 class="font-serif text-2xl font-semibold text-deep-sage">Zero Compromise on Texture</h3>
+            <p class="text-sm text-deep-sage/75 mt-2 leading-relaxed">
+              Every sponge, mascarpone fold, and Belgian dark chocolate ganache is perfected 100% eggless — delivering the same airy lightness and rich fudge melt without a single shortcut.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bento 2 -->
+        <div class="md:col-span-5 bento-card rounded-3xl bg-deep-sage text-ivory border border-gold/30 p-6 sm:p-8 flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3 py-1 rounded-full bg-ivory/10 text-gold text-xs font-semibold">5:00 PM – 1:00 AM</span>
+            <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/></svg>
+          </div>
+          <div>
+            <h3 class="font-serif text-2xl font-semibold text-ivory">Late-Night Cravings Solved</h3>
+            <p class="text-sm text-ivory/75 mt-2 leading-relaxed">
+              Post-dinner sweet tooth or midnight binge? Our Pimple Saudagar kitchen stays live till 1 AM every single night.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bento 3 -->
+        <div class="md:col-span-5 bento-card rounded-3xl bg-sage-light/70 border border-sage/30 p-6 sm:p-8 flex flex-col justify-between">
+          <div class="w-10 h-10 rounded-2xl bg-ivory flex items-center justify-center text-deep-sage mb-4 shadow-soft">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z"/></svg>
+          </div>
+          <div>
+            <h3 class="font-serif text-xl font-semibold text-deep-sage">Chilled 250 ml Spill-Proof Tubs</h3>
+            <p class="text-sm text-deep-sage/75 mt-2 leading-relaxed">
+              Tamper-sealed, travel-proof tubs designed so every layer of Tiramisu &amp; Tres Leches arrives looking exactly like a patisserie showcase.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bento 4 (Interactive Tip) -->
+        <div class="md:col-span-7 bento-card rounded-3xl bg-gradient-to-br from-ivory to-gold-light/60 border border-gold/40 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-md">
+            <span class="text-xs font-bold uppercase tracking-wider text-espresso">Pro Enjoyment Tip</span>
+            <h3 class="font-serif text-2xl font-semibold text-deep-sage">The 15-Second Gooey Melt</h3>
+            <p class="text-sm text-deep-sage/80 leading-relaxed">
+              Pop our Fudge Brownies in the microwave for just <strong>15 seconds</strong> before digging in — the Belgian dark chocolate center turns molten while the crust stays crisp.
+            </p>
+          </div>
+          <a href="#guide" class="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-full bg-ivory border border-gold/50 text-xs font-semibold text-deep-sage hover:bg-gold hover:text-ivory transition-all shadow-soft">
+            <span>Pairing Guide</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. INTERACTIVE MENU & LIVE SEARCH SECTION
+  ========================================================== -->
+  <section id="menu" class="py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header & Search -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 reveal">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold">Curated Cloud Kitchen Menu</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-deep-sage mt-2">Order Your Craving</h2>
+        </div>
+
+        <!-- Instant Search Input -->
+        <div class="relative w-full md:w-80">
+          <svg class="w-4 h-4 text-sage absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+          <input
+            id="menu-search"
+            type="text"
+            placeholder="Search Biscoff, Nutella, Rasmalai..."
+            oninput="handleSearch(this.value)"
+            class="w-full pl-11 pr-4 py-3 rounded-full bg-ivory border border-deep-sage/15 text-sm text-deep-sage placeholder:text-deep-sage/45 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all shadow-soft"
+          />
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="category-pills" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-4 mb-6">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Menu Grid -->
+      <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="menu-empty" class="hidden text-center py-16 bg-ivory rounded-3xl border border-deep-sage/10">
+        <p class="font-serif text-xl text-deep-sage">No desserts matched your search.</p>
+        <p class="text-sm text-deep-sage/65 mt-1">Try searching for Tiramisu, Brownie, Tres Leches, Biscoff, or Nutella.</p>
+        <button onclick="resetFilters()" class="mt-4 px-5 py-2.5 rounded-full bg-deep-sage text-ivory text-xs font-semibold">Show All Desserts</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. INTERACTIVE ENJOYMENT & PAIRING GUIDE
+  ========================================================== -->
+  <section id="guide" class="py-14 sm:py-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="rounded-3xl bg-ivory border border-gold/30 p-6 sm:p-10 shadow-luxury">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-deep-sage/10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold">Serve Like a Patisserie</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-deep-sage mt-1">Enjoyment &amp; Pairing Guide</h2>
+          </div>
+          <!-- Tabs -->
+          <div class="inline-flex p-1 rounded-full bg-cream border border-deep-sage/10">
+            <button onclick="switchGuideTab('tubs')" id="tab-tubs" class="guide-tab px-4 py-2 rounded-full text-xs font-semibold transition-all bg-deep-sage text-ivory">Chilled Tubs</button>
+            <button onclick="switchGuideTab('brownies')" id="tab-brownies" class="guide-tab px-4 py-2 rounded-full text-xs font-semibold transition-all text-deep-sage/70 hover:text-deep-sage">Gooey Brownies</button>
+            <button onclick="switchGuideTab('milk')" id="tab-milk" class="guide-tab px-4 py-2 rounded-full text-xs font-semibold transition-all text-deep-sage/70 hover:text-deep-sage">Milk Cakes</button>
+          </div>
+        </div>
+
+        <!-- Tab Content -->
+        <div id="guide-content" class="pt-6 grid sm:grid-cols-3 gap-6">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. CUSTOMER LOVE / PUNE REVIEWS
+  ========================================================== -->
+  <section id="reviews" class="py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold">Pune's Sweetest Reviews</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-deep-sage mt-2">Loved Across PCMC &amp; Pune</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+        <!-- Review 1 -->
+        <div class="bento-card rounded-3xl bg-ivory border border-deep-sage/10 p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-gold text-sm mb-3">★★★★★</div>
+            <p class="text-sm text-deep-sage/85 leading-relaxed">
+              "Finally an eggless Tiramisu in Pimple Saudagar that actually tastes authentic! The espresso balance and mascarpone cream are unreal. Packaging felt like a luxury gift."
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-deep-sage/10 flex items-center justify-between">
+            <div>
+              <p class="font-serif font-semibold text-deep-sage text-sm">Aarohi Kulkarni</p>
+              <p class="text-xs text-sage">Pimple Saudagar</p>
+            </div>
+            <span class="text-[11px] px-2.5 py-1 rounded-full bg-cream text-deep-sage font-medium">Classic Tiramisu</span>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="bento-card rounded-3xl bg-ivory border border-deep-sage/10 p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-gold text-sm mb-3">★★★★★</div>
+            <p class="text-sm text-deep-sage/85 leading-relaxed">
+              "Ordered the Date Night Box at 11:30 PM. Heated the Nutella &amp; Biscoff brownies for 15 seconds like the card said — absolute molten heaven. Rasmalai Tres Leches is a must-try!"
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-deep-sage/10 flex items-center justify-between">
+            <div>
+              <p class="font-serif font-semibold text-deep-sage text-sm">Rohan Deshmukh</p>
+              <p class="text-xs text-sage">Wakad, Pune</p>
+            </div>
+            <span class="text-[11px] px-2.5 py-1 rounded-full bg-cream text-deep-sage font-medium">Date Night Box</span>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="bento-card rounded-3xl bg-ivory border border-deep-sage/10 p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-gold text-sm mb-3">★★★★★</div>
+            <p class="text-sm text-deep-sage/85 leading-relaxed">
+              "The Rose &amp; Pistachio Tres Leches is light, not overly sweet, and soaked just right. Zero spillage in delivery and super clean tubs. Definitely our new weekend ritual."
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-deep-sage/10 flex items-center justify-between">
+            <div>
+              <p class="font-serif font-semibold text-deep-sage text-sm">Meera Joshi</p>
+              <p class="text-xs text-sage">Baner, Pune</p>
+            </div>
+            <span class="text-[11px] px-2.5 py-1 rounded-full bg-cream text-deep-sage font-medium">Rose &amp; Pistachio</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       7. EDITORIAL FOOTER
+  ========================================================== -->
+  <footer class="bg-deep-sage text-ivory pt-16 pb-28 md:pb-12 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-ivory/15">
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3.5">
+            <div id="footer-logo" class="w-14 h-14"></div>
+            <div>
+              <h3 class="font-serif text-xl font-semibold text-ivory">The OG Dessert Co</h3>
+              <p class="text-xs text-gold tracking-widest uppercase">Royal Indulgence, Delivered</p>
+            </div>
+          </div>
+          <p class="text-sm text-ivory/70 max-w-sm leading-relaxed">
+            Small-batch 100% eggless artisanal dessert cloud kitchen crafting Signature Tiramisu Tubs, Gooey Fudge Brownies, and Chilled Tres Leches.
+          </p>
+        </div>
+
+        <div class="md:col-span-4 space-y-3 text-sm">
+          <h4 class="font-serif text-base font-semibold text-gold">Cloud Kitchen Info</h4>
+          <p class="text-ivory/80">Pimple Saudagar, Pimpri-Chinchwad, Pune — 411027</p>
+          <p class="text-ivory/80">Open Daily: <strong class="text-ivory">5:00 PM – 1:00 AM</strong></p>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ivory/10 text-xs text-emerald-300 font-medium">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span> 100% Pure Veg &amp; Eggless Kitchen
+          </div>
+        </div>
+
+        <div class="md:col-span-3 space-y-3 text-sm">
+          <h4 class="font-serif text-base font-semibold text-gold">Quick Order</h4>
+          <div class="flex flex-col gap-2.5">
+            <button onclick="openZomatoModal()" class="text-left text-ivory/80 hover:text-gold transition-colors">Order on Zomato →</button>
+            <button onclick="openCustomizer()" class="text-left text-ivory/80 hover:text-gold transition-colors">Customize Date Night Box →</button>
+            <button onclick="toggleCart(true)" class="text-left text-ivory/80 hover:text-gold transition-colors">View Your Bag →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ivory/55">
+        <p>© 2026 The OG Dessert Co. All rights reserved.</p>
+        <p>Handcrafted in Pimple Saudagar, Pune</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MOBILE FLOATING CART BAR
+  ========================================================== -->
+  <div id="mobile-cart-bar" class="fixed bottom-4 inset-x-4 z-30 md:hidden hidden">
+    <button onclick="toggleCart(true)" class="w-full flex items-center justify-between px-5 py-3.5 rounded-2xl bg-deep-sage text-ivory shadow-luxury border border-gold/40">
+      <div class="flex items-center gap-3">
+        <span id="mobile-bar-count" class="px-2.5 py-0.5 rounded-lg bg-gold text-deep-sage text-xs font-bold">0</span>
+        <span class="text-sm font-semibold">View Bag</span>
+      </div>
+      <span id="mobile-bar-total" class="text-sm font-bold text-gold">₹0</span>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       SLIDE-OVER CART DRAWER
+  ========================================================== -->
+  <div id="cart-backdrop" onclick="toggleCart(false)" class="fixed inset-0 bg-deep-sage/50 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-ivory z-50 shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col">
+    <!-- Drawer Header -->
+    <div class="px-6 py-5 border-b border-deep-sage/10 flex items-center justify-between bg-cream/60">
+      <div>
+        <h3 class="font-serif text-xl font-semibold text-deep-sage">Your Dessert Bag</h3>
+        <p class="text-xs text-sage">Pimple Saudagar • 100% Eggless</p>
+      </div>
+      <button onclick="toggleCart(false)" aria-label="Close Cart" class="p-2 rounded-full hover:bg-deep-sage/10 text-deep-sage">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- Drawer Body -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Drawer Footer -->
+    <div id="cart-footer" class="border-t border-deep-sage/10 bg-cream/70 p-6 space-y-4 hidden">
+      <!-- Quick 1-Tap Upsells -->
+      <div class="space-y-2">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-sage">Complete Your Indulgence</p>
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button onclick="addToCart('addon-choco-dip')" class="shrink-0 px-3 py-1.5 rounded-full bg-ivory border border-gold/40 text-xs font-medium text-deep-sage hover:border-gold">+ Choco Dip ₹39</button>
+          <button onclick="addToCart('addon-nutella-dip')" class="shrink-0 px-3 py-1.5 rounded-full bg-ivory border border-gold/40 text-xs font-medium text-deep-sage hover:border-gold">+ Nutella Dip ₹59</button>
+          <button onclick="addToCart('addon-crumble')" class="shrink-0 px-3 py-1.5 rounded-full bg-ivory border border-gold/40 text-xs font-medium text-deep-sage hover:border-gold">+ Crumble ₹39</button>
+        </div>
+      </div>
+
+      <!-- Bill Breakdown -->
+      <div class="space-y-1.5 text-sm border-t border-deep-sage/10 pt-3">
+        <div class="flex justify-between text-deep-sage/75">
+          <span>Item Subtotal</span>
+          <span id="cart-subtotal">₹0</span>
+        </div>
+        <div class="flex justify-between text-deep-sage/75">
+          <span>Spill-Proof Packaging</span>
+          <span>₹20</span>
+        </div>
+        <div class="flex justify-between font-serif text-lg font-semibold text-deep-sage pt-1">
+          <span>Grand Total</span>
+          <span id="cart-total">₹0</span>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="grid grid-cols-1 gap-2.5 pt-1">
+        <button onclick="openWhatsAppModal()" class="w-full py-3.5 rounded-full bg-deep-sage text-ivory text-sm font-semibold hover:bg-espresso transition-all shadow-soft flex items-center justify-center gap-2">
+          <span>Send Order on WhatsApp</span>
+        </button>
+        <button onclick="openZomatoModal()" class="w-full py-3 rounded-full bg-ivory border border-gold/60 text-deep-sage text-xs font-semibold hover:bg-gold-light/60 transition-all">
+          Order via Zomato
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       DATE NIGHT BOX CUSTOMIZER MODAL
+  ========================================================== -->
+  <div id="customizer-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-deep-sage/55 backdrop-blur-sm">
+    <div class="bg-ivory rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-gold/30 overflow-hidden">
+      <!-- Header -->
+      <div class="px-6 py-5 bg-cream border-b border-deep-sage/10 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-gold">Serves 2 • Base ₹519</span>
+          <h3 class="font-serif text-2xl font-semibold text-deep-sage">Customize Date Night Box</h3>
+        </div>
+        <button onclick="closeCustomizer()" class="p-2 rounded-full hover:bg-deep-sage/10 text-deep-sage">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div class="p-6 overflow-y-auto space-y-6">
+        <!-- Step 1: Chilled Tub -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="font-serif text-lg font-semibold text-deep-sage">1. Pick 1 Chilled Tub</h4>
+            <span class="text-xs font-semibold text-sage">Required (1/1)</span>
+          </div>
+          <div id="customizer-tubs" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Step 2: 2 Brownies -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="font-serif text-lg font-semibold text-deep-sage">2. Pick Any 2 Gooey Brownies</h4>
+            <span id="brownie-counter" class="text-xs font-bold px-2.5 py-1 rounded-full bg-gold-light text-espresso">0/2 selected</span>
+          </div>
+          <div id="customizer-brownies" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="px-6 py-4 bg-cream border-t border-deep-sage/10 flex items-center justify-between gap-4">
+        <div>
+          <span class="block text-[11px] uppercase tracking-wider text-sage font-semibold">Custom Box Total</span>
+          <span id="customizer-price" class="font-serif text-2xl font-bold text-deep-sage">₹519</span>
+        </div>
+        <button id="add-custom-box-btn" onclick="addCustomDateNightBox()" disabled class="px-6 py-3.5 rounded-full bg-deep-sage text-ivory text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed hover:bg-espresso transition-all shadow-soft">
+          Add Custom Box to Cart
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       WHATSAPP ORDER PREVIEW & COPY MODAL
+  ========================================================== -->
+  <div id="whatsapp-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-deep-sage/55 backdrop-blur-sm">
+    <div class="bg-ivory rounded-3xl max-w-md w-full p-6 shadow-2xl border border-gold/30 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif text-xl font-semibold text-deep-sage">WhatsApp Order Summary</h3>
+        <button onclick="closeWhatsAppModal()" class="p-1.5 rounded-full hover:bg-deep-sage/10 text-deep-sage">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p class="text-xs text-deep-sage/75">Copy your formatted order below or open directly in WhatsApp to confirm delivery in Pimple Saudagar / Pune.</p>
+      <textarea id="whatsapp-order-text" readonly rows="8" class="w-full p-3.5 rounded-2xl bg-cream border border-deep-sage/15 text-xs font-mono text-deep-sage focus:outline-none"></textarea>
+      <div class="flex gap-2.5">
+        <button onclick="copyWhatsAppOrder()" class="flex-1 py-3 rounded-full bg-ivory border border-gold/60 text-deep-sage text-xs font-semibold hover:bg-gold-light/60 transition-all">Copy Order Text</button>
+        <a id="whatsapp-direct-link" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 rounded-full bg-deep-sage text-ivory text-xs font-semibold text-center hover:bg-espresso transition-all">Open WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ZOMATO INFO MODAL
+  ========================================================== -->
+  <div id="zomato-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-deep-sage/55 backdrop-blur-sm">
+    <div class="bg-ivory rounded-3xl max-w-md w-full p-6 shadow-2xl border border-gold/30 text-center space-y-4">
+      <div class="w-12 h-12 mx-auto rounded-full bg-red-50 text-red-600 flex items-center justify-center font-serif font-bold text-xl border border-red-200">Z</div>
+      <h3 class="font-serif text-2xl font-semibold text-deep-sage">Order on Zomato</h3>
+      <p class="text-sm text-deep-sage/75 leading-relaxed">
+        Search <strong class="text-deep-sage">"The OG Dessert Co"</strong> on the Zomato app (Pimple Saudagar, Pune) for live delivery tracking, Zomato Gold perks, and late-night delivery from <strong>5:00 PM – 1:00 AM</strong>.
+      </p>
+      <div class="flex gap-2.5 pt-2">
+        <button onclick="closeZomatoModal()" class="flex-1 py-3 rounded-full bg-cream text-deep-sage text-xs font-semibold">Close</button>
+        <a href="https://www.zomato.com/pune" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 rounded-full bg-deep-sage text-ivory text-xs font-semibold hover:bg-espresso transition-all">Open Zomato Pune</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOAST NOTIFICATION
+  ========================================================== -->
+  <div id="toast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+    <div class="px-5 py-3 rounded-full bg-deep-sage text-ivory text-xs font-semibold shadow-luxury border border-gold/40 flex items-center gap-2">
+      <span class="text-gold">✦</span>
+      <span id="toast-message">Added to bag</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       APPLICATION JAVASCRIPT
+  ========================================================== -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. CUSTOM SVG BRAND EMBLEM GENERATOR
+    // ---------------------------------------------------------
+    function getBrandEmblemSVG(uniqueId) {
+      return `
+        <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-sm" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The OG Dessert Co Emblem">
+          <defs>
+            <path id="curveTop-${uniqueId}" d="M 18,60 A 42,42 0 1,1 102,60" />
+          </defs>
+          <!-- Outer Sage Ring -->
+          <circle cx="60" cy="60" r="57" fill="#8A9A86" stroke="#C8A252" stroke-width="2" />
+          <!-- Dotted Champagne Gold Border -->
+          <circle cx="60" cy="60" r="52" fill="none" stroke="#C8A252" stroke-width="1.2" stroke-dasharray="1.8 3.2" />
+          <!-- Warm Cream Center Medallion -->
+          <circle cx="60" cy="60" r="34" fill="#F8F4EC" stroke="#C8A252" stroke-width="1.5" />
+          <circle cx="60" cy="60" r="31" fill="none" stroke="#C8A252" stroke-width="0.6" />
+          <!-- Curved Brand Text -->
+          <text fill="#F4EBD7" font-family="Playfair Display, Georgia, serif" font-size="8.6" font-weight="600" letter-spacing="1.6">
+            <textPath href="#curveTop-${uniqueId}" startOffset="50%" text-anchor="middle">THE OG DESSERT CO</textPath>
+          </text>
+          <!-- Delicate Bottom Botanical Leaves -->
+          <path d="M 38 96 Q 48 103 58 101 M 82 96 Q 72 103 62 101" stroke="#C8A252" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <circle cx="60" cy="101" r="1.8" fill="#C8A252"/>
+          <!-- Tiny Royal Crown -->
+          <path d="M 52 43 L 54 37 L 57.5 40 L 60 35.5 L 62.5 40 L 66 37 L 68 43 Z" fill="#C8A252"/>
+          <rect x="52" y="44" width="16" height="1.6" rx="0.8" fill="#C8A252"/>
+          <!-- Interlocking OG Serif Monogram -->
+          <text x="51" y="72" font-family="Playfair Display, Georgia, serif" font-size="25" font-weight="700" fill="#C8A252" text-anchor="middle">O</text>
+          <text x="68" y="76" font-family="Playfair Display, Georgia, serif" font-size="25" font-weight="700" fill="#B58E3E" text-anchor="middle">G</text>
+        </svg>
+      `;
+    }
+
+    // ---------------------------------------------------------
+    // 2. COMPLETE MENU DATA
+    // ---------------------------------------------------------
+    const CATEGORIES = [
+      'All',
+      'Signature Tiramisu Tubs',
+      'Gooey Fudge Brownies',
+      'Chilled Tres Leches Tubs',
+      'Combos & Dessert Boxes',
+      'Add-Ons'
+    ];
+
+    const MENU_ITEMS = [
+      // Signature Tiramisu Tubs
+      {
+        id: 'tiramisu-classic',
+        category: 'Signature Tiramisu Tubs',
+        name: 'The OG Classic Tiramisu',
+        price: 249,
+        weight: '200g / 250 ml Tub • Serves 1',
+        badge: 'Bestseller',
+        allergens: ['Dairy', 'Gluten'],
+        accent: 'from-[#EFE6DA] to-[#DFCEBA]',
+        desc: 'Espresso-soaked sponge layered with silky mascarpone cream, Dutch cocoa dust & dark chocolate curls.'
+      },
+      {
+        id: 'tiramisu-hazelnut',
+        category: 'Signature Tiramisu Tubs',
+        name: 'Hazelnut Mocha Tiramisu',
+        price: 279,
+        weight: '200g / 250 ml Tub • Serves 1',
+        badge: null,
+        allergens: ['Dairy', 'Gluten', 'Nuts'],
+        accent: 'from-[#EAE0D5] to-[#D6C1AD]',
+        desc: 'Signature espresso tiramisu elevated with mocha mascarpone, roasted hazelnut praline & dark chocolate shavings.'
+      },
+      {
+        id: 'tiramisu-biscoff',
+        category: 'Signature Tiramisu Tubs',
+        name: 'Lotus Biscoff Tiramisu',
+        price: 299,
+        weight: '200g / 250 ml Tub • Serves 1',
+        badge: 'Trending',
+        allergens: ['Dairy', 'Gluten', 'Soy'],
+        accent: 'from-[#F3E5D3] to-[#E2C6A4]',
+        desc: 'Creamy mascarpone layers swirled with caramelised Lotus Biscoff spread & spiced biscuit crumble.'
+      },
+
+      // Gooey Fudge Brownies
+      {
+        id: 'brownie-dark',
+        category: 'Gooey Fudge Brownies',
+        name: 'The OG Dark Chocolate Brownie',
+        price: 149,
+        weight: '95g • 1 Piece',
+        badge: 'Bestseller',
+        allergens: ['Dairy', 'Gluten', 'Soy'],
+        accent: 'from-[#E8DDD6] to-[#D2BEB3]',
+        desc: 'Dense Belgian dark chocolate brownie with a crackly top and molten gooey center.'
+      },
+      {
+        id: 'brownie-walnut',
+        category: 'Gooey Fudge Brownies',
+        name: 'Roasted Walnut Fudge Brownie',
+        price: 169,
+        weight: '100g • 1 Piece',
+        badge: null,
+        allergens: ['Dairy', 'Gluten', 'Nuts'],
+        accent: 'from-[#EAE0D6] to-[#D6C3B1]',
+        desc: 'Rich Belgian dark chocolate fudge brownie loaded with crunchy toasted California walnuts.'
+      },
+      {
+        id: 'brownie-nutella',
+        category: 'Gooey Fudge Brownies',
+        name: 'Loaded Nutella Brownie',
+        price: 189,
+        weight: '110g • 1 Piece',
+        badge: 'Crowd Favourite',
+        allergens: ['Dairy', 'Gluten', 'Nuts'],
+        accent: 'from-[#EBDED7] to-[#D7BEB2]',
+        desc: 'Gooey dark chocolate brownie lavishly topped with warm velvety Nutella drizzle & roasted hazelnuts.'
+      },
+      {
+        id: 'brownie-biscoff',
+        category: 'Gooey Fudge Brownies',
+        name: 'Lotus Biscoff Overload Brownie',
+        price: 199,
+        weight: '115g • 1 Piece',
+        badge: null,
+        allergens: ['Dairy', 'Gluten', 'Soy'],
+        accent: 'from-[#F2E3D2] to-[#E0C2A2]',
+        desc: 'Fudgy chocolate brownie drenched in melted Biscoff glaze, crumble & a whole crisp Biscoff biscuit.'
+      },
+
+      // Chilled Tres Leches Tubs
+      {
+        id: 'tres-classic',
+        category: 'Chilled Tres Leches Tubs',
+        name: 'The OG Classic Tres Leches',
+        price: 229,
+        weight: '200g / 250 ml Tub • Serves 1',
+        badge: null,
+        allergens: ['Dairy', 'Gluten'],
+        accent: 'from-[#F7F1E3] to-[#E8DCC3]',
+        desc: 'Ultra-soft vanilla sponge soaked in chilled signature three-milk blend, topped with whipped cream & cinnamon dust.'
+      },
+      {
+        id: 'tres-rose',
+        category: 'Chilled Tres Leches Tubs',
+        name: 'Rose & Pistachio Tres Leches',
+        price: 259,
+        weight: '200g / 250 ml Tub • Serves 1',
+        badge: null,
+        allergens: ['Dairy', 'Gluten', 'Nuts'],
+        accent: 'from-[#F6E9EC] to-[#E8D0D6]',
+        desc: 'Delicately fragrant rose milk cake finished with whipped cream swirls, roasted green pistachios & dried rose petals.'
+      },
+      {
+        id: 'tres-choco',
+        category: 'Chilled Tres Leches Tubs',
+        name: 'Belgian Chocolate Tres Leches',
+        price: 259,
+        weight: '200g / 250 ml Tub • Serves 1',
+        badge: null,
+        allergens: ['Dairy', 'Gluten', 'Soy'],
+        accent: 'from-[#EAE0DA] to-[#D4C0B5]',
+        desc: 'Soft cocoa sponge drenched in chilled chocolate three-milk soak with chocolate ganache drizzle & curls.'
+      },
+      {
+        id: 'tres-rasmalai',
+        category: 'Chilled Tres Leches Tubs',
+        name: 'Rasmalai Tres Leches',
+        price: 269,
+        weight: '200g / 250 ml Tub • Serves 1',
+        badge: 'Pune Bestseller',
+        allergens: ['Dairy', 'Gluten', 'Nuts'],
+        accent: 'from-[#F9F0D8] to-[#ECDAAD]',
+        desc: 'Saffron & cardamom milk-soaked sponge topped with malai frosting, kesar strands & slivered nuts.'
+      },
+
+      // Combos & Dessert Boxes
+      {
+        id: 'combo-trio',
+        category: 'Combos & Dessert Boxes',
+        name: 'The OG Tasting Trio',
+        price: 579,
+        weight: '495g • Serves 2–3',
+        badge: 'Best Value',
+        allergens: ['Dairy', 'Gluten', 'Soy'],
+        accent: 'from-[#E9EFE7] to-[#D5E0D2]',
+        desc: '1 Classic Tiramisu Tub + 1 Classic Tres Leches Tub + 1 OG Dark Chocolate Brownie.'
+      },
+      {
+        id: 'combo-datenight',
+        category: 'Combos & Dessert Boxes',
+        name: 'Date Night Box',
+        price: 519,
+        weight: '420g • Serves 2',
+        badge: 'Customizable',
+        customizable: true,
+        allergens: ['Dairy', 'Gluten', 'Nuts'],
+        accent: 'from-[#F4EBD7] to-[#E5D3AD]',
+        desc: 'Any 1 Chilled Tub (Tiramisu or Tres Leches) + Any 2 Gooey Fudge Brownies. Click to customize your box.'
+      },
+      {
+        id: 'combo-brownie4',
+        category: 'Combos & Dessert Boxes',
+        name: 'Assorted Brownie Box of 4',
+        price: 649,
+        weight: '420g • Serves 3–4',
+        badge: 'Gift Ready',
+        allergens: ['Dairy', 'Gluten', 'Nuts'],
+        accent: 'from-[#EFE6DA] to-[#DCCAB4]',
+        desc: '1 OG Dark, 1 Roasted Walnut, 1 Loaded Nutella & 1 Lotus Biscoff Overload Brownie.'
+      },
+
+      // Add-Ons
+      {
+        id: 'addon-choco-dip',
+        category: 'Add-Ons',
+        name: 'Warm Belgian Chocolate Dip',
+        price: 39,
+        weight: '30 ml • Add-On',
+        badge: null,
+        allergens: ['Dairy', 'Soy'],
+        accent: 'from-[#E8DDD6] to-[#D5C2B7]',
+        desc: 'Rich, glossy melted Belgian dark chocolate ganache dip — pairs perfectly with warm brownies.'
+      },
+      {
+        id: 'addon-nutella-dip',
+        category: 'Add-Ons',
+        name: 'Warm Nutella Dip',
+        price: 59,
+        weight: '30 ml • Add-On',
+        badge: null,
+        allergens: ['Dairy', 'Nuts'],
+        accent: 'from-[#ECE0D9] to-[#D9C2B6]',
+        desc: 'Velvety warm hazelnut-chocolate Nutella dip served in a spill-proof mini tub.'
+      },
+      {
+        id: 'addon-crumble',
+        category: 'Add-Ons',
+        name: 'Roasted Pistachio & Biscoff Crumble',
+        price: 39,
+        weight: '30g • Add-On',
+        badge: null,
+        allergens: ['Gluten', 'Nuts'],
+        accent: 'from-[#EDF0E6] to-[#DCE2CF]',
+        desc: 'Crunchy roasted green pistachios paired with spiced caramelised Biscoff crumble.'
+      }
+    ];
+
+    // Customizer Options
+    const TUB_OPTIONS = [
+      { id: 'classic-tiramisu', name: 'Classic Tiramisu', extra: 0 },
+      { id: 'hazelnut-mocha', name: 'Hazelnut Mocha Tiramisu', extra: 30 },
+      { id: 'lotus-biscoff-tira', name: 'Lotus Biscoff Tiramisu', extra: 50 },
+      { id: 'classic-tres', name: 'Classic Tres Leches', extra: 0 },
+      { id: 'rose-pistachio', name: 'Rose & Pistachio Tres Leches', extra: 20 },
+      { id: 'belgian-choco-tres', name: 'Belgian Chocolate Tres Leches', extra: 20 },
+      { id: 'rasmalai-tres', name: 'Rasmalai Tres Leches', extra: 30 }
+    ];
+
+    const BROWNIE_OPTIONS = [
+      { id: 'og-dark', name: 'OG Dark Chocolate', extra: 0 },
+      { id: 'walnut', name: 'Roasted Walnut Fudge', extra: 15 },
+      { id: 'nutella', name: 'Loaded Nutella', extra: 30 },
+      { id: 'biscoff', name: 'Biscoff Overload', extra: 40 }
+    ];
+
+    // Pairing Guide Data
+    const GUIDE_DATA = {
+      tubs: [
+        { title: 'Straight From the Fridge', desc: 'Enjoy Tiramisu chilled at 4°C–6°C so the mascarpone stays silky and espresso notes shine.' },
+        { title: 'Dig All the Way Down', desc: 'Scoop vertically from cocoa dust to the bottom espresso sponge for the complete flavour balance.' },
+        { title: 'Best Pairing', desc: 'Pairs effortlessly with an iced Americano or a late-night espresso tonic.' }
+      ],
+      brownies: [
+        { title: 'The 15-Second Melt', desc: 'Remove from box and microwave for 15 seconds to turn the Belgian dark chocolate center molten.' },
+        { title: 'Dip & Drizzle', desc: 'Add our Warm Belgian Chocolate Dip (₹39) or Warm Nutella Dip (₹59) for extra decadence.' },
+        { title: 'Storage Tip', desc: 'Keeps fresh at room temperature for 2 days, or refrigerate up to 4 days and warm before serving.' }
+      ],
+      milk: [
+        { title: 'Serve Extra Chilled', desc: 'Tres Leches tastes best ice-cold right out of the fridge — every spoonful is milky and cloud-soft.' },
+        { title: 'Add Crunch', desc: 'Sprinkle our Roasted Pistachio & Biscoff Crumble (₹39) right before eating for texture contrast.' },
+        { title: 'Pune Favourite', desc: 'Our Rasmalai Tres Leches is crafted with real saffron strands and cardamom — ideal for celebrations.' }
+      ]
+    };
+
+    // ---------------------------------------------------------
+    // 3. STATE MANAGEMENT
+    // ---------------------------------------------------------
+    let activeCategory = 'All';
+    let searchQuery = '';
+    let cart = []; // { cartId, id, name, price, qty, meta }
+
+    // Customizer State
+    let selectedTubId = TUB_OPTIONS[0].id;
+    let selectedBrownies = {}; // { brownieId: count }
+
+    // ---------------------------------------------------------
+    // 4. RENDER MENU & FILTERS
+    // ---------------------------------------------------------
+    function renderCategoryPills() {
+      const container = document.getElementById('category-pills');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const isActive = cat === activeCategory;
+        return `
+          <button
+            onclick="selectCategory('${cat}')"
+            class="shrink-0 px-4 py-2.5 rounded-full text-xs font-semibold transition-all ${
+              isActive
+                ? 'bg-deep-sage text-ivory shadow-soft'
+                : 'bg-ivory border border-deep-sage/15 text-deep-sage/75 hover:border-gold hover:text-deep-sage'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderCategoryPills();
+      renderMenu();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      renderMenu();
+    }
+
+    function resetFilters() {
+      activeCategory = 'All';
+      searchQuery = '';
+      document.getElementById('menu-search').value = '';
+      renderCategoryPills();
+      renderMenu();
+    }
+
+    function getCartItemQty(id) {
+      return cart.filter(i => i.id === id).reduce((sum, i) => sum + i.qty, 0);
+    }
+
+    function renderMenu() {
+      const grid = document.getElementById('menu-grid');
+      const empty = document.getElementById('menu-empty');
+
+      const filtered = MENU_ITEMS.filter(item => {
+        const matchesCat = activeCategory === 'All' || item.category === activeCategory;
+        const matchesSearch = !searchQuery ||
+          item.name.toLowerCase().includes(searchQuery) ||
+          item.desc.toLowerCase().includes(searchQuery) ||
+          item.category.toLowerCase().includes(searchQuery);
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(item => {
+        const qty = getCartItemQty(item.id);
+        const actionBtn = item.customizable
+          ? `<button onclick="openCustomizer()" class="px-4 py-2 rounded-full bg-gold text-deep-sage text-xs font-bold hover:bg-deep-sage hover:text-ivory transition-all shadow-soft">Customize</button>`
+          : qty > 0
+            ? `<div class="inline-flex items-center gap-2.5 px-2.5 py-1.5 rounded-full bg-deep-sage text-ivory text-xs font-bold">
+                 <button onclick="updateItemQtyById('${item.id}', -1)" class="w-5 h-5 flex items-center justify-center rounded-full hover:bg-ivory/20">−</button>
+                 <span class="min-w-[14px] text-center">${qty}</span>
+                 <button onclick="updateItemQtyById('${item.id}', 1)" class="w-5 h-5 flex items-center justify-center rounded-full hover:bg-ivory/20">+</button>
+               </div>`
+            : `<button onclick="addToCart('${item.id}')" class="px-4 py-2 rounded-full bg-ivory border border-gold/60 text-deep-sage text-xs font-bold hover:bg-deep-sage hover:text-ivory hover:border-deep-sage transition-all">+ Add</button>`;
+
+        return `
+          <article class="bento-card rounded-3xl bg-ivory border border-deep-sage/10 overflow-hidden flex flex-col justify-between">
+            <!-- Color-coded Editorial Header Art -->
+            <div class="h-24 bg-gradient-to-br ${item.accent} px-5 py-4 flex flex-col justify-between relative">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-ivory/90 text-[10px] font-semibold text-deep-sage">
+                  <span class="veg-dot" style="width:11px;height:11px;"></span> Eggless
+                </span>
+                ${item.badge ? `<span class="px-2.5 py-0.5 rounded-full bg-deep-sage text-gold text-[10px] font-bold tracking-wide uppercase">${item.badge}</span>` : ''}
+              </div>
+              <p class="text-[11px] font-medium text-espresso/80">${item.weight}</p>
+            </div>
+
+            <!-- Card Content -->
+            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-sage">${item.category}</span>
+                <h3 class="font-serif text-lg font-semibold text-deep-sage mt-0.5 leading-snug">${item.name}</h3>
+                <p class="text-xs text-deep-sage/75 mt-2 leading-relaxed">${item.desc}</p>
+              </div>
+
+              <div>
+                <!-- Allergen Pills -->
+                <div class="flex flex-wrap gap-1.5 mb-4">
+                  ${item.allergens.map(a => `<span class="px-2 py-0.5 rounded-md bg-cream text-[10px] font-medium text-deep-sage/70">${a}</span>`).join('')}
+                </div>
+
+                <!-- Price & Add Button -->
+                <div class="flex items-center justify-between pt-3 border-t border-deep-sage/10">
+                  <span class="font-serif text-xl font-bold text-deep-sage">₹${item.price}</span>
+                  ${actionBtn}
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // ---------------------------------------------------------
+    // 5. CART LOGIC
+    // ---------------------------------------------------------
+    function addToCart(id) {
+      const item = MENU_ITEMS.find(m => m.id === id);
+      if (!item) return;
+
+      const existing = cart.find(c => c.cartId === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          cartId: id,
+          id: item.id,
+          name: item.name,
+          price: item.price,
+          qty: 1,
+          meta: item.weight
+        });
+      }
+      renderMenu();
+      renderCart();
+      showToast(`Added ${item.name} to bag`);
+    }
+
+    function updateItemQtyById(id, delta) {
+      const idx = cart.findIndex(c => c.cartId === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      renderMenu();
+      renderCart();
+    }
+
+    function updateCartItemQty(cartId, delta) {
+      const idx = cart.findIndex(c => c.cartId === cartId);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      renderMenu();
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cart-items-container');
+      const footer = document.getElementById('cart-footer');
+      const navCount = document.getElementById('nav-cart-count');
+      const mobileBar = document.getElementById('mobile-cart-bar');
+      const mobileCount = document.getElementById('mobile-bar-count');
+      const mobileTotal = document.getElementById('mobile-bar-total');
+
+      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const grandTotal = subtotal > 0 ? subtotal + 20 : 0;
+
+      navCount.textContent = totalQty;
+      navCount.classList.remove('badge-pop');
+      void navCount.offsetWidth;
+      if (totalQty > 0) navCount.classList.add('badge-pop');
+
+      if (totalQty > 0) {
+        mobileBar.classList.remove('hidden');
+        mobileCount.textContent = `${totalQty} item${totalQty > 1 ? 's' : ''}`;
+        mobileTotal.textContent = `₹${grandTotal}`;
+      } else {
+        mobileBar.classList.add('hidden');
+      }
+
+      if (cart.length === 0) {
+        footer.classList.add('hidden');
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-3">
+            <div class="w-16 h-16 rounded-full bg-cream flex items-center justify-center text-gold text-2xl">✦</div>
+            <h4 class="font-serif text-lg font-semibold text-deep-sage">Your bag is empty</h4>
+            <p class="text-xs text-deep-sage/65 max-w-xs">Add a chilled Tiramisu tub, gooey brownie, or build your own Date Night Box.</p>
+            <button onclick="toggleCart(false)" class="mt-2 px-5 py-2.5 rounded-full bg-deep-sage text-ivory text-xs font-semibold">Browse Menu</button>
+          </div>
+        `;
+        return;
+      }
+
+      footer.classList.remove('hidden');
+      document.getElementById('cart-subtotal').textContent = `₹${subtotal}`;
+      document.getElementById('cart-total').textContent = `₹${grandTotal}`;
+
+      container.innerHTML = cart.map(item => `
+        <div class="p-4 rounded-2xl bg-cream/70 border border-deep-sage/10 flex items-start justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="veg-dot" style="width:11px;height:11px;"></span>
+              <h4 class="font-serif text-sm font-semibold text-deep-sage">${item.name}</h4>
+            </div>
+            <p class="text-[11px] text-deep-sage/65 leading-snug">${item.meta}</p>
+            <p class="text-xs font-bold text-deep-sage pt-1">₹${item.price * item.qty}</p>
+          </div>
+          <div class="inline-flex items-center gap-2 px-2 py-1 rounded-full bg-ivory border border-gold/40 text-xs font-bold text-deep-sage shrink-0">
+            <button onclick="updateCartItemQty('${item.cartId}', -1)" class="w-5 h-5 flex items-center justify-center rounded-full hover:bg-cream">−</button>
+            <span class="min-w-[14px] text-center">${item.qty}</span>
+            <button onclick="updateCartItemQty('${item.cartId}', 1)" class="w-5 h-5 flex items-center justify-center rounded-full hover:bg-cream">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCart(open) {
+      const backdrop = document.getElementById('cart-backdrop');
+      const drawer = document.getElementById('cart-drawer');
+      if (open) {
+        backdrop.classList.remove('hidden');
+        requestAnimationFrame(() => drawer.classList.remove('translate-x-full'));
+      } else {
+        drawer.classList.add('translate-x-full');
+        setTimeout(() => backdrop.classList.add('hidden'), 280);
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 6. DATE NIGHT BOX CUSTOMIZER
+    // ---------------------------------------------------------
+    function openCustomizer() {
+      selectedTubId = TUB_OPTIONS[0].id;
+      selectedBrownies = {};
+      renderCustomizer();
+      const modal = document.getElementById('customizer-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCustomizer() {
+      const modal = document.getElementById('customizer-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function selectTub(id) {
+      selectedTubId = id;
+      renderCustomizer();
+    }
+
+    function adjustCustomBrownie(id, delta) {
+      const totalSelected = Object.values(selectedBrownies).reduce((a, b) => a + b, 0);
+      const current = selectedBrownies[id] || 0;
+      if (delta > 0 && totalSelected >= 2) return;
+      const next = Math.max(0, current + delta);
+      if (next === 0) delete selectedBrownies[id];
+      else selectedBrownies[id] = next;
+      renderCustomizer();
+    }
+
+    function renderCustomizer() {
+      const tubsEl = document.getElementById('customizer-tubs');
+      const browniesEl = document.getElementById('customizer-brownies');
+      const counterEl = document.getElementById('brownie-counter');
+      const priceEl = document.getElementById('customizer-price');
+      const addBtn = document.getElementById('add-custom-box-btn');
+
+      // Render Tubs
+      tubsEl.innerHTML = TUB_OPTIONS.map(t => {
+        const active = t.id === selectedTubId;
+        return `
+          <button onclick="selectTub('${t.id}')" class="p-3.5 rounded-2xl border text-left flex items-center justify-between transition-all ${
+            active ? 'bg-sage-light/80 border-deep-sage shadow-soft' : 'bg-cream/60 border-deep-sage/10 hover:border-gold'
+          }">
+            <span class="text-xs font-semibold text-deep-sage">${t.name}</span>
+            <span class="text-xs font-bold ${t.extra > 0 ? 'text-espresso' : 'text-sage'}">${t.extra > 0 ? '+₹' + t.extra : 'Included'}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Render Brownies
+      const totalBrownies = Object.values(selectedBrownies).reduce((a, b) => a + b, 0);
+      counterEl.textContent = `${totalBrownies}/2 selected`;
+
+      browniesEl.innerHTML = BROWNIE_OPTIONS.map(b => {
+        const count = selectedBrownies[b.id] || 0;
+        return `
+          <div class="p-3.5 rounded-2xl border flex items-center justify-between transition-all ${
+            count > 0 ? 'bg-gold-light/60 border-gold shadow-soft' : 'bg-cream/60 border-deep-sage/10'
+          }">
+            <div>
+              <p class="text-xs font-semibold text-deep-sage">${b.name}</p>
+              <p class="text-[11px] font-medium text-espresso/75">${b.extra > 0 ? '+₹' + b.extra : 'Included'}</p>
+            </div>
+            <div class="inline-flex items-center gap-2 px-2 py-1 rounded-full bg-ivory border border-deep-sage/15 text-xs font-bold">
+              <button onclick="adjustCustomBrownie('${b.id}', -1)" class="w-5 h-5 flex items-center justify-center rounded-full hover:bg-cream">−</button>
+              <span class="min-w-[12px] text-center">${count}</span>
+              <button onclick="adjustCustomBrownie('${b.id}', 1)" ${totalBrownies >= 2 ? 'disabled' : ''} class="w-5 h-5 flex items-center justify-center rounded-full hover:bg-cream disabled:opacity-30">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Calculate Live Price
+      const tubObj = TUB_OPTIONS.find(t => t.id === selectedTubId);
+      let brownieExtra = 0;
+      for (const [bId, qty] of Object.entries(selectedBrownies)) {
+        const bObj = BROWNIE_OPTIONS.find(b => b.id === bId);
+        if (bObj) brownieExtra += bObj.extra * qty;
+      }
+      const total = 519 + (tubObj ? tubObj.extra : 0) + brownieExtra;
+      priceEl.textContent = `₹${total}`;
+      addBtn.disabled = totalBrownies !== 2;
+    }
+
+    function addCustomDateNightBox() {
+      const tubObj = TUB_OPTIONS.find(t => t.id === selectedTubId);
+      const brownieNames = [];
+      let brownieExtra = 0;
+      for (const [bId, qty] of Object.entries(selectedBrownies)) {
+        const bObj = BROWNIE_OPTIONS.find(b => b.id === bId);
+        if (bObj) {
+          brownieNames.push(qty > 1 ? `${qty}x ${bObj.name}` : bObj.name);
+          brownieExtra += bObj.extra * qty;
+        }
+      }
+      const finalPrice = 519 + tubObj.extra + brownieExtra;
+      const customMeta = `${tubObj.name} + ${brownieNames.join(', ')}`;
+      const cartId = `datenight-${Date.now()}`;
+
+      cart.push({
+        cartId,
+        id: 'combo-datenight',
+        name: 'Date Night Box (Custom)',
+        price: finalPrice,
+        qty: 1,
+        meta: customMeta
+      });
+
+      closeCustomizer();
+      renderCart();
+      toggleCart(true);
+      showToast('Custom Date Night Box added to bag!');
+    }
+
+    // ---------------------------------------------------------
+    // 7. ENJOYMENT & PAIRING GUIDE TABS
+    // ---------------------------------------------------------
+    function switchGuideTab(tabKey) {
+      document.querySelectorAll('.guide-tab').forEach(btn => {
+        btn.classList.remove('bg-deep-sage', 'text-ivory');
+        btn.classList.add('text-deep-sage/70');
+      });
+      const activeBtn = document.getElementById(`tab-${tabKey}`);
+      activeBtn.classList.add('bg-deep-sage', 'text-ivory');
+      activeBtn.classList.remove('text-deep-sage/70');
+
+      const content = document.getElementById('guide-content');
+      content.innerHTML = GUIDE_DATA[tabKey].map((tip, i) => `
+        <div class="p-5 rounded-2xl bg-cream/70 border border-deep-sage/10 space-y-2">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-gold/20 text-espresso font-serif font-bold text-xs">0${i + 1}</span>
+          <h4 class="font-serif text-base font-semibold text-deep-sage">${tip.title}</h4>
+          <p class="text-xs text-deep-sage/75 leading-relaxed">${tip.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    // ---------------------------------------------------------
+    // 8. WHATSAPP & ZOMATO MODALS + TOAST
+    // ---------------------------------------------------------
+    function openWhatsAppModal() {
+      if (cart.length === 0) return;
+      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const grandTotal = subtotal + 20;
+
+      const lines = [
+        'Hello The OG Dessert Co! ✦',
+        'I would like to place an order (Pimple Saudagar, Pune):',
+        '',
+        ...cart.map(i => `• ${i.qty}x ${i.name} (${i.meta}) — ₹${i.price * i.qty}`),
+        '',
+        `Subtotal: ₹${subtotal}`,
+        `Spill-Proof Packaging: ₹20`,
+        `Grand Total: ₹${grandTotal}`,
+        '',
+        'Delivery Address: '
+      ];
+      const msg = lines.join('\n');
+      document.getElementById('whatsapp-order-text').value = msg;
+      document.getElementById('whatsapp-direct-link').href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+
+      const modal = document.getElementById('whatsapp-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeWhatsAppModal() {
+      const modal = document.getElementById('whatsapp-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyWhatsAppOrder() {
+      const textarea = document.getElementById('whatsapp-order-text');
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('Order summary copied to clipboard!');
+      } catch (err) {
+        showToast('Please select and copy the text manually.');
+      }
+    }
+
+    function openZomatoModal() {
+      const modal = document.getElementById('zomato-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeZomatoModal() {
+      const modal = document.getElementById('zomato-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 2400);
+    }
+
+    // ---------------------------------------------------------
+    // 9. INITIALIZATION & INTERSECTION OBSERVER
+    // ---------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', () => {
+      // Inject SVG Brand Emblems
+      document.getElementById('nav-logo').innerHTML = getBrandEmblemSVG('nav');
+      document.getElementById('hero-logo').innerHTML = getBrandEmblemSVG('hero');
+      document.getElementById('footer-logo').innerHTML = getBrandEmblemSVG('footer');
+
+      // Initial Renders
+      renderCategoryPills();
+      renderMenu();
+      renderCart();
+      switchGuideTab('tubs');
+
+      // Scroll Reveal Observer
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
