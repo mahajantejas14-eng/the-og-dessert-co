@@ -7,6 +7,10 @@
   <meta name="description" content="100% Eggless artisanal dessert cloud kitchen in Pimple Saudagar, Pune. Signature Tiramisu Tubs, Gooey Fudge Brownies, and Chilled Tres Leches delivered daily 4 PM – 1 AM." />
   <meta name="theme-color" content="#3F4F3E" />
 
+  <!-- Security Headers (CSP & Referrer Policy) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+
   <!-- Preload Company Logo for Instant Launch -->
   <link rel="preload" as="image" href="images/logo.png" />
 
@@ -290,7 +294,7 @@
   </div>
 
   <!-- =========================================================
-1. GLASSMORPHIC STICKY NAVBAR (WITH ADMIN LOGIN TAB)
+1. GLASSMORPHIC STICKY NAVBAR (CLEAN CUSTOMER-ONLY NAV)
   ========================================================== -->
   <header class="glass-nav fixed top-0 inset-x-0 z-40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -312,10 +316,6 @@
           <a href="#about" class="hover:text-gold transition-colors">About Us</a>
           <a href="#gifting" class="hover:text-gold transition-colors">Party Orders</a>
           <a href="#faq" class="hover:text-gold transition-colors">FAQs</a>
-          <button onclick="openAdminModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-ivory/80 border border-deep-sage/15 text-xs font-semibold text-deep-sage hover:border-gold hover:text-forest-dark transition-all">
-            <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
-            <span id="nav-admin-label">Admin</span>
-          </button>
         </nav>
 
         <!-- Right Actions -->
@@ -351,9 +351,6 @@
       <a href="#gifting" onclick="toggleMobileMenu()" class="block py-1.5 text-sm font-medium text-deep-sage">Party &amp; Bulk Orders</a>
       <a href="#faq" onclick="toggleMobileMenu()" class="block py-1.5 text-sm font-medium text-deep-sage">FAQs &amp; Care Guide</a>
       <button onclick="toggleMobileMenu(); handleInstagramClick();" class="block w-full text-left py-1.5 text-sm font-medium text-deep-sage">Instagram</button>
-      <button onclick="toggleMobileMenu(); openAdminModal();" class="w-full py-2.5 rounded-full bg-cream border border-gold/50 text-forest-dark text-xs font-semibold flex items-center justify-center gap-1.5">
-        <span>🔐 Admin Login</span>
-      </button>
       <button onclick="toggleMobileMenu(); openZomatoModal();" class="w-full py-2.5 rounded-full bg-deep-sage text-ivory text-xs font-semibold">Order on Zomato</button>
     </div>
   </header>
@@ -475,6 +472,7 @@
             <input
               id="menu-search"
               type="text"
+              maxlength="60"
               placeholder="Search Tiramisu, Biscoff, Nutella..."
               oninput="handleSearch(this.value)"
               class="w-full pl-11 pr-4 py-2.5 rounded-full bg-ivory border border-deep-sage/15 text-sm text-forest-dark placeholder:text-deep-sage/45 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all shadow-soft"
@@ -728,7 +726,7 @@
   </section>
 
   <!-- =========================================================
-8. EDITORIAL FOOTER
+8. EDITORIAL FOOTER (DISCREET OWNER PORTAL ACCESS)
   ========================================================== -->
   <footer class="bg-forest-dark text-ivory pt-14 pb-28 md:pb-12 mt-4">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -773,7 +771,7 @@
 
       <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ivory/55">
         <p>© 2026 The OG Dessert Co. All rights reserved.</p>
-        <button onclick="openAdminModal()" class="text-ivory/50 hover:text-gold transition-colors">🔐 Admin Login</button>
+        <button id="footer-owner-btn" onclick="openAdminModal()" class="text-ivory/35 hover:text-gold transition-colors">🔐 Owner</button>
       </div>
     </div>
   </footer>
@@ -868,6 +866,7 @@
           <input
             id="coupon-input"
             type="text"
+            maxlength="18"
             placeholder="Promo code (e.g. OG10)"
             onkeydown="if(event.key==='Enter'){ applyCouponFromInput(); }"
             class="flex-1 px-3.5 py-2 rounded-xl bg-ivory border border-deep-sage/15 text-xs uppercase tracking-wider font-semibold text-forest-dark placeholder:normal-case placeholder:tracking-normal placeholder:font-normal placeholder:text-deep-sage/45 focus:outline-none focus:border-gold"
@@ -927,7 +926,7 @@
   </aside>
 
   <!-- =========================================================
-       CLEAN ADMIN LOGIN & LIVE STORE MANAGER MODAL
+       HARDENED ADMIN LOGIN & LIVE STORE MANAGER MODAL
   ========================================================== -->
   <div id="admin-modal" onclick="closeAdminModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-dark/70 backdrop-blur-sm">
     <div onclick="event.stopPropagation()" class="bg-ivory rounded-3xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-gold/40 overflow-hidden">
@@ -935,7 +934,7 @@
       <div class="px-6 py-4 bg-forest-dark text-ivory flex items-center justify-between">
         <div>
           <span id="admin-modal-subtitle" class="text-[10px] font-bold uppercase tracking-widest text-gold">Store Portal</span>
-          <h3 id="admin-modal-title" class="font-serif text-xl font-semibold text-ivory">Admin Sign In</h3>
+          <h3 id="admin-modal-title" class="font-serif text-xl font-semibold text-ivory">Owner Sign In</h3>
         </div>
         <div class="flex items-center gap-2">
           <button id="admin-logout-btn" onclick="adminLogout()" class="hidden px-3 py-1 rounded-full bg-ivory/10 text-xs font-semibold text-gold hover:bg-ivory/20 transition-colors">
@@ -947,18 +946,19 @@
         </div>
       </div>
 
-      <!-- VIEW 1: CLEAN ADMIN LOGIN FORM (NO INTERNAL DETAILS EXPOSED) -->
+      <!-- VIEW 1: HARDENED ADMIN LOGIN FORM (NO PERMANENT STORAGE) -->
       <div id="admin-login-view" class="p-6 overflow-y-auto space-y-4">
         <p class="text-xs text-deep-sage/80 leading-relaxed">
-          Authorized store owner access only. Enter your passkey to continue.
+          Authorized store owner access only. For your security, sessions expire automatically after 15 minutes of inactivity or when you close this tab.
         </p>
 
         <div>
-          <label for="admin-gh-token" class="block text-[11px] font-semibold text-deep-sage mb-1.5">Admin Passkey</label>
+          <label for="admin-gh-token" class="block text-[11px] font-semibold text-deep-sage mb-1.5">Owner Passkey</label>
           <input
             id="admin-gh-token"
             type="password"
-            autocomplete="current-password"
+            autocomplete="off"
+            spellcheck="false"
             placeholder="••••••••••••"
             onkeydown="if(event.key==='Enter'){ handleAdminLogin(); }"
             class="w-full px-4 py-3 rounded-xl bg-cream border border-deep-sage/15 text-sm text-forest-dark placeholder:text-deep-sage/40 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20"
@@ -966,13 +966,13 @@
         </div>
 
         <label class="inline-flex items-center gap-2 text-xs text-deep-sage cursor-pointer select-none">
-          <input id="admin-remember" type="checkbox" checked class="rounded border-deep-sage/30 accent-deep-sage" />
-          <span>Keep me signed in on this device</span>
+          <input id="admin-remember" type="checkbox" class="rounded border-deep-sage/30 accent-deep-sage" />
+          <span>Keep signed in until I close this tab (session only)</span>
         </label>
 
         <p id="admin-login-error" class="hidden text-xs font-medium text-red-700 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2"></p>
 
-        <button id="admin-login-submit" onclick="handleAdminLogin()" class="w-full py-3.5 rounded-full bg-deep-sage text-ivory text-sm font-semibold hover:bg-forest-dark transition-all shadow-soft">
+        <button id="admin-login-submit" onclick="handleAdminLogin()" class="w-full py-3.5 rounded-full bg-deep-sage text-ivory text-sm font-semibold hover:bg-forest-dark disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-soft">
           Sign In
         </button>
       </div>
@@ -1032,7 +1032,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
               <div class="relative flex-1">
                 <svg class="w-4 h-4 text-sage absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
-                <input id="admin-menu-search" type="text" placeholder="Search dessert to edit price or stock..." oninput="renderAdminMenuEditor()" class="w-full pl-10 pr-3.5 py-2 rounded-xl bg-cream border border-deep-sage/15 text-xs text-forest-dark placeholder:text-deep-sage/45 focus:outline-none focus:border-gold" />
+                <input id="admin-menu-search" type="text" maxlength="60" placeholder="Search dessert to edit price or stock..." oninput="renderAdminMenuEditor()" class="w-full pl-10 pr-3.5 py-2 rounded-xl bg-cream border border-deep-sage/15 text-xs text-forest-dark placeholder:text-deep-sage/45 focus:outline-none focus:border-gold" />
               </div>
               <span id="admin-stock-summary" class="shrink-0 text-[11px] font-semibold px-3 py-1.5 rounded-full bg-cream border border-gold/30 text-forest-dark text-center">
                 17 items • All In Stock
@@ -1106,6 +1106,7 @@
                 <input
                   id="admin-zomato-url"
                   type="url"
+                  maxlength="300"
                   placeholder="https://www.zomato.com/pune/the-og-dessert-co..."
                   oninput="updateAdminDraftStore('zomatoUrl', this.value)"
                   class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-deep-sage/20 text-xs text-forest-dark placeholder:text-deep-sage/40 focus:outline-none focus:border-gold"
@@ -1124,6 +1125,7 @@
                 <input
                   id="admin-instagram-url"
                   type="url"
+                  maxlength="300"
                   placeholder="https://www.instagram.com/theogdessertco/"
                   oninput="updateAdminDraftStore('instagramUrl', this.value)"
                   class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-deep-sage/20 text-xs text-forest-dark placeholder:text-deep-sage/40 focus:outline-none focus:border-gold"
@@ -1249,7 +1251,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
             <label for="wa-cust-name" class="block text-[11px] font-semibold text-deep-sage mb-1">Your Name</label>
-            <input id="wa-cust-name" type="text" placeholder="e.g. Rohan" oninput="syncWhatsAppOrderText()" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-deep-sage/15 text-xs text-forest-dark placeholder:text-deep-sage/45 focus:outline-none focus:border-gold" />
+            <input id="wa-cust-name" type="text" maxlength="60" placeholder="e.g. Rohan" oninput="syncWhatsAppOrderText()" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-deep-sage/15 text-xs text-forest-dark placeholder:text-deep-sage/45 focus:outline-none focus:border-gold" />
           </div>
           <div>
             <label for="wa-cust-area" class="block text-[11px] font-semibold text-deep-sage mb-1">Area (Pune)</label>
@@ -1266,12 +1268,12 @@
 
         <div>
           <label for="wa-cust-address" class="block text-[11px] font-semibold text-deep-sage mb-1">Flat / Society &amp; Landmark</label>
-          <input id="wa-cust-address" type="text" placeholder="e.g. B-402, Roseland Residency, near Kokane Chowk" oninput="syncWhatsAppOrderText()" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-deep-sage/15 text-xs text-forest-dark placeholder:text-deep-sage/45 focus:outline-none focus:border-gold" />
+          <input id="wa-cust-address" type="text" maxlength="160" placeholder="e.g. B-402, Roseland Residency, near Kokane Chowk" oninput="syncWhatsAppOrderText()" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-deep-sage/15 text-xs text-forest-dark placeholder:text-deep-sage/45 focus:outline-none focus:border-gold" />
         </div>
 
         <div>
           <label for="wa-cust-note" class="block text-[11px] font-semibold text-deep-sage mb-1">Special Note / Gift Message (Optional)</label>
-          <input id="wa-cust-note" type="text" placeholder="e.g. Happy Birthday note / Deliver at 9 PM" oninput="syncWhatsAppOrderText()" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-deep-sage/15 text-xs text-forest-dark placeholder:text-deep-sage/45 focus:outline-none focus:border-gold" />
+          <input id="wa-cust-note" type="text" maxlength="140" placeholder="e.g. Happy Birthday note / Deliver at 9 PM" oninput="syncWhatsAppOrderText()" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-deep-sage/15 text-xs text-forest-dark placeholder:text-deep-sage/45 focus:outline-none focus:border-gold" />
         </div>
       </div>
 
@@ -1315,13 +1317,50 @@
   </div>
 
   <!-- =========================================================
-       APPLICATION JAVASCRIPT
+       APPLICATION JAVASCRIPT (HARDENED)
   ========================================================== -->
   <script>
+    'use strict';
+
     // ---------------------------------------------------------
-    // OWNER CONFIGURATION
+    // SECURITY UTILITIES: CLICKJACKING SHIELD & XSS ESCAPING
     // ---------------------------------------------------------
-    const CONFIG = {
+    if (window.top !== window.self) {
+      try { window.top.location = window.self.location; }
+      catch (e) { document.documentElement.innerHTML = ''; }
+    }
+
+    function escapeHTML(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function sanitizeCartId(raw) {
+      return String(raw || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 48);
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let binary = '';
+      bytes.forEach((b) => { binary += String.fromCharCode(b); });
+      return btoa(binary);
+    }
+
+    function base64ToUtf8(b64) {
+      const binary = atob(String(b64 || '').replace(/\s+/g, ''));
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+
+    // ---------------------------------------------------------
+    // OWNER CONFIGURATION (FROZEN)
+    // ---------------------------------------------------------
+    const CONFIG = Object.freeze({
       whatsappNumber: '917588406143',
       zomatoStoreUrl: '',
       instagramUrl: '',
@@ -1332,17 +1371,22 @@
       cartStorageKey: 'og_dessert_co_cart_v1',
       customerStorageKey: 'og_dessert_co_customer_v1',
       couponStorageKey: 'og_dessert_co_coupon_v1',
-      adminCredsStorageKey: 'og_dessert_co_admin_v1'
-    };
+      legacyAdminLocalKey: 'og_dessert_co_admin_v1',
+      adminSessionKey: 'og_dessert_co_admin_sess_v2',
+      adminLockKey: 'og_dessert_co_admin_lock_v2',
+      adminIdleTimeoutMs: 15 * 60 * 1000,
+      maxLoginAttempts: 5,
+      lockoutDurationMs: 60 * 1000
+    });
 
-    const CATEGORIES = [
+    const CATEGORIES = Object.freeze([
       'All',
       'Signature Tiramisu Tubs',
       'Gooey Fudge Brownies',
       'Chilled Tres Leches Tubs',
       'Combos & Dessert Boxes',
       'Add-Ons'
-    ];
+    ]);
 
     const MENU_ITEMS = [
       { id: 'tiramisu-classic', category: 'Signature Tiramisu Tubs', name: 'The OG Classic Tiramisu', price: 249, weight: '200g (250 ml Tub)', image: 'images/classic-tiramisu.png', allergens: ['Dairy', 'Gluten'], badge: 'Bestseller', bestseller: true, outOfStock: false, desc: 'Chilled espresso-soaked sponge layered with silky mascarpone cream, Dutch cocoa dust, and dark chocolate curls.' },
@@ -1368,9 +1412,9 @@
       { id: 'addon-crumble', category: 'Add-Ons', name: 'Roasted Pistachio & Biscoff Crumble', price: 39, weight: '30g', image: 'images/pistachio-biscoff-crumble.png', allergens: ['Gluten', 'Nuts', 'Soy'], badge: null, bestseller: false, outOfStock: false, desc: 'Crunchy roasted green pistachios paired with caramelised spiced Biscoff biscuit crumble.' }
     ];
 
-    const BASE_MENU_PRICES = Object.fromEntries(MENU_ITEMS.map(m => [m.id, m.price]));
+    const BASE_MENU_PRICES = Object.freeze(Object.fromEntries(MENU_ITEMS.map(m => [m.id, m.price])));
 
-    const TUB_OPTIONS = [
+    const TUB_OPTIONS = Object.freeze([
       { id: 'classic-tiramisu', menuId: 'tiramisu-classic', name: 'Classic Tiramisu', extra: 0 },
       { id: 'hazelnut-mocha', menuId: 'tiramisu-hazelnut', name: 'Hazelnut Mocha Tiramisu', extra: 30 },
       { id: 'lotus-biscoff-tira', menuId: 'tiramisu-biscoff', name: 'Lotus Biscoff Tiramisu', extra: 50 },
@@ -1378,14 +1422,14 @@
       { id: 'rose-pistachio', menuId: 'tres-rose', name: 'Rose & Pistachio Tres Leches', extra: 20 },
       { id: 'belgian-choco-tres', menuId: 'tres-choco', name: 'Belgian Chocolate Tres Leches', extra: 20 },
       { id: 'rasmalai-tres', menuId: 'tres-rasmalai', name: 'Rasmalai Tres Leches', extra: 30 }
-    ];
+    ]);
 
-    const BROWNIE_OPTIONS = [
+    const BROWNIE_OPTIONS = Object.freeze([
       { id: 'og-dark', menuId: 'brownie-dark', name: 'OG Dark Chocolate', extra: 0 },
       { id: 'walnut', menuId: 'brownie-walnut', name: 'Roasted Walnut Fudge', extra: 15 },
       { id: 'nutella', menuId: 'brownie-nutella', name: 'Loaded Nutella', extra: 30 },
       { id: 'biscoff', menuId: 'brownie-biscoff', name: 'Biscoff Overload', extra: 40 }
-    ];
+    ]);
 
     // Fallback default store config (overridden live by offers.json on page load)
     const DEFAULT_OFFERS = {
@@ -1407,7 +1451,7 @@
 
     let OFFERS_STATE = JSON.parse(JSON.stringify(DEFAULT_OFFERS));
 
-    const REVIEWS = [
+    const REVIEWS = Object.freeze([
       {
         name: 'Aditi Kulkarni',
         area: 'Pimple Saudagar',
@@ -1429,7 +1473,7 @@
         ordered: 'Rasmalai Tres Leches',
         quote: 'The saffron cardamom milk soak is spot on! Loved the packaging too — already planning to order the Assorted Brownie Box for my sister’s birthday.'
       }
-    ];
+    ]);
 
     // ---------------------------------------------------------
     // 0. LIVE OFFERS, MENU OVERRIDES & STORE SETTINGS LOADER
@@ -1441,10 +1485,11 @@
     function sanitizeExternalUrl(raw) {
       const trimmed = String(raw || '').trim();
       if (!trimmed) return '';
+      if (/^(javascript|data|vbscript|file):/i.test(trimmed)) return '';
       const candidate = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
       try {
         const parsed = new URL(candidate);
-        if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+        if ((parsed.protocol === 'http:' || parsed.protocol === 'https:') && parsed.hostname.includes('.')) {
           return parsed.href;
         }
       } catch (e) {}
@@ -1462,13 +1507,14 @@
       if (!data || typeof data !== 'object') return JSON.parse(JSON.stringify(DEFAULT_OFFERS));
       const coupons = Array.isArray(data.coupons)
         ? data.coupons
+            .slice(0, 20)
             .map(c => ({
               code: sanitizeCouponCode(c.code),
               enabled: Boolean(c.enabled),
               type: c.type === 'flat' ? 'flat' : 'percent',
-              value: Math.max(1, Number(c.value) || 0),
-              maxDiscount: Math.max(0, Number(c.maxDiscount) || 0),
-              minOrder: Math.max(0, Number(c.minOrder) || 0)
+              value: Math.min(c.type === 'flat' ? 5000 : 90, Math.max(1, Math.round(Number(c.value) || 0))),
+              maxDiscount: Math.min(5000, Math.max(0, Math.round(Number(c.maxDiscount) || 0))),
+              minOrder: Math.min(50000, Math.max(0, Math.round(Number(c.minOrder) || 0)))
             }))
             .filter(c => c.code.length > 0)
         : [];
@@ -1479,7 +1525,7 @@
           const ov = data.menuOverrides[item.id];
           if (!ov || typeof ov !== 'object') return;
           const basePrice = BASE_MENU_PRICES[item.id];
-          const price = Math.max(1, Math.round(Number(ov.price) || basePrice));
+          const price = Math.min(50000, Math.max(1, Math.round(Number(ov.price) || basePrice)));
           const outOfStock = Boolean(ov.outOfStock);
           if (price !== basePrice || outOfStock) {
             menuOverrides[item.id] = { price, outOfStock };
@@ -1498,7 +1544,7 @@
 
       return {
         offersEnabled: data.offersEnabled !== false,
-        freeDeliveryThreshold: Math.max(0, Number(data.freeDeliveryThreshold) || 0),
+        freeDeliveryThreshold: Math.min(50000, Math.max(0, Math.round(Number(data.freeDeliveryThreshold) || 0))),
         coupons,
         menuOverrides,
         storeSettings
@@ -1517,6 +1563,29 @@
       return (OFFERS_STATE.storeSettings && OFFERS_STATE.storeSettings.instagramUrl) || CONFIG.instagramUrl || '';
     }
 
+    function computeCustomDateNightPrice(tubId, browniesMap) {
+      const basePrice = getDateNightBasePrice();
+      const tubObj = TUB_OPTIONS.find(t => t.id === tubId);
+      if (!tubObj) return null;
+      let brownieCount = 0;
+      let brownieExtra = 0;
+      const brownieNames = [];
+      for (const [bId, rawQty] of Object.entries(browniesMap || {})) {
+        const bObj = BROWNIE_OPTIONS.find(b => b.id === bId);
+        const qty = Math.min(2, Math.max(0, Math.floor(Number(rawQty) || 0)));
+        if (bObj && qty > 0) {
+          brownieCount += qty;
+          brownieExtra += bObj.extra * qty;
+          brownieNames.push(qty > 1 ? `${qty}x ${bObj.name}` : bObj.name);
+        }
+      }
+      if (brownieCount !== 2) return null;
+      return {
+        price: basePrice + tubObj.extra + brownieExtra,
+        meta: `${tubObj.name} + ${brownieNames.join(', ')}`
+      };
+    }
+
     function applyMenuOverrides() {
       const overrides = OFFERS_STATE.menuOverrides || {};
       MENU_ITEMS.forEach(item => {
@@ -1525,17 +1594,30 @@
         item.outOfStock = Boolean(ov && ov.outOfStock);
       });
 
-      // Keep existing saved cart synced with live prices & remove items marked Out of Stock
+      // Keep saved cart strictly verified against live menu prices & stock
       let cartChanged = false;
       cart = cart.filter(c => {
         const item = MENU_ITEMS.find(m => m.id === c.id);
-        if (!item) return true;
-        if (item.outOfStock) {
+        if (!item || item.outOfStock) {
           cartChanged = true;
           return false;
         }
-        if (!c.cartId.startsWith('datenight-') && c.price !== item.price) {
+        if (c.cartId.startsWith('datenight-')) {
+          const verified = c.tubId && c.brownies ? computeCustomDateNightPrice(c.tubId, c.brownies) : null;
+          if (verified) {
+            if (c.price !== verified.price || c.meta !== verified.meta) {
+              c.price = verified.price;
+              c.meta = verified.meta;
+              cartChanged = true;
+            }
+          } else if (c.price < getDateNightBasePrice()) {
+            c.price = getDateNightBasePrice();
+            cartChanged = true;
+          }
+        } else if (c.price !== item.price || c.name !== item.name) {
           c.price = item.price;
+          c.name = item.name;
+          c.meta = item.weight;
           cartChanged = true;
         }
         return true;
@@ -1595,12 +1677,15 @@
           heroStrip.classList.add('hidden');
         } else {
           heroStrip.classList.remove('hidden');
-          const parts = activeCoupons.slice(0, 3).map((c) => `
-            <span class="inline-flex items-center gap-1.5">
-              <button onclick="copyCouponCode('${c.code}')" class="px-2 py-0.5 rounded-md bg-forest-dark text-gold font-mono font-bold tracking-wider hover:bg-deep-sage transition-colors">${c.code}</button>
-              <span>${formatCouponShortLabel(c)}</span>
-            </span>
-          `);
+          const parts = activeCoupons.slice(0, 3).map((c) => {
+            const safeCode = sanitizeCouponCode(c.code);
+            return `
+              <span class="inline-flex items-center gap-1.5">
+                <button onclick="copyCouponCode('${safeCode}')" class="px-2 py-0.5 rounded-md bg-forest-dark text-gold font-mono font-bold tracking-wider hover:bg-deep-sage transition-colors">${escapeHTML(safeCode)}</button>
+                <span>${escapeHTML(formatCouponShortLabel(c))}</span>
+              </span>
+            `;
+          });
           heroStrip.innerHTML = `<span class="font-bold">✦ Direct Order Offer:</span> ${parts.join('<span class="text-gold">•</span>')}`;
         }
       }
@@ -1616,11 +1701,12 @@
     }
 
     // ---------------------------------------------------------
-    // 1. SILENT BACKGROUND REPO DETECTION & ADMIN STORE MANAGER
+    // 1. HARDENED ADMIN SESSION (SESSION-ONLY, AUTO-TIMEOUT, RATE LIMIT)
     // ---------------------------------------------------------
     let adminSession = null;
     let adminDraftOffers = null;
     let activeAdminTab = 'discounts';
+    let adminIdleTimer = null;
 
     function detectGitHubRepoFromUrl() {
       const host = window.location.hostname || '';
@@ -1635,21 +1721,70 @@
       return { owner, repo, branch: 'main' };
     }
 
-    function loadSavedAdminSession() {
-      try {
-        const raw = localStorage.getItem(CONFIG.adminCredsStorageKey);
-        if (!raw) return null;
-        const parsed = JSON.parse(raw);
-        if (parsed && parsed.owner && parsed.repo && parsed.token) return parsed;
-      } catch (e) {}
-      return null;
+    function wipeLegacyLocalAdminToken() {
+      try { localStorage.removeItem(CONFIG.legacyAdminLocalKey); } catch (e) {}
     }
 
-    function utf8ToBase64(str) {
-      const bytes = new TextEncoder().encode(str);
-      let binary = '';
-      bytes.forEach((b) => { binary += String.fromCharCode(b); });
-      return btoa(binary);
+    function loadSavedAdminSession() {
+      try {
+        const raw = sessionStorage.getItem(CONFIG.adminSessionKey);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.owner || !parsed.repo || !parsed.token) return null;
+        if (parsed.expiresAt && Date.now() > parsed.expiresAt) {
+          sessionStorage.removeItem(CONFIG.adminSessionKey);
+          return null;
+        }
+        return parsed;
+      } catch (e) { return null; }
+    }
+
+    function getAdminLockState() {
+      try {
+        const raw = sessionStorage.getItem(CONFIG.adminLockKey);
+        if (!raw) return { attempts: 0, lockedUntil: 0 };
+        const parsed = JSON.parse(raw);
+        return {
+          attempts: Number(parsed.attempts) || 0,
+          lockedUntil: Number(parsed.lockedUntil) || 0
+        };
+      } catch (e) { return { attempts: 0, lockedUntil: 0 }; }
+    }
+
+    function saveAdminLockState(state) {
+      try { sessionStorage.setItem(CONFIG.adminLockKey, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function recordFailedAdminAttempt() {
+      const st = getAdminLockState();
+      st.attempts += 1;
+      if (st.attempts >= CONFIG.maxLoginAttempts) {
+        st.lockedUntil = Date.now() + CONFIG.lockoutDurationMs;
+        st.attempts = 0;
+      }
+      saveAdminLockState(st);
+      return st;
+    }
+
+    function resetAdminIdleTimer() {
+      clearTimeout(adminIdleTimer);
+      if (!adminSession) return;
+      adminSession.expiresAt = Date.now() + CONFIG.adminIdleTimeoutMs;
+      try {
+        if (sessionStorage.getItem(CONFIG.adminSessionKey)) {
+          sessionStorage.setItem(CONFIG.adminSessionKey, JSON.stringify(adminSession));
+        }
+      } catch (e) {}
+      adminIdleTimer = setTimeout(() => {
+        if (adminSession) {
+          adminLogout(true);
+        }
+      }, CONFIG.adminIdleTimeoutMs);
+    }
+
+    function updateOwnerButtonIndicator(signedIn) {
+      const footerBtn = document.getElementById('footer-owner-btn');
+      if (footerBtn) footerBtn.textContent = signedIn ? '🔐 Owner ●' : '🔐 Owner';
     }
 
     function openAdminModal() {
@@ -1660,6 +1795,7 @@
 
       if (saved) {
         adminSession = saved;
+        resetAdminIdleTimer();
         showAdminDashboard();
       } else {
         showAdminLoginView();
@@ -1680,7 +1816,7 @@
 
     function showAdminLoginView() {
       document.getElementById('admin-modal-subtitle').textContent = 'Store Portal';
-      document.getElementById('admin-modal-title').textContent = 'Admin Sign In';
+      document.getElementById('admin-modal-title').textContent = 'Owner Sign In';
       document.getElementById('admin-login-view').classList.remove('hidden');
       document.getElementById('admin-dashboard-view').classList.add('hidden');
       document.getElementById('admin-dashboard-view').classList.remove('flex');
@@ -1701,14 +1837,13 @@
       document.getElementById('admin-dashboard-view').classList.add('flex');
       document.getElementById('admin-logout-btn').classList.remove('hidden');
 
-      const navLabel = document.getElementById('nav-admin-label');
-      if (navLabel) navLabel.textContent = 'Admin ●';
-
+      updateOwnerButtonIndicator(true);
       switchAdminTab(activeAdminTab);
       renderAdminDashboard();
     }
 
     function switchAdminTab(tab) {
+      resetAdminIdleTimer();
       activeAdminTab = ['discounts', 'menu', 'store'].includes(tab) ? tab : 'discounts';
 
       const tabs = {
@@ -1734,21 +1869,34 @@
 
     async function handleAdminLogin() {
       const { owner, repo, branch } = detectGitHubRepoFromUrl();
-      const token = document.getElementById('admin-gh-token').value.trim();
-      const remember = document.getElementById('admin-remember').checked;
+      const tokenInput = document.getElementById('admin-gh-token');
+      const token = tokenInput.value.trim();
+      const keepInTab = document.getElementById('admin-remember').checked;
       const errEl = document.getElementById('admin-login-error');
       const btn = document.getElementById('admin-login-submit');
 
       errEl.classList.add('hidden');
 
-      if (!token) {
-        errEl.textContent = 'Please enter your admin passkey.';
+      const lockState = getAdminLockState();
+      if (lockState.lockedUntil > Date.now()) {
+        const secs = Math.ceil((lockState.lockedUntil - Date.now()) / 1000);
+        errEl.textContent = `Too many failed attempts. Please wait ${secs}s before trying again.`;
         errEl.classList.remove('hidden');
         return;
       }
 
+      if (!token || token.length < 20 || !/^(github_pat_|ghp_|gho_|ghu_|ghs_)[A-Za-z0-9_]+$/.test(token)) {
+        const st = recordFailedAdminAttempt();
+        errEl.textContent = st.lockedUntil > Date.now()
+          ? 'Too many failed attempts. Login locked for 60 seconds.'
+          : 'Invalid passkey format. Access denied.';
+        errEl.classList.remove('hidden');
+        tokenInput.value = '';
+        return;
+      }
+
       btn.disabled = true;
-      btn.textContent = 'Signing in...';
+      btn.textContent = 'Verifying...';
 
       try {
         const res = await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`, {
@@ -1760,6 +1908,7 @@
         });
 
         if (res.status === 401 || res.status === 403) {
+          recordFailedAdminAttempt();
           throw new Error('Invalid passkey. Access denied.');
         }
         if (!res.ok) {
@@ -1768,6 +1917,7 @@
 
         const repoData = await res.json();
         if (repoData.permissions && repoData.permissions.push === false) {
+          recordFailedAdminAttempt();
           throw new Error('This passkey does not have edit permissions.');
         }
 
@@ -1784,7 +1934,7 @@
         if (fileRes.ok) {
           const fileJson = await fileRes.json();
           if (fileJson.content) {
-            const decoded = decodeURIComponent(escape(atob(fileJson.content.replace(/\n/g, ''))));
+            const decoded = base64ToUtf8(fileJson.content);
             OFFERS_STATE = normalizeOffersPayload(JSON.parse(decoded));
             applyMenuOverrides();
             updateLiveKitchenStatus();
@@ -1795,15 +1945,27 @@
           }
         }
 
-        adminSession = { owner, repo, branch, token };
-        if (remember) {
-          try { localStorage.setItem(CONFIG.adminCredsStorageKey, JSON.stringify(adminSession)); } catch (e) {}
+        saveAdminLockState({ attempts: 0, lockedUntil: 0 });
+        adminSession = {
+          owner,
+          repo,
+          branch,
+          token,
+          expiresAt: Date.now() + CONFIG.adminIdleTimeoutMs
+        };
+
+        if (keepInTab) {
+          try { sessionStorage.setItem(CONFIG.adminSessionKey, JSON.stringify(adminSession)); } catch (e) {}
+        } else {
+          try { sessionStorage.removeItem(CONFIG.adminSessionKey); } catch (e) {}
         }
 
-        document.getElementById('admin-gh-token').value = '';
+        tokenInput.value = '';
+        resetAdminIdleTimer();
         showAdminDashboard();
-        showToast('Signed in as Admin');
+        showToast('Signed in securely');
       } catch (err) {
+        tokenInput.value = '';
         errEl.textContent = err.message || 'Invalid passkey. Access denied.';
         errEl.classList.remove('hidden');
       } finally {
@@ -1812,14 +1974,23 @@
       }
     }
 
-    function adminLogout() {
+    function adminLogout(dueToTimeout = false) {
+      clearTimeout(adminIdleTimer);
       adminSession = null;
-      try { localStorage.removeItem(CONFIG.adminCredsStorageKey); } catch (e) {}
-      const navLabel = document.getElementById('nav-admin-label');
-      if (navLabel) navLabel.textContent = 'Admin';
+      adminDraftOffers = null;
+      try {
+        sessionStorage.removeItem(CONFIG.adminSessionKey);
+        localStorage.removeItem(CONFIG.legacyAdminLocalKey);
+      } catch (e) {}
+      updateOwnerButtonIndicator(false);
       document.getElementById('admin-gh-token').value = '';
       showAdminLoginView();
-      showToast('Signed out');
+      if (dueToTimeout) {
+        closeAdminModal();
+        showToast('Session expired for security');
+      } else {
+        showToast('Signed out securely');
+      }
     }
 
     function renderAdminDashboard() {
@@ -1835,56 +2006,60 @@
           </div>
         `;
       } else {
-        listEl.innerHTML = adminDraftOffers.coupons.map((c, idx) => `
-          <div class="p-4 rounded-2xl bg-cream/75 border ${c.enabled ? 'border-gold/50' : 'border-deep-sage/15 opacity-75'} space-y-3">
-            <div class="flex items-center justify-between gap-3">
-              <div class="flex items-center gap-2.5 flex-1 min-w-0">
-                <input
-                  type="text"
-                  value="${c.code}"
-                  placeholder="CODE"
-                  oninput="updateAdminDraftCoupon(${idx}, 'code', this.value)"
-                  class="w-32 px-3 py-1.5 rounded-xl bg-ivory border border-deep-sage/20 text-xs font-mono font-bold uppercase tracking-wider text-forest-dark focus:outline-none focus:border-gold"
-                />
-                <span class="text-[11px] font-semibold ${c.enabled ? 'text-emerald-700' : 'text-sage'}">
-                  ${c.enabled ? 'ON (Live)' : 'OFF'}
-                </span>
+        listEl.innerHTML = adminDraftOffers.coupons.map((c, idx) => {
+          const safeCode = escapeHTML(sanitizeCouponCode(c.code));
+          return `
+            <div class="p-4 rounded-2xl bg-cream/75 border ${c.enabled ? 'border-gold/50' : 'border-deep-sage/15 opacity-75'} space-y-3">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 flex-1 min-w-0">
+                  <input
+                    type="text"
+                    maxlength="18"
+                    value="${safeCode}"
+                    placeholder="CODE"
+                    oninput="updateAdminDraftCoupon(${idx}, 'code', this.value)"
+                    class="w-32 px-3 py-1.5 rounded-xl bg-ivory border border-deep-sage/20 text-xs font-mono font-bold uppercase tracking-wider text-forest-dark focus:outline-none focus:border-gold"
+                  />
+                  <span class="text-[11px] font-semibold ${c.enabled ? 'text-emerald-700' : 'text-sage'}">
+                    ${c.enabled ? 'ON (Live)' : 'OFF'}
+                  </span>
+                </div>
+
+                <div class="flex items-center gap-2.5">
+                  <label class="og-switch" aria-label="Toggle ${safeCode}">
+                    <input type="checkbox" ${c.enabled ? 'checked' : ''} onchange="updateAdminDraftCoupon(${idx}, 'enabled', this.checked)" />
+                    <span class="og-slider"></span>
+                  </label>
+                  <button onclick="deleteAdminDraftCoupon(${idx})" title="Delete coupon" class="p-1.5 rounded-lg text-red-700/75 hover:bg-red-50 hover:text-red-700 transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/></svg>
+                  </button>
+                </div>
               </div>
 
-              <div class="flex items-center gap-2.5">
-                <label class="og-switch" aria-label="Toggle ${c.code}">
-                  <input type="checkbox" ${c.enabled ? 'checked' : ''} onchange="updateAdminDraftCoupon(${idx}, 'enabled', this.checked)" />
-                  <span class="og-slider"></span>
-                </label>
-                <button onclick="deleteAdminDraftCoupon(${idx})" title="Delete coupon" class="p-1.5 rounded-lg text-red-700/75 hover:bg-red-50 hover:text-red-700 transition-colors">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/></svg>
-                </button>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <div>
+                  <label class="block text-[10px] font-semibold text-sage mb-1">Type</label>
+                  <select onchange="updateAdminDraftCoupon(${idx}, 'type', this.value)" class="w-full px-2.5 py-1.5 rounded-xl bg-ivory border border-deep-sage/15 text-xs text-forest-dark focus:outline-none focus:border-gold">
+                    <option value="percent" ${c.type === 'percent' ? 'selected' : ''}>% Off</option>
+                    <option value="flat" ${c.type === 'flat' ? 'selected' : ''}>Flat ₹ Off</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-semibold text-sage mb-1">${c.type === 'percent' ? 'Discount %' : 'Discount ₹'}</label>
+                  <input type="number" min="1" value="${Number(c.value) || 1}" oninput="updateAdminDraftCoupon(${idx}, 'value', this.value)" class="w-full px-2.5 py-1.5 rounded-xl bg-ivory border border-deep-sage/15 text-xs font-semibold text-forest-dark focus:outline-none focus:border-gold" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-semibold text-sage mb-1">Min Order (₹)</label>
+                  <input type="number" min="0" value="${Number(c.minOrder) || 0}" oninput="updateAdminDraftCoupon(${idx}, 'minOrder', this.value)" class="w-full px-2.5 py-1.5 rounded-xl bg-ivory border border-deep-sage/15 text-xs font-semibold text-forest-dark focus:outline-none focus:border-gold" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-semibold text-sage mb-1">Max Cap (₹)</label>
+                  <input type="number" min="0" value="${Number(c.maxDiscount) || 0}" ${c.type === 'flat' ? 'disabled' : ''} oninput="updateAdminDraftCoupon(${idx}, 'maxDiscount', this.value)" class="w-full px-2.5 py-1.5 rounded-xl bg-ivory border border-deep-sage/15 text-xs font-semibold text-forest-dark disabled:opacity-40 focus:outline-none focus:border-gold" />
+                </div>
               </div>
             </div>
-
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              <div>
-                <label class="block text-[10px] font-semibold text-sage mb-1">Type</label>
-                <select onchange="updateAdminDraftCoupon(${idx}, 'type', this.value)" class="w-full px-2.5 py-1.5 rounded-xl bg-ivory border border-deep-sage/15 text-xs text-forest-dark focus:outline-none focus:border-gold">
-                  <option value="percent" ${c.type === 'percent' ? 'selected' : ''}>% Off</option>
-                  <option value="flat" ${c.type === 'flat' ? 'selected' : ''}>Flat ₹ Off</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-[10px] font-semibold text-sage mb-1">${c.type === 'percent' ? 'Discount %' : 'Discount ₹'}</label>
-                <input type="number" min="1" value="${c.value}" oninput="updateAdminDraftCoupon(${idx}, 'value', this.value)" class="w-full px-2.5 py-1.5 rounded-xl bg-ivory border border-deep-sage/15 text-xs font-semibold text-forest-dark focus:outline-none focus:border-gold" />
-              </div>
-              <div>
-                <label class="block text-[10px] font-semibold text-sage mb-1">Min Order (₹)</label>
-                <input type="number" min="0" value="${c.minOrder}" oninput="updateAdminDraftCoupon(${idx}, 'minOrder', this.value)" class="w-full px-2.5 py-1.5 rounded-xl bg-ivory border border-deep-sage/15 text-xs font-semibold text-forest-dark focus:outline-none focus:border-gold" />
-              </div>
-              <div>
-                <label class="block text-[10px] font-semibold text-sage mb-1">Max Cap (₹)</label>
-                <input type="number" min="0" value="${c.maxDiscount}" ${c.type === 'flat' ? 'disabled' : ''} oninput="updateAdminDraftCoupon(${idx}, 'maxDiscount', this.value)" class="w-full px-2.5 py-1.5 rounded-xl bg-ivory border border-deep-sage/15 text-xs font-semibold text-forest-dark disabled:opacity-40 focus:outline-none focus:border-gold" />
-              </div>
-            </div>
-          </div>
-        `).join('');
+          `;
+        }).join('');
       }
 
       renderAdminMenuEditor();
@@ -1930,6 +2105,7 @@
     }
 
     function updateAdminDraftStore(field, value) {
+      resetAdminIdleTimer();
       if (!adminDraftOffers) return;
       if (!adminDraftOffers.storeSettings) {
         adminDraftOffers.storeSettings = JSON.parse(JSON.stringify(DEFAULT_OFFERS.storeSettings));
@@ -1942,11 +2118,12 @@
       } else if (field === 'closedMessage') {
         adminDraftOffers.storeSettings.closedMessage = String(value || '').slice(0, 120);
       } else if (field === 'zomatoUrl' || field === 'instagramUrl') {
-        adminDraftOffers.storeSettings[field] = String(value || '').trim();
+        adminDraftOffers.storeSettings[field] = String(value || '').trim().slice(0, 300);
       }
     }
 
     function clearAdminDraftLink(field) {
+      resetAdminIdleTimer();
       if (!adminDraftOffers || !adminDraftOffers.storeSettings) return;
       adminDraftOffers.storeSettings[field] = '';
       const inputId = field === 'zomatoUrl' ? 'admin-zomato-url' : 'admin-instagram-url';
@@ -1955,10 +2132,11 @@
     }
 
     function testAdminDraftLink(field) {
+      resetAdminIdleTimer();
       if (!adminDraftOffers || !adminDraftOffers.storeSettings) return;
       const url = sanitizeExternalUrl(adminDraftOffers.storeSettings[field]);
       if (!url) {
-        showToast('Enter a valid URL first');
+        showToast('Enter a valid https:// URL first');
         return;
       }
       window.open(url, '_blank', 'noopener,noreferrer');
@@ -1973,11 +2151,12 @@
     }
 
     function updateAdminDraftMenuItem(itemId, field, value) {
+      resetAdminIdleTimer();
       if (!adminDraftOffers) return;
       if (!adminDraftOffers.menuOverrides) adminDraftOffers.menuOverrides = {};
       const current = getAdminDraftItemState(itemId);
       const next = {
-        price: field === 'price' ? Math.max(1, parseInt(value, 10) || BASE_MENU_PRICES[itemId]) : current.price,
+        price: field === 'price' ? Math.min(50000, Math.max(1, parseInt(value, 10) || BASE_MENU_PRICES[itemId])) : current.price,
         outOfStock: field === 'outOfStock' ? Boolean(value) : current.outOfStock
       };
 
@@ -2020,7 +2199,7 @@
 
         return `
           <div class="space-y-2">
-            <h5 class="text-[11px] font-bold uppercase tracking-wider text-gold border-b border-deep-sage/10 pb-1">${cat}</h5>
+            <h5 class="text-[11px] font-bold uppercase tracking-wider text-gold border-b border-deep-sage/10 pb-1">${escapeHTML(cat)}</h5>
             <div class="space-y-2">
               ${items.map(item => {
                 const st = getAdminDraftItemState(item.id);
@@ -2029,12 +2208,12 @@
                   <div class="p-3 rounded-2xl bg-cream/75 border ${inStock ? 'border-deep-sage/12' : 'border-red-200 bg-red-50/40'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div class="min-w-0 flex-1">
                       <div class="flex items-center gap-2">
-                        <p class="font-serif text-sm font-semibold text-forest-dark truncate">${item.name}</p>
+                        <p class="font-serif text-sm font-semibold text-forest-dark truncate">${escapeHTML(item.name)}</p>
                         <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full ${inStock ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-red-100 text-red-700 border border-red-200'}">
                           ${inStock ? 'In Stock' : 'Out of Stock'}
                         </span>
                       </div>
-                      <p class="text-[10px] text-sage mt-0.5">${item.weight}</p>
+                      <p class="text-[10px] text-sage mt-0.5">${escapeHTML(item.weight)}</p>
                     </div>
 
                     <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
@@ -2044,7 +2223,7 @@
                           type="number"
                           min="1"
                           value="${st.price}"
-                          aria-label="Price for ${item.name}"
+                          aria-label="Price for ${escapeHTML(item.name)}"
                           oninput="updateAdminDraftMenuItem('${item.id}', 'price', this.value)"
                           class="w-16 bg-transparent text-xs font-bold text-forest-dark focus:outline-none text-right"
                         />
@@ -2052,7 +2231,7 @@
 
                       <div class="flex items-center gap-2">
                         <span class="text-[10px] font-semibold text-deep-sage/75">${inStock ? 'Stock ON' : 'Stock OFF'}</span>
-                        <label class="og-switch" aria-label="Stock toggle for ${item.name}">
+                        <label class="og-switch" aria-label="Stock toggle for ${escapeHTML(item.name)}">
                           <input type="checkbox" ${inStock ? 'checked' : ''} onchange="updateAdminDraftMenuItem('${item.id}', 'outOfStock', !this.checked)" />
                           <span class="og-slider"></span>
                         </label>
@@ -2074,14 +2253,17 @@
     }
 
     function updateAdminDraftMaster() {
+      resetAdminIdleTimer();
       adminDraftOffers.offersEnabled = document.getElementById('admin-master-toggle').checked;
     }
 
     function updateAdminDraftFreeDelivery(val) {
-      adminDraftOffers.freeDeliveryThreshold = Math.max(0, parseInt(val, 10) || 0);
+      resetAdminIdleTimer();
+      adminDraftOffers.freeDeliveryThreshold = Math.min(50000, Math.max(0, parseInt(val, 10) || 0));
     }
 
     function updateAdminDraftCoupon(idx, field, val) {
+      resetAdminIdleTimer();
       const target = adminDraftOffers.coupons[idx];
       if (!target) return;
       if (field === 'code') target.code = sanitizeCouponCode(val);
@@ -2096,6 +2278,11 @@
     }
 
     function addAdminDraftCoupon() {
+      resetAdminIdleTimer();
+      if (adminDraftOffers.coupons.length >= 20) {
+        showToast('Maximum 20 discount codes allowed');
+        return;
+      }
       adminDraftOffers.coupons.push({
         code: `OG${15 + adminDraftOffers.coupons.length * 5}`,
         enabled: true,
@@ -2108,11 +2295,13 @@
     }
 
     function deleteAdminDraftCoupon(idx) {
+      resetAdminIdleTimer();
       adminDraftOffers.coupons.splice(idx, 1);
       renderAdminDashboard();
     }
 
     async function publishAdminOffersToGitHub() {
+      resetAdminIdleTimer();
       if (!adminSession || !adminDraftOffers) return;
       const btn = document.getElementById('admin-publish-btn');
       const statusEl = document.getElementById('admin-save-status');
@@ -2222,7 +2411,7 @@
       if (CONFIG.gaMeasurementId) {
         const script = document.createElement('script');
         script.async = true;
-        script.src = `https://www.googletagmanager.com/gtag/js?id=${CONFIG.gaMeasurementId}`;
+        script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(CONFIG.gaMeasurementId)}`;
         document.head.appendChild(script);
         window.dataLayer = window.dataLayer || [];
         window.gtag = function() { window.dataLayer.push(arguments); };
@@ -2260,17 +2449,18 @@
     // 3. CUSTOM SVG BRAND EMBLEM & SMART IMAGE LOADER
     // ---------------------------------------------------------
     function getBrandEmblemSVG(uniqueId) {
+      const safeUid = sanitizeCartId(uniqueId);
       return `
         <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The OG Dessert Co Emblem">
           <defs>
-            <path id="curveTop-${uniqueId}" d="M 18,60 A 42,42 0 1,1 102,60" />
+            <path id="curveTop-${safeUid}" d="M 18,60 A 42,42 0 1,1 102,60" />
           </defs>
           <circle cx="60" cy="60" r="57" fill="#8A9A86" stroke="#C8A252" stroke-width="2" />
           <circle cx="60" cy="60" r="52" fill="none" stroke="#C8A252" stroke-width="1.2" stroke-dasharray="1.8 3.2" />
           <circle cx="60" cy="60" r="34" fill="#F8F4EC" stroke="#C8A252" stroke-width="1.5" />
           <circle cx="60" cy="60" r="31" fill="none" stroke="#C8A252" stroke-width="0.6" />
           <text fill="#F4EBD7" font-family="Playfair Display, Georgia, serif" font-size="8.6" font-weight="600" letter-spacing="1.6">
-            <textPath href="#curveTop-${uniqueId}" startOffset="50%" text-anchor="middle">THE OG DESSERT CO</textPath>
+            <textPath href="#curveTop-${safeUid}" startOffset="50%" text-anchor="middle">THE OG DESSERT CO</textPath>
           </text>
           <path d="M 38 96 Q 48 103 58 101 M 82 96 Q 72 103 62 101" stroke="#C8A252" stroke-width="1.2" fill="none" stroke-linecap="round"/>
           <circle cx="60" cy="101" r="1.8" fill="#C8A252"/>
@@ -2294,7 +2484,7 @@
       return `
         <div class="w-full h-full bg-gradient-to-br ${bg} flex flex-col items-center justify-center p-3 text-center border border-gold/25">
           <span class="text-2xl mb-1">${motif}</span>
-          <span class="font-serif text-[10px] font-semibold text-forest-dark leading-tight line-clamp-2">${name}</span>
+          <span class="font-serif text-[10px] font-semibold text-forest-dark leading-tight line-clamp-2">${escapeHTML(name)}</span>
           <span class="text-[9px] uppercase tracking-widest text-sage mt-1">The OG Co</span>
         </div>
       `;
@@ -2345,18 +2535,20 @@
     }
 
     function renderSmartImageHTML(imagePath, altText, fallbackType, category = '', extraClasses = 'w-full h-full object-cover', eager = false) {
-      const stem = imagePath.replace(/\.[^/.]+$/, '');
-      const safeAlt = altText.replace(/'/g, "\\'");
-      const safeCat = category.replace(/'/g, "\\'");
+      const cleanPath = String(imagePath || '').replace(/[^a-zA-Z0-9/_.-]/g, '');
+      const stem = cleanPath.replace(/\.[^/.]+$/, '');
+      const safeAlt = escapeHTML(altText);
+      const safeCat = escapeHTML(category);
+      const safeFallback = escapeHTML(fallbackType);
 
       return `
         <img
-          src="${stem}.png"
-          alt="${altText}"
+          src="${escapeHTML(stem)}.png"
+          alt="${safeAlt}"
           loading="${eager ? 'eager' : 'lazy'}"
-          data-stem="${stem}"
+          data-stem="${escapeHTML(stem)}"
           data-ext-index="0"
-          data-fallback="${fallbackType}"
+          data-fallback="${safeFallback}"
           data-name="${safeAlt}"
           data-cat="${safeCat}"
           class="${extraClasses} ${eager ? '' : 'opacity-0 transition-opacity duration-300'}"
@@ -2450,7 +2642,7 @@
     }
 
     // ---------------------------------------------------------
-    // 5. STATE, LOCALSTORAGE PERSISTENCE & SCROLL LOCK
+    // 5. HARDENED STATE, ANTI-TAMPERING CART & SCROLL LOCK
     // ---------------------------------------------------------
     function loadCartFromStorage() {
       try {
@@ -2458,7 +2650,45 @@
         if (!saved) return [];
         const parsed = JSON.parse(saved);
         if (!Array.isArray(parsed)) return [];
-        return parsed.filter(i => i && typeof i.cartId === 'string' && typeof i.id === 'string' && typeof i.name === 'string' && typeof i.price === 'number' && typeof i.qty === 'number' && i.qty > 0);
+        const verifiedCart = [];
+        for (const raw of parsed.slice(0, 30)) {
+          if (!raw || typeof raw !== 'object') continue;
+          const menuItem = MENU_ITEMS.find(m => m.id === raw.id);
+          if (!menuItem) continue;
+          const qty = Math.min(50, Math.max(1, Math.floor(Number(raw.qty) || 0)));
+          if (qty <= 0) continue;
+
+          const safeCartId = sanitizeCartId(raw.cartId);
+          if (!safeCartId) continue;
+
+          if (safeCartId.startsWith('datenight-') && menuItem.id === 'combo-datenight') {
+            const verifiedCustom = raw.tubId && raw.brownies ? computeCustomDateNightPrice(raw.tubId, raw.brownies) : null;
+            verifiedCart.push({
+              cartId: safeCartId,
+              id: menuItem.id,
+              name: 'Date Night Box (Custom)',
+              price: verifiedCustom ? verifiedCustom.price : Math.max(menuItem.price, Math.round(Number(raw.price) || menuItem.price)),
+              qty,
+              meta: verifiedCustom ? verifiedCustom.meta : String(raw.meta || menuItem.weight).slice(0, 120),
+              tubId: verifiedCustom ? raw.tubId : undefined,
+              brownies: verifiedCustom ? raw.brownies : undefined,
+              image: menuItem.image,
+              category: menuItem.category
+            });
+          } else {
+            verifiedCart.push({
+              cartId: menuItem.id,
+              id: menuItem.id,
+              name: menuItem.name,
+              price: menuItem.price,
+              qty,
+              meta: menuItem.weight,
+              image: menuItem.image,
+              category: menuItem.category
+            });
+          }
+        }
+        return verifiedCart;
       } catch (e) { return []; }
     }
 
@@ -2480,7 +2710,14 @@
     function loadCustomerDetails() {
       try {
         const saved = localStorage.getItem(CONFIG.customerStorageKey);
-        return saved ? JSON.parse(saved) : { name: '', area: 'Pimple Saudagar', address: '', note: '' };
+        if (!saved) return { name: '', area: 'Pimple Saudagar', address: '', note: '' };
+        const p = JSON.parse(saved);
+        return {
+          name: String(p.name || '').slice(0, 60),
+          area: String(p.area || 'Pimple Saudagar').slice(0, 40),
+          address: String(p.address || '').slice(0, 160),
+          note: String(p.note || '').slice(0, 140)
+        };
       } catch (e) { return { name: '', area: 'Pimple Saudagar', address: '', note: '' }; }
     }
 
@@ -2519,12 +2756,12 @@
 
       if (zomatoUrl) {
         zomatoTitle.textContent = 'Order on Zomato';
-        zomatoText.innerHTML = `Order from <strong class="text-forest-dark">The OG Dessert Co</strong> (Pimple Saudagar, Pune) on Zomato for live rider tracking and late-night delivery from <strong>${CONFIG.storeTimings}</strong>.`;
+        zomatoText.innerHTML = `Order from <strong class="text-forest-dark">The OG Dessert Co</strong> (Pimple Saudagar, Pune) on Zomato for live rider tracking and late-night delivery from <strong>${escapeHTML(CONFIG.storeTimings)}</strong>.`;
         zomatoLink.href = zomatoUrl;
         zomatoLink.textContent = 'Open Zomato';
       } else {
         zomatoTitle.textContent = 'Launching on Zomato Soon';
-        zomatoText.innerHTML = `Our Zomato storefront for <strong class="text-forest-dark">The OG Dessert Co</strong> (Pimple Saudagar, Pune) is going live soon! Until then, order fresh daily from <strong>${CONFIG.storeTimings}</strong> directly via WhatsApp.`;
+        zomatoText.innerHTML = `Our Zomato storefront for <strong class="text-forest-dark">The OG Dessert Co</strong> (Pimple Saudagar, Pune) is going live soon! Until then, order fresh daily from <strong>${escapeHTML(CONFIG.storeTimings)}</strong> directly via WhatsApp.`;
         const directMsg = encodeURIComponent('Hello The OG Dessert Co! ✦ I would like to place a dessert order in Pimple Saudagar, Pune.');
         zomatoLink.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${directMsg}`;
         zomatoLink.textContent = 'Order on WhatsApp';
@@ -2567,14 +2804,14 @@
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-2">
               <span class="text-gold text-sm tracking-wider">${'★'.repeat(r.rating)}</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-cream text-[10px] font-semibold text-deep-sage">${r.ordered}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-cream text-[10px] font-semibold text-deep-sage">${escapeHTML(r.ordered)}</span>
             </div>
-            <p class="text-xs sm:text-sm text-deep-sage/85 leading-relaxed">“${r.quote}”</p>
+            <p class="text-xs sm:text-sm text-deep-sage/85 leading-relaxed">“${escapeHTML(r.quote)}”</p>
           </div>
           <div class="pt-3 border-t border-deep-sage/10 flex items-center justify-between">
             <div>
-              <p class="font-serif text-sm font-semibold text-forest-dark">${r.name}</p>
-              <p class="text-[11px] text-sage">${r.area}, Pune</p>
+              <p class="font-serif text-sm font-semibold text-forest-dark">${escapeHTML(r.name)}</p>
+              <p class="text-[11px] text-sage">${escapeHTML(r.area)}, Pune</p>
             </div>
             <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">Verified</span>
           </div>
@@ -2589,17 +2826,18 @@
     }
 
     function copyCouponCode(code) {
+      const clean = sanitizeCouponCode(code);
       if (cart.length > 0) {
-        applyCoupon(code);
+        applyCoupon(clean);
         toggleCart(true);
         return;
       }
-      appliedCouponCode = sanitizeCouponCode(code);
+      appliedCouponCode = clean;
       saveCouponToStorage();
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(code).catch(() => {});
+        navigator.clipboard.writeText(clean).catch(() => {});
       }
-      showToast(`Code ${code} saved — add desserts to apply!`);
+      showToast(`Code ${clean} saved — add desserts to apply!`);
     }
 
     // ---------------------------------------------------------
@@ -2623,14 +2861,14 @@
         const isActive = cat === activeCategory;
         return `
           <button
-            onclick="selectCategory('${cat}')"
+            onclick="selectCategory('${escapeHTML(cat)}')"
             class="shrink-0 px-4 py-2 rounded-full text-xs font-semibold transition-all ${
               isActive
                 ? 'bg-deep-sage text-ivory shadow-soft'
                 : 'bg-ivory border border-deep-sage/15 text-deep-sage/80 hover:border-gold hover:text-forest-dark'
             }"
           >
-            ${shortLabels[cat] || cat}
+            ${escapeHTML(shortLabels[cat] || cat)}
           </button>
         `;
       }).join('');
@@ -2641,8 +2879,8 @@
         quickList.innerHTML = realCats.map(cat => {
           const count = MENU_ITEMS.filter(i => i.category === cat).length;
           return `
-            <button onclick="jumpToCategory('${cat}')" class="w-full px-4 py-3 rounded-2xl flex items-center justify-between text-left hover:bg-ivory/10 transition-colors">
-              <span class="text-sm font-medium text-ivory">${cat}</span>
+            <button onclick="jumpToCategory('${escapeHTML(cat)}')" class="w-full px-4 py-3 rounded-2xl flex items-center justify-between text-left hover:bg-ivory/10 transition-colors">
+              <span class="text-sm font-medium text-ivory">${escapeHTML(cat)}</span>
               <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-gold/20 text-gold">${count}</span>
             </button>
           `;
@@ -2672,7 +2910,7 @@
     }
 
     function selectCategory(cat) { activeCategory = cat; renderCategoryPills(); renderMenu(); }
-    function handleSearch(val) { searchQuery = val.trim().toLowerCase(); renderMenu(); }
+    function handleSearch(val) { searchQuery = String(val || '').trim().toLowerCase().slice(0, 60); renderMenu(); }
 
     function styleFilterChip(btnId, isActive) {
       const btn = document.getElementById(btnId);
@@ -2724,23 +2962,23 @@
               <span class="veg-dot" title="100% Eggless & Pure Veg"></span>
               ${isOos
                 ? `<span class="px-2 py-0.5 rounded-md bg-red-50 text-red-700 border border-red-200 text-[10px] font-bold tracking-wide uppercase">Out of Stock</span>`
-                : (item.badge ? `<span class="px-2 py-0.5 rounded-md bg-gold-light text-espresso text-[10px] font-bold tracking-wide uppercase">${item.badge}</span>` : '')
+                : (item.badge ? `<span class="px-2 py-0.5 rounded-md bg-gold-light text-espresso text-[10px] font-bold tracking-wide uppercase">${escapeHTML(item.badge)}</span>` : '')
               }
             </div>
-            <h3 class="font-serif text-base sm:text-lg font-semibold text-forest-dark leading-snug">${item.name}</h3>
+            <h3 class="font-serif text-base sm:text-lg font-semibold text-forest-dark leading-snug">${escapeHTML(item.name)}</h3>
             <div class="flex items-center gap-2.5">
               <span class="font-serif text-base sm:text-lg font-bold text-forest-dark">₹${item.price}</span>
-              <span class="text-[11px] font-medium text-sage">• ${item.weight}</span>
+              <span class="text-[11px] font-medium text-sage">• ${escapeHTML(item.weight)}</span>
             </div>
-            <p class="text-xs text-deep-sage/75 leading-relaxed line-clamp-3">${item.desc}</p>
+            <p class="text-xs text-deep-sage/75 leading-relaxed line-clamp-3">${escapeHTML(item.desc)}</p>
             <div class="flex flex-wrap items-center gap-1.5 pt-1">
-              ${item.allergens.map(a => `<span class="px-2 py-0.5 rounded bg-cream text-[10px] font-medium text-deep-sage/75">${a}</span>`).join('')}
+              ${item.allergens.map(a => `<span class="px-2 py-0.5 rounded bg-cream text-[10px] font-medium text-deep-sage/75">${escapeHTML(a)}</span>`).join('')}
               ${item.customizable && !isOos ? `<span class="text-[10px] font-semibold text-gold ml-1">Customisable</span>` : ''}
             </div>
           </div>
 
           <div class="relative shrink-0 w-28 sm:w-32 pb-3">
-            <div onclick="openLightbox('${item.id}')" role="button" tabindex="0" aria-label="Zoom ${item.name} photo" class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden border border-gold/25 bg-cream img-shimmer cursor-zoom-in group shadow-soft ${isOos ? 'grayscale opacity-70' : ''}">
+            <div onclick="openLightbox('${item.id}')" role="button" tabindex="0" aria-label="Zoom ${escapeHTML(item.name)} photo" class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden border border-gold/25 bg-cream img-shimmer cursor-zoom-in group shadow-soft ${isOos ? 'grayscale opacity-70' : ''}">
               ${renderSmartImageHTML(item.image, item.name, 'item', item.category, 'w-full h-full object-cover transition-transform duration-300 group-hover:scale-105')}
             </div>
             <div class="absolute bottom-0 left-1/2 -translate-x-1/2">${overlayControl}</div>
@@ -2775,7 +3013,7 @@
         return `
           <div id="${slugifyCat(cat)}" class="space-y-4 scroll-mt-36">
             <div class="flex items-center justify-between border-b border-deep-sage/10 pb-2">
-              <h3 class="font-serif text-xl sm:text-2xl font-semibold text-forest-dark">${cat}</h3>
+              <h3 class="font-serif text-xl sm:text-2xl font-semibold text-forest-dark">${escapeHTML(cat)}</h3>
               <span class="text-xs font-semibold text-sage">${items.length} item${items.length > 1 ? 's' : ''}</span>
             </div>
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">${items.map(buildMenuCardHTML).join('')}</div>
@@ -2826,7 +3064,7 @@
       }
 
       document.getElementById('lightbox-allergens').innerHTML = item.allergens
-        .map(a => `<span class="px-2.5 py-0.5 rounded-md bg-cream text-[11px] font-medium text-deep-sage/80">Contains ${a}</span>`)
+        .map(a => `<span class="px-2.5 py-0.5 rounded-md bg-cream text-[11px] font-medium text-deep-sage/80">Contains ${escapeHTML(a)}</span>`)
         .join('');
 
       const addBtn = document.getElementById('lightbox-add-btn');
@@ -2939,7 +3177,7 @@
       }
 
       const existing = cart.find(c => c.cartId === id);
-      if (existing) existing.qty += 1;
+      if (existing) existing.qty = Math.min(50, existing.qty + 1);
       else cart.push({ cartId: id, id: item.id, name: item.name, price: item.price, qty: 1, meta: item.weight, image: item.image, category: item.category });
 
       saveCartToStorage();
@@ -2952,7 +3190,7 @@
     function updateItemQtyById(id, delta) {
       const idx = cart.findIndex(c => c.cartId === id);
       if (idx === -1) return;
-      cart[idx].qty += delta;
+      cart[idx].qty = Math.min(50, cart[idx].qty + delta);
       if (cart[idx].qty <= 0) cart.splice(idx, 1);
       saveCartToStorage();
       renderMenu();
@@ -2962,7 +3200,7 @@
     function updateCartItemQty(cartId, delta) {
       const idx = cart.findIndex(c => c.cartId === cartId);
       if (idx === -1) return;
-      cart[idx].qty += delta;
+      cart[idx].qty = Math.min(50, cart[idx].qty + delta);
       if (cart[idx].qty <= 0) cart.splice(idx, 1);
       saveCartToStorage();
       renderMenu();
@@ -3005,7 +3243,7 @@
 
       wrap.classList.remove('hidden');
       list.innerHTML = available
-        .map(u => `<button onclick="addToCart('${u.id}')" class="shrink-0 px-3 py-1.5 rounded-full bg-ivory border border-gold/40 text-xs font-medium text-deep-sage hover:border-gold">+ ${u.short} ₹${u.price}</button>`)
+        .map(u => `<button onclick="addToCart('${u.id}')" class="shrink-0 px-3 py-1.5 rounded-full bg-ivory border border-gold/40 text-xs font-medium text-deep-sage hover:border-gold">+ ${escapeHTML(u.short)} ₹${u.price}</button>`)
         .join('');
     }
 
@@ -3102,7 +3340,10 @@
       } else {
         couponSection.classList.remove('hidden');
         couponChips.innerHTML = `<span class="text-[10px] font-semibold text-sage">Offers:</span>` +
-          enabledCoupons.map(c => `<button onclick="applyCoupon('${c.code}')" class="px-2.5 py-0.5 rounded-full bg-ivory border border-dashed border-gold text-[10px] font-bold text-espresso hover:bg-gold-light transition-colors">${c.code} (${formatCouponShortLabel(c)})</button>`).join('');
+          enabledCoupons.map(c => {
+            const safeCode = sanitizeCouponCode(c.code);
+            return `<button onclick="applyCoupon('${safeCode}')" class="px-2.5 py-0.5 rounded-full bg-ivory border border-dashed border-gold text-[10px] font-bold text-espresso hover:bg-gold-light transition-colors">${escapeHTML(safeCode)} (${escapeHTML(formatCouponShortLabel(c))})</button>`;
+          }).join('');
 
         if (activeCoupon && discount > 0) {
           couponInputRow.classList.add('hidden');
@@ -3132,23 +3373,26 @@
       document.getElementById('cart-subtotal').textContent = `₹${subtotal}`;
       document.getElementById('cart-total').textContent = `₹${grandTotal}`;
 
-      container.innerHTML = cart.map(item => `
-        <div class="p-3.5 rounded-2xl bg-cream/75 border border-deep-sage/10 flex items-center gap-3">
-          <div class="w-14 h-14 rounded-xl overflow-hidden shrink-0 border border-gold/25 bg-ivory img-shimmer">
-            ${renderSmartImageHTML(item.image, item.name, 'item', item.category)}
+      container.innerHTML = cart.map(item => {
+        const safeCartId = sanitizeCartId(item.cartId);
+        return `
+          <div class="p-3.5 rounded-2xl bg-cream/75 border border-deep-sage/10 flex items-center gap-3">
+            <div class="w-14 h-14 rounded-xl overflow-hidden shrink-0 border border-gold/25 bg-ivory img-shimmer">
+              ${renderSmartImageHTML(item.image, item.name, 'item', item.category)}
+            </div>
+            <div class="flex-1 min-w-0">
+              <h4 class="font-serif text-sm font-semibold text-forest-dark truncate">${escapeHTML(item.name)}</h4>
+              <p class="text-[11px] text-deep-sage/70 line-clamp-1">${escapeHTML(item.meta)}</p>
+              <p class="text-xs font-bold text-forest-dark mt-0.5">₹${item.price * item.qty}</p>
+            </div>
+            <div class="inline-flex items-center gap-2 px-2 py-1 rounded-full bg-ivory border border-gold/45 text-xs font-bold text-forest-dark shrink-0">
+              <button onclick="updateCartItemQty('${safeCartId}', -1)" class="w-5 h-5 flex items-center justify-center rounded-full hover:bg-cream">−</button>
+              <span class="min-w-[14px] text-center">${item.qty}</span>
+              <button onclick="updateCartItemQty('${safeCartId}', 1)" class="w-5 h-5 flex items-center justify-center rounded-full hover:bg-cream">+</button>
+            </div>
           </div>
-          <div class="flex-1 min-w-0">
-            <h4 class="font-serif text-sm font-semibold text-forest-dark truncate">${item.name}</h4>
-            <p class="text-[11px] text-deep-sage/70 line-clamp-1">${item.meta}</p>
-            <p class="text-xs font-bold text-forest-dark mt-0.5">₹${item.price * item.qty}</p>
-          </div>
-          <div class="inline-flex items-center gap-2 px-2 py-1 rounded-full bg-ivory border border-gold/45 text-xs font-bold text-forest-dark shrink-0">
-            <button onclick="updateCartItemQty('${item.cartId}', -1)" class="w-5 h-5 flex items-center justify-center rounded-full hover:bg-cream">−</button>
-            <span class="min-w-[14px] text-center">${item.qty}</span>
-            <button onclick="updateCartItemQty('${item.cartId}', 1)" class="w-5 h-5 flex items-center justify-center rounded-full hover:bg-cream">+</button>
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     function toggleCart(open) {
@@ -3231,7 +3475,7 @@
                 ? 'bg-sage-light/85 border-deep-sage shadow-soft'
                 : 'bg-cream/60 border-deep-sage/10 hover:border-gold'
           }">
-            <span class="text-xs font-semibold text-forest-dark">${t.name}</span>
+            <span class="text-xs font-semibold text-forest-dark">${escapeHTML(t.name)}</span>
             <span class="text-xs font-bold ${oos ? 'text-red-700' : t.extra > 0 ? 'text-espresso' : 'text-sage'}">
               ${oos ? 'Sold Out' : t.extra > 0 ? '+₹' + t.extra : 'Included'}
             </span>
@@ -3254,7 +3498,7 @@
                 : 'bg-cream/60 border-deep-sage/10'
           }">
             <div>
-              <p class="text-xs font-semibold text-forest-dark">${b.name}</p>
+              <p class="text-xs font-semibold text-forest-dark">${escapeHTML(b.name)}</p>
               <p class="text-[11px] font-medium ${oos ? 'text-red-700' : 'text-espresso/75'}">${oos ? 'Sold Out' : b.extra > 0 ? '+₹' + b.extra : 'Included'}</p>
             </div>
             <div class="inline-flex items-center gap-2 px-2 py-1 rounded-full bg-ivory border border-deep-sage/15 text-xs font-bold">
@@ -3277,26 +3521,20 @@
     }
 
     function addCustomDateNightBox() {
-      const basePrice = getDateNightBasePrice();
       const tubObj = TUB_OPTIONS.find(t => t.id === selectedTubId && !isMenuItemOutOfStock(t.menuId));
       if (!tubObj) return;
-      const brownieNames = [];
-      let brownieExtra = 0;
-      for (const [bId, qty] of Object.entries(selectedBrownies)) {
-        const bObj = BROWNIE_OPTIONS.find(b => b.id === bId);
-        if (bObj) {
-          brownieNames.push(qty > 1 ? `${qty}x ${bObj.name}` : bObj.name);
-          brownieExtra += bObj.extra * qty;
-        }
-      }
-      const finalPrice = basePrice + tubObj.extra + brownieExtra;
+      const computed = computeCustomDateNightPrice(tubObj.id, selectedBrownies);
+      if (!computed) return;
+
       cart.push({
         cartId: `datenight-${Date.now()}`,
         id: 'combo-datenight',
         name: 'Date Night Box (Custom)',
-        price: finalPrice,
+        price: computed.price,
         qty: 1,
-        meta: `${tubObj.name} + ${brownieNames.join(', ')}`,
+        meta: computed.meta,
+        tubId: tubObj.id,
+        brownies: { ...selectedBrownies },
         image: 'images/date-night-box.png',
         category: 'Combos & Dessert Boxes'
       });
@@ -3306,7 +3544,7 @@
       renderMenu();
       renderCart();
       toggleCart(true);
-      trackEvent('add_to_cart', { item_name: 'Date Night Box (Custom)', value: finalPrice });
+      trackEvent('add_to_cart', { item_name: 'Date Night Box (Custom)', value: computed.price });
       showToast('Custom Date Night Box added!');
     }
 
@@ -3314,10 +3552,10 @@
     // 11. WHATSAPP CHECKOUT, ZOMATO & TOAST
     // ---------------------------------------------------------
     function syncWhatsAppOrderText() {
-      const name = document.getElementById('wa-cust-name').value.trim();
+      const name = document.getElementById('wa-cust-name').value.trim().slice(0, 60);
       const area = document.getElementById('wa-cust-area').value;
-      const address = document.getElementById('wa-cust-address').value.trim();
-      const note = document.getElementById('wa-cust-note').value.trim();
+      const address = document.getElementById('wa-cust-address').value.trim().slice(0, 160);
+      const note = document.getElementById('wa-cust-note').value.trim().slice(0, 140);
       saveCustomerDetails({ name, area, address, note });
 
       const { subtotal, discount, activeCoupon, grandTotal } = calculateCartTotals();
@@ -3430,6 +3668,7 @@
     });
 
     document.addEventListener('DOMContentLoaded', () => {
+      wipeLegacyLocalAdminToken();
       registerServiceWorker();
       initAnalytics();
       syncTabFavicon();
@@ -3446,8 +3685,7 @@
       loadLiveOffers();
 
       if (loadSavedAdminSession()) {
-        const navLabel = document.getElementById('nav-admin-label');
-        if (navLabel) navLabel.textContent = 'Admin ●';
+        updateOwnerButtonIndicator(true);
       }
 
       setTimeout(hideAppSplash, 850);
