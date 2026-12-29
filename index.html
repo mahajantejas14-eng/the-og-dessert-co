@@ -264,7 +264,7 @@
 <body class="paper-texture antialiased selection:bg-gold/30 selection:text-forest-dark">
 
   <!-- =========================================================
-  0. BRANDED APP LAUNCH SPLASH SCREEN (AUTO-LOADS COMPANY LOGO)
+0. BRANDED APP LAUNCH SPLASH SCREEN (AUTO-LOADS COMPANY LOGO)
   ========================================================== -->
   <div id="app-splash" aria-hidden="true">
     <div class="splash-logo-anim flex flex-col items-center text-center px-6">
@@ -290,7 +290,7 @@
   </div>
 
   <!-- =========================================================
-  1. GLASSMORPHIC STICKY NAVBAR (WITH ADMIN LOGIN TAB)
+1. GLASSMORPHIC STICKY NAVBAR (WITH ADMIN LOGIN TAB)
   ========================================================== -->
   <header class="glass-nav fixed top-0 inset-x-0 z-40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -357,7 +357,7 @@
   </header>
 
   <!-- =========================================================
-  2. EDITORIAL HERO SECTION (LIVE IST STATUS + DYNAMIC OFFERS)
+2. EDITORIAL HERO SECTION (LIVE IST STATUS + DYNAMIC OFFERS)
   ========================================================== -->
   <section id="top" class="relative pt-28 pb-12 sm:pt-36 sm:pb-20 hero-mesh overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -365,7 +365,7 @@
 
         <!-- Left Editorial Copy -->
         <div class="lg:col-span-6 space-y-5 reveal">
-          <!-- Dynamic IST Live Status Pill -->
+          <!-- Dynamic Live Status Pill -->
           <div id="live-status-pill" class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-ivory/95 border border-gold/35 shadow-soft text-xs font-medium text-deep-sage">
             <span class="relative flex h-2.5 w-2.5">
               <span id="status-ping" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
@@ -440,10 +440,24 @@
   </section>
 
   <!-- =========================================================
-  3. INTERACTIVE MENU (ZOMATO/SWIGGY HORIZONTAL CARDS)
+3. INTERACTIVE MENU (ZOMATO/SWIGGY HORIZONTAL CARDS)
   ========================================================== -->
   <section id="menu" class="py-10 sm:py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Store Closed Notice Banner (Auto-shown when Admin toggles Store OFF) -->
+      <div id="store-closed-banner" class="hidden mb-6 rounded-2xl bg-red-50/95 border border-red-200 px-5 py-4 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-start sm:items-center gap-3">
+          <span class="w-2.5 h-2.5 rounded-full bg-red-600 shrink-0 mt-1 sm:mt-0"></span>
+          <div>
+            <p class="font-serif text-base font-semibold text-red-900">Kitchen Currently Closed</p>
+            <p id="store-closed-banner-msg" class="text-xs text-red-800/85 mt-0.5">Kitchen Closed Today • Back Soon</p>
+          </div>
+        </div>
+        <span class="shrink-0 self-start sm:self-auto px-3 py-1 rounded-full bg-ivory border border-red-200 text-[11px] font-semibold text-red-800">
+          Menu open for browsing
+        </span>
+      </div>
 
       <!-- Section Heading, Search & Smart Dietary/Bestseller Toggles -->
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-6 reveal">
@@ -506,7 +520,7 @@
   </section>
 
   <!-- =========================================================
-  4. CUSTOMER REVIEWS STRIP
+4. CUSTOMER REVIEWS STRIP
   ========================================================== -->
   <section id="reviews" class="py-10 sm:py-14">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
@@ -526,7 +540,7 @@
   </section>
 
   <!-- =========================================================
-  5. ABOUT OUR CRAFT (BENTO HIGHLIGHTS)
+5. ABOUT OUR CRAFT (BENTO HIGHLIGHTS)
   ========================================================== -->
   <section id="about" class="py-8 sm:py-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
@@ -561,7 +575,7 @@
   </section>
 
   <!-- =========================================================
-  6. PARTY, BIRTHDAY & CORPORATE GIFTING BANNER
+6. PARTY, BIRTHDAY & CORPORATE GIFTING BANNER
   ========================================================== -->
   <section id="gifting" class="py-6 sm:py-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
@@ -591,7 +605,7 @@
   </section>
 
   <!-- =========================================================
-  7. COMPACT FAQ & DESSERT CARE ACCORDION
+7. COMPACT FAQ & DESSERT CARE ACCORDION
   ========================================================== -->
   <section id="faq" class="py-10 sm:py-14">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
@@ -646,7 +660,7 @@
   </section>
 
   <!-- =========================================================
-  8. EDITORIAL FOOTER
+8. EDITORIAL FOOTER
   ========================================================== -->
   <footer class="bg-forest-dark text-ivory pt-14 pb-28 md:pb-12 mt-4">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -827,9 +841,14 @@
         </div>
       </div>
 
+      <!-- Closed Store Cart Notice -->
+      <div id="cart-closed-notice" class="hidden px-3.5 py-2 rounded-xl bg-red-50 border border-red-200 text-[11px] font-medium text-red-800 text-center">
+        Kitchen is currently closed. Ordering will resume once we reopen.
+      </div>
+
       <!-- Action Buttons -->
       <div class="grid grid-cols-1 gap-2 pt-0.5">
-        <button onclick="openWhatsAppModal()" class="w-full py-3.5 rounded-full bg-deep-sage text-ivory text-sm font-semibold hover:bg-forest-dark transition-all shadow-soft">
+        <button id="wa-checkout-btn" onclick="openWhatsAppModal()" class="w-full py-3.5 rounded-full bg-deep-sage text-ivory text-sm font-semibold hover:bg-forest-dark disabled:opacity-45 disabled:cursor-not-allowed transition-all shadow-soft">
           Checkout via WhatsApp
         </button>
         <button onclick="openZomatoModal()" class="w-full py-3.5 rounded-full bg-ivory border border-gold/60 text-forest-dark text-xs font-semibold hover:bg-gold-light/60 transition-all">
@@ -890,15 +909,18 @@
         </button>
       </div>
 
-      <!-- VIEW 2: ADMIN DASHBOARD (DISCOUNTS + MENU PRICES & STOCK) -->
+      <!-- VIEW 2: ADMIN DASHBOARD (DISCOUNTS + MENU PRICES & STOCK + STORE & LINKS) -->
       <div id="admin-dashboard-view" class="hidden flex-1 flex-col min-h-0">
         <!-- Admin Sub-Tab Bar -->
-        <div class="px-5 sm:px-6 pt-3.5 pb-3 bg-cream/90 border-b border-deep-sage/10 flex items-center gap-2">
-          <button id="admin-tab-btn-discounts" onclick="switchAdminTab('discounts')" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold transition-all bg-deep-sage text-ivory shadow-soft">
-            Discounts &amp; Delivery
+        <div class="px-4 sm:px-6 pt-3.5 pb-3 bg-cream/90 border-b border-deep-sage/10 grid grid-cols-3 gap-2">
+          <button id="admin-tab-btn-discounts" onclick="switchAdminTab('discounts')" class="py-2 px-2.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all bg-deep-sage text-ivory shadow-soft">
+            Discounts
           </button>
-          <button id="admin-tab-btn-menu" onclick="switchAdminTab('menu')" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold transition-all bg-ivory border border-deep-sage/15 text-deep-sage hover:border-gold">
-            Menu Prices &amp; Stock
+          <button id="admin-tab-btn-menu" onclick="switchAdminTab('menu')" class="py-2 px-2.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all bg-ivory border border-deep-sage/15 text-deep-sage hover:border-gold">
+            Menu &amp; Stock
+          </button>
+          <button id="admin-tab-btn-store" onclick="switchAdminTab('store')" class="py-2 px-2.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all bg-ivory border border-deep-sage/15 text-deep-sage hover:border-gold">
+            Store &amp; Links
           </button>
         </div>
 
@@ -952,7 +974,97 @@
             <div id="admin-menu-list" class="space-y-5"></div>
           </div>
 
-          <!-- Publish Status Banner (Shared across both tabs) -->
+          <!-- TAB C: STORE OPEN/CLOSED & SOCIAL/ORDER LINKS -->
+          <div id="admin-panel-store" class="hidden space-y-5">
+            <!-- Store Open / Closed Control Card -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-cream border border-gold/35 space-y-4">
+              <div class="flex items-center justify-between gap-4">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h4 class="font-serif text-base font-semibold text-forest-dark">Store Status</h4>
+                    <span id="admin-store-status-badge" class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      OPEN
+                    </span>
+                  </div>
+                  <p class="text-[11px] text-deep-sage/75 mt-0.5">Turn OFF to close store &amp; pause WhatsApp checkout live</p>
+                </div>
+                <label class="og-switch" aria-label="Toggle Store Open or Closed">
+                  <input id="admin-store-open-toggle" type="checkbox" onchange="updateAdminDraftStore('isOpen', this.checked)" />
+                  <span class="og-slider"></span>
+                </label>
+              </div>
+
+              <!-- Shown when Store is ON -->
+              <div id="admin-store-force-wrap" class="pt-3 border-t border-deep-sage/10">
+                <label class="inline-flex items-start gap-2.5 text-xs text-deep-sage cursor-pointer select-none">
+                  <input id="admin-store-force-open" type="checkbox" onchange="updateAdminDraftStore('forceOpen', this.checked)" class="mt-0.5 rounded border-deep-sage/30 accent-deep-sage" />
+                  <span>
+                    <strong class="text-forest-dark font-semibold">Force "Open Now"</strong>
+                    <span class="block text-[11px] text-sage">Show "Open Now • Delivering Fresh" even outside 4 PM – 1 AM IST</span>
+                  </span>
+                </label>
+              </div>
+
+              <!-- Shown when Store is OFF -->
+              <div id="admin-store-closed-msg-wrap" class="hidden pt-3 border-t border-deep-sage/10 space-y-1.5">
+                <label for="admin-store-closed-msg" class="block text-[11px] font-semibold text-forest-dark">Closed Banner Message</label>
+                <input
+                  id="admin-store-closed-msg"
+                  type="text"
+                  maxlength="120"
+                  placeholder="e.g. Kitchen Closed Today • Back Tomorrow at 4 PM"
+                  oninput="updateAdminDraftStore('closedMessage', this.value)"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-deep-sage/20 text-xs text-forest-dark placeholder:text-deep-sage/45 focus:outline-none focus:border-gold"
+                />
+              </div>
+            </div>
+
+            <!-- Zomato & Instagram Links Card -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-cream border border-deep-sage/15 space-y-4">
+              <div>
+                <h4 class="font-serif text-base font-semibold text-forest-dark">Zomato &amp; Instagram Links</h4>
+                <p class="text-[11px] text-deep-sage/75 mt-0.5">Paste full URLs. Leave blank to show the "Launching Soon" message.</p>
+              </div>
+
+              <!-- Zomato URL Field -->
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <label for="admin-zomato-url" class="text-[11px] font-semibold text-forest-dark">Zomato Store Link</label>
+                  <div class="flex items-center gap-2">
+                    <button type="button" onclick="testAdminDraftLink('zomatoUrl')" class="text-[11px] font-semibold text-deep-sage hover:text-gold">Test ↗</button>
+                    <button type="button" onclick="clearAdminDraftLink('zomatoUrl')" class="text-[11px] font-semibold text-red-700/80 hover:underline">Clear</button>
+                  </div>
+                </div>
+                <input
+                  id="admin-zomato-url"
+                  type="url"
+                  placeholder="https://www.zomato.com/pune/the-og-dessert-co..."
+                  oninput="updateAdminDraftStore('zomatoUrl', this.value)"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-deep-sage/20 text-xs text-forest-dark placeholder:text-deep-sage/40 focus:outline-none focus:border-gold"
+                />
+              </div>
+
+              <!-- Instagram URL Field -->
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <label for="admin-instagram-url" class="text-[11px] font-semibold text-forest-dark">Instagram Page Link</label>
+                  <div class="flex items-center gap-2">
+                    <button type="button" onclick="testAdminDraftLink('instagramUrl')" class="text-[11px] font-semibold text-deep-sage hover:text-gold">Test ↗</button>
+                    <button type="button" onclick="clearAdminDraftLink('instagramUrl')" class="text-[11px] font-semibold text-red-700/80 hover:underline">Clear</button>
+                  </div>
+                </div>
+                <input
+                  id="admin-instagram-url"
+                  type="url"
+                  placeholder="https://www.instagram.com/theogdessertco/"
+                  oninput="updateAdminDraftStore('instagramUrl', this.value)"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-deep-sage/20 text-xs text-forest-dark placeholder:text-deep-sage/40 focus:outline-none focus:border-gold"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Publish Status Banner (Shared across all tabs) -->
           <div id="admin-save-status" class="hidden rounded-2xl px-4 py-3 text-xs font-medium"></div>
         </div>
 
@@ -1215,7 +1327,14 @@
         { code: 'OG10', enabled: true, type: 'percent', value: 10, maxDiscount: 150, minOrder: 0 },
         { code: 'FIRST50', enabled: true, type: 'flat', value: 50, maxDiscount: 0, minOrder: 399 }
       ],
-      menuOverrides: {}
+      menuOverrides: {},
+      storeSettings: {
+        isOpen: true,
+        forceOpen: false,
+        closedMessage: 'Kitchen Closed Today • Back Soon',
+        zomatoUrl: CONFIG.zomatoStoreUrl || '',
+        instagramUrl: CONFIG.instagramUrl || ''
+      }
     };
 
     let OFFERS_STATE = JSON.parse(JSON.stringify(DEFAULT_OFFERS));
@@ -1245,10 +1364,23 @@
     ];
 
     // ---------------------------------------------------------
-    // 0. LIVE OFFERS & MENU OVERRIDES LOADER
+    // 0. LIVE OFFERS, MENU OVERRIDES & STORE SETTINGS LOADER
     // ---------------------------------------------------------
     function sanitizeCouponCode(raw) {
       return String(raw || '').toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 18);
+    }
+
+    function sanitizeExternalUrl(raw) {
+      const trimmed = String(raw || '').trim();
+      if (!trimmed) return '';
+      const candidate = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+      try {
+        const parsed = new URL(candidate);
+        if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+          return parsed.href;
+        }
+      } catch (e) {}
+      return '';
     }
 
     function formatCouponShortLabel(c) {
@@ -1287,12 +1419,34 @@
         });
       }
 
+      const rawStore = (data.storeSettings && typeof data.storeSettings === 'object') ? data.storeSettings : {};
+      const storeSettings = {
+        isOpen: rawStore.isOpen !== false,
+        forceOpen: Boolean(rawStore.forceOpen),
+        closedMessage: String(rawStore.closedMessage || 'Kitchen Closed Today • Back Soon').trim().slice(0, 120) || 'Kitchen Closed Today • Back Soon',
+        zomatoUrl: sanitizeExternalUrl(rawStore.zomatoUrl !== undefined ? rawStore.zomatoUrl : CONFIG.zomatoStoreUrl),
+        instagramUrl: sanitizeExternalUrl(rawStore.instagramUrl !== undefined ? rawStore.instagramUrl : CONFIG.instagramUrl)
+      };
+
       return {
         offersEnabled: data.offersEnabled !== false,
         freeDeliveryThreshold: Math.max(0, Number(data.freeDeliveryThreshold) || 0),
         coupons,
-        menuOverrides
+        menuOverrides,
+        storeSettings
       };
+    }
+
+    function isStoreOpen() {
+      return !OFFERS_STATE.storeSettings || OFFERS_STATE.storeSettings.isOpen !== false;
+    }
+
+    function getLiveZomatoUrl() {
+      return (OFFERS_STATE.storeSettings && OFFERS_STATE.storeSettings.zomatoUrl) || CONFIG.zomatoStoreUrl || '';
+    }
+
+    function getLiveInstagramUrl() {
+      return (OFFERS_STATE.storeSettings && OFFERS_STATE.storeSettings.instagramUrl) || CONFIG.instagramUrl || '';
     }
 
     function applyMenuOverrides() {
@@ -1355,6 +1509,8 @@
         appliedCouponCode = '';
         saveCouponToStorage();
       }
+      updateLiveKitchenStatus();
+      syncStoreLinksUI();
       renderOffersUI();
       renderMenu();
       renderCart();
@@ -1466,6 +1622,9 @@
     function showAdminDashboard() {
       adminDraftOffers = JSON.parse(JSON.stringify(OFFERS_STATE));
       if (!adminDraftOffers.menuOverrides) adminDraftOffers.menuOverrides = {};
+      if (!adminDraftOffers.storeSettings) {
+        adminDraftOffers.storeSettings = JSON.parse(JSON.stringify(DEFAULT_OFFERS.storeSettings));
+      }
 
       document.getElementById('admin-modal-subtitle').textContent = 'Owner Control Panel';
       document.getElementById('admin-modal-title').textContent = 'Admin — Store Manager';
@@ -1482,25 +1641,27 @@
     }
 
     function switchAdminTab(tab) {
-      activeAdminTab = tab === 'menu' ? 'menu' : 'discounts';
-      const discBtn = document.getElementById('admin-tab-btn-discounts');
-      const menuBtn = document.getElementById('admin-tab-btn-menu');
-      const discPanel = document.getElementById('admin-panel-discounts');
-      const menuPanel = document.getElementById('admin-panel-menu');
+      activeAdminTab = ['discounts', 'menu', 'store'].includes(tab) ? tab : 'discounts';
 
-      const isMenu = activeAdminTab === 'menu';
-      discPanel.classList.toggle('hidden', isMenu);
-      menuPanel.classList.toggle('hidden', !isMenu);
+      const tabs = {
+        discounts: { btn: 'admin-tab-btn-discounts', panel: 'admin-panel-discounts' },
+        menu: { btn: 'admin-tab-btn-menu', panel: 'admin-panel-menu' },
+        store: { btn: 'admin-tab-btn-store', panel: 'admin-panel-store' }
+      };
 
-      discBtn.className = !isMenu
-        ? 'flex-1 py-2 px-3 rounded-xl text-xs font-bold transition-all bg-deep-sage text-ivory shadow-soft'
-        : 'flex-1 py-2 px-3 rounded-xl text-xs font-bold transition-all bg-ivory border border-deep-sage/15 text-deep-sage hover:border-gold';
+      const activeClass = 'py-2 px-2.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all bg-deep-sage text-ivory shadow-soft';
+      const inactiveClass = 'py-2 px-2.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all bg-ivory border border-deep-sage/15 text-deep-sage hover:border-gold';
 
-      menuBtn.className = isMenu
-        ? 'flex-1 py-2 px-3 rounded-xl text-xs font-bold transition-all bg-deep-sage text-ivory shadow-soft'
-        : 'flex-1 py-2 px-3 rounded-xl text-xs font-bold transition-all bg-ivory border border-deep-sage/15 text-deep-sage hover:border-gold';
+      Object.entries(tabs).forEach(([key, ids]) => {
+        const isCurrent = key === activeAdminTab;
+        const btn = document.getElementById(ids.btn);
+        const panel = document.getElementById(ids.panel);
+        if (btn) btn.className = isCurrent ? activeClass : inactiveClass;
+        if (panel) panel.classList.toggle('hidden', !isCurrent);
+      });
 
-      if (isMenu) renderAdminMenuEditor();
+      if (activeAdminTab === 'menu') renderAdminMenuEditor();
+      if (activeAdminTab === 'store') renderAdminStoreSettings();
     }
 
     async function handleAdminLogin() {
@@ -1558,6 +1719,8 @@
             const decoded = decodeURIComponent(escape(atob(fileJson.content.replace(/\n/g, ''))));
             OFFERS_STATE = normalizeOffersPayload(JSON.parse(decoded));
             applyMenuOverrides();
+            updateLiveKitchenStatus();
+            syncStoreLinksUI();
             renderOffersUI();
             renderMenu();
             renderCart();
@@ -1657,6 +1820,80 @@
       }
 
       renderAdminMenuEditor();
+      renderAdminStoreSettings();
+    }
+
+    function renderAdminStoreSettings() {
+      if (!adminDraftOffers) return;
+      if (!adminDraftOffers.storeSettings) {
+        adminDraftOffers.storeSettings = JSON.parse(JSON.stringify(DEFAULT_OFFERS.storeSettings));
+      }
+      const st = adminDraftOffers.storeSettings;
+      const isOpen = st.isOpen !== false;
+
+      const openToggle = document.getElementById('admin-store-open-toggle');
+      const statusBadge = document.getElementById('admin-store-status-badge');
+      const forceWrap = document.getElementById('admin-store-force-wrap');
+      const forceCheck = document.getElementById('admin-store-force-open');
+      const closedMsgWrap = document.getElementById('admin-store-closed-msg-wrap');
+      const closedMsgInput = document.getElementById('admin-store-closed-msg');
+      const zomatoInput = document.getElementById('admin-zomato-url');
+      const instaInput = document.getElementById('admin-instagram-url');
+
+      if (openToggle) openToggle.checked = isOpen;
+      if (statusBadge) {
+        statusBadge.textContent = isOpen ? 'OPEN' : 'CLOSED';
+        statusBadge.className = isOpen
+          ? 'text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200'
+          : 'text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-red-100 text-red-700 border border-red-200';
+      }
+      if (forceWrap) forceWrap.classList.toggle('hidden', !isOpen);
+      if (forceCheck) forceCheck.checked = Boolean(st.forceOpen);
+      if (closedMsgWrap) closedMsgWrap.classList.toggle('hidden', isOpen);
+      if (closedMsgInput && document.activeElement !== closedMsgInput) {
+        closedMsgInput.value = st.closedMessage || '';
+      }
+      if (zomatoInput && document.activeElement !== zomatoInput) {
+        zomatoInput.value = st.zomatoUrl || '';
+      }
+      if (instaInput && document.activeElement !== instaInput) {
+        instaInput.value = st.instagramUrl || '';
+      }
+    }
+
+    function updateAdminDraftStore(field, value) {
+      if (!adminDraftOffers) return;
+      if (!adminDraftOffers.storeSettings) {
+        adminDraftOffers.storeSettings = JSON.parse(JSON.stringify(DEFAULT_OFFERS.storeSettings));
+      }
+      if (field === 'isOpen') {
+        adminDraftOffers.storeSettings.isOpen = Boolean(value);
+        renderAdminStoreSettings();
+      } else if (field === 'forceOpen') {
+        adminDraftOffers.storeSettings.forceOpen = Boolean(value);
+      } else if (field === 'closedMessage') {
+        adminDraftOffers.storeSettings.closedMessage = String(value || '').slice(0, 120);
+      } else if (field === 'zomatoUrl' || field === 'instagramUrl') {
+        adminDraftOffers.storeSettings[field] = String(value || '').trim();
+      }
+    }
+
+    function clearAdminDraftLink(field) {
+      if (!adminDraftOffers || !adminDraftOffers.storeSettings) return;
+      adminDraftOffers.storeSettings[field] = '';
+      const inputId = field === 'zomatoUrl' ? 'admin-zomato-url' : 'admin-instagram-url';
+      const el = document.getElementById(inputId);
+      if (el) el.value = '';
+    }
+
+    function testAdminDraftLink(field) {
+      if (!adminDraftOffers || !adminDraftOffers.storeSettings) return;
+      const url = sanitizeExternalUrl(adminDraftOffers.storeSettings[field]);
+      if (!url) {
+        showToast('Enter a valid URL first');
+        return;
+      }
+      window.open(url, '_blank', 'noopener,noreferrer');
     }
 
     function getAdminDraftItemState(itemId) {
@@ -1837,7 +2074,7 @@
         }
 
         const body = {
-          message: 'Update live discounts, prices & stock via Admin Panel',
+          message: 'Update store status, links, discounts, prices & stock via Admin Panel',
           content: utf8ToBase64(jsonContent),
           branch
         };
@@ -1865,13 +2102,15 @@
           appliedCouponCode = '';
           saveCouponToStorage();
         }
+        updateLiveKitchenStatus();
+        syncStoreLinksUI();
         renderOffersUI();
         renderMenu();
         renderCart();
         renderAdminDashboard();
 
         statusEl.className = 'rounded-2xl px-4 py-3 text-xs font-medium bg-emerald-50 border border-emerald-200 text-emerald-900';
-        statusEl.innerHTML = '✓ <strong>Saved &amp; published live!</strong> Discounts, prices &amp; stock status will update for all customers in ~30–60 seconds.';
+        statusEl.innerHTML = '✓ <strong>Saved &amp; published live!</strong> Store status, links, discounts &amp; menu changes will update for all customers in ~30–60 seconds.';
         statusEl.classList.remove('hidden');
         showToast('Store changes published live!');
       } catch (err) {
@@ -2094,21 +2333,42 @@
     }
 
     // ---------------------------------------------------------
-    // 4. LIVE IST KITCHEN STATUS (OPEN 4:00 PM – 1:00 AM IST)
+    // 4. LIVE STORE STATUS (ADMIN OVERRIDE + 4 PM – 1 AM IST)
     // ---------------------------------------------------------
     function updateLiveKitchenStatus() {
+      const ping = document.getElementById('status-ping');
+      const dot = document.getElementById('status-dot');
+      const text = document.getElementById('status-text');
+      const closedBanner = document.getElementById('store-closed-banner');
+      const closedBannerMsg = document.getElementById('store-closed-banner-msg');
+
+      const store = OFFERS_STATE.storeSettings || DEFAULT_OFFERS.storeSettings;
+      const storeOpen = store.isOpen !== false;
+
+      if (closedBanner) {
+        closedBanner.classList.toggle('hidden', storeOpen);
+        if (closedBannerMsg) {
+          closedBannerMsg.textContent = store.closedMessage || 'Kitchen Closed Today • Back Soon';
+        }
+      }
+
+      if (!ping || !dot || !text) return;
+
+      if (!storeOpen) {
+        ping.className = 'hidden';
+        dot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-red-600';
+        text.className = 'font-semibold text-red-700';
+        text.textContent = 'Closed Now';
+        return;
+      }
+
       const now = new Date();
       const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
       const istDate = new Date(utcMs + 5.5 * 3600000);
       const hour = istDate.getHours();
-      const isOpen = hour >= 16 || hour < 1;
+      const isWithinHours = Boolean(store.forceOpen) || hour >= 16 || hour < 1;
 
-      const ping = document.getElementById('status-ping');
-      const dot = document.getElementById('status-dot');
-      const text = document.getElementById('status-text');
-      if (!ping || !dot || !text) return;
-
-      if (isOpen) {
+      if (isWithinHours) {
         ping.className = 'animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75';
         dot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-600';
         text.className = 'font-semibold text-emerald-800';
@@ -2180,8 +2440,29 @@
     }
 
     // ---------------------------------------------------------
-    // 6. BRAND ASSETS, REVIEWS & LINKS
+    // 6. BRAND ASSETS, LIVE ZOMATO/INSTA LINKS & REVIEWS
     // ---------------------------------------------------------
+    function syncStoreLinksUI() {
+      const zomatoUrl = getLiveZomatoUrl();
+      const zomatoTitle = document.getElementById('zomato-modal-title');
+      const zomatoText = document.getElementById('zomato-modal-text');
+      const zomatoLink = document.getElementById('zomato-store-link');
+      if (!zomatoTitle || !zomatoText || !zomatoLink) return;
+
+      if (zomatoUrl) {
+        zomatoTitle.textContent = 'Order on Zomato';
+        zomatoText.innerHTML = `Order from <strong class="text-forest-dark">The OG Dessert Co</strong> (Pimple Saudagar, Pune) on Zomato for live rider tracking and late-night delivery from <strong>${CONFIG.storeTimings}</strong>.`;
+        zomatoLink.href = zomatoUrl;
+        zomatoLink.textContent = 'Open Zomato';
+      } else {
+        zomatoTitle.textContent = 'Launching on Zomato Soon';
+        zomatoText.innerHTML = `Our Zomato storefront for <strong class="text-forest-dark">The OG Dessert Co</strong> (Pimple Saudagar, Pune) is going live soon! Until then, order fresh daily from <strong>${CONFIG.storeTimings}</strong> directly via WhatsApp.`;
+        const directMsg = encodeURIComponent('Hello The OG Dessert Co! ✦ I would like to place a dessert order in Pimple Saudagar, Pune.');
+        zomatoLink.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${directMsg}`;
+        zomatoLink.textContent = 'Order on WhatsApp';
+      }
+    }
+
     function renderBrandAssets() {
       document.getElementById('nav-logo').innerHTML = renderSmartImageHTML('images/logo.png', 'The OG Dessert Co Logo', 'logo', '', 'w-full h-full object-cover', true);
       document.getElementById('footer-logo').innerHTML = renderSmartImageHTML('images/logo.png', 'The OG Dessert Co Logo', 'logo', '', 'w-full h-full object-cover', true);
@@ -2196,22 +2477,7 @@
         partyBtn.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${partyMsg}`;
       }
 
-      const zomatoTitle = document.getElementById('zomato-modal-title');
-      const zomatoText = document.getElementById('zomato-modal-text');
-      const zomatoLink = document.getElementById('zomato-store-link');
-
-      if (CONFIG.zomatoStoreUrl) {
-        zomatoTitle.textContent = 'Order on Zomato';
-        zomatoText.innerHTML = `Order from <strong class="text-forest-dark">The OG Dessert Co</strong> (Pimple Saudagar, Pune) on Zomato for live rider tracking and late-night delivery from <strong>${CONFIG.storeTimings}</strong>.`;
-        zomatoLink.href = CONFIG.zomatoStoreUrl;
-        zomatoLink.textContent = 'Open Zomato';
-      } else {
-        zomatoTitle.textContent = 'Launching on Zomato Soon';
-        zomatoText.innerHTML = `Our Zomato storefront for <strong class="text-forest-dark">The OG Dessert Co</strong> (Pimple Saudagar, Pune) is going live soon! Until then, order fresh daily from <strong>${CONFIG.storeTimings}</strong> directly via WhatsApp.`;
-        const directMsg = encodeURIComponent('Hello The OG Dessert Co! ✦ I would like to place a dessert order in Pimple Saudagar, Pune.');
-        zomatoLink.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${directMsg}`;
-        zomatoLink.textContent = 'Order on WhatsApp';
-      }
+      syncStoreLinksUI();
     }
 
     function renderReviews() {
@@ -2238,7 +2504,8 @@
     }
 
     function handleInstagramClick() {
-      if (CONFIG.instagramUrl) window.open(CONFIG.instagramUrl, '_blank', 'noopener,noreferrer');
+      const instaUrl = getLiveInstagramUrl();
+      if (instaUrl) window.open(instaUrl, '_blank', 'noopener,noreferrer');
       else showToast('Instagram page launching soon!');
     }
 
@@ -2676,9 +2943,12 @@
       const mobileCount = document.getElementById('mobile-bar-count');
       const mobileTotal = document.getElementById('mobile-bar-total');
       const floatingMenuBtn = document.getElementById('floating-menu-btn');
+      const waCheckoutBtn = document.getElementById('wa-checkout-btn');
+      const cartClosedNotice = document.getElementById('cart-closed-notice');
 
       const { totalQty, subtotal, discount, activeCoupon, couponHint, grandTotal } = calculateCartTotals();
       const enabledCoupons = getEnabledCoupons();
+      const openNow = isStoreOpen();
 
       navCount.textContent = totalQty;
       navCount.classList.remove('badge-pop');
@@ -2695,6 +2965,14 @@
         mobileBar.classList.add('hidden');
         floatingMenuBtn.classList.remove('bottom-20');
         floatingMenuBtn.classList.add('bottom-5');
+      }
+
+      if (waCheckoutBtn) {
+        waCheckoutBtn.disabled = !openNow;
+        waCheckoutBtn.textContent = openNow ? 'Checkout via WhatsApp' : 'Kitchen Currently Closed';
+      }
+      if (cartClosedNotice) {
+        cartClosedNotice.classList.toggle('hidden', openNow);
       }
 
       if (cart.length === 0) {
@@ -2993,6 +3271,10 @@
 
     function openWhatsAppModal() {
       if (cart.length === 0) return;
+      if (!isStoreOpen()) {
+        showToast('Kitchen is currently closed');
+        return;
+      }
       const saved = loadCustomerDetails();
       document.getElementById('wa-cust-name').value = saved.name || '';
       document.getElementById('wa-cust-area').value = saved.area || 'Pimple Saudagar';
@@ -3029,6 +3311,7 @@
     }
 
     function openZomatoModal() {
+      syncStoreLinksUI();
       const modal = document.getElementById('zomato-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
