@@ -6,7 +6,9 @@
   <title>The OG Dessert Co — Royal Indulgence, Delivered | Pimple Saudagar, Pune</title>
   <meta name="description" content="100% Eggless artisanal dessert cloud kitchen in Pimple Saudagar, Pune. Signature Tiramisu Tubs, Gooey Fudge Brownies, and Chilled Tres Leches delivered daily 4 PM – 1 AM." />
   <meta name="theme-color" content="#3F4F3E" />
-  <link rel="canonical" href="https://mahajantejas14-eng.github.io/" />
+
+  <!-- Preload Company Logo for Instant Launch -->
+  <link rel="preload" as="image" href="images/logo.png" />
 
   <!-- PWA / Install as App Support -->
   <link rel="manifest" href="manifest.json" />
@@ -15,25 +17,24 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="The OG Co" />
 
-  <!-- Instant Built-in OG Emblem Favicon (Auto-upgraded to images/logo.* if present) -->
-  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%238A9A86' stroke='%23C8A252' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23F8F4EC' stroke='%23C8A252' stroke-width='1.5'/%3E%3Cpath d='M25 22l2-5 3 2.5 2-3.5 2 3.5 3-2.5 2 5z' fill='%23C8A252'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='21' font-weight='700' fill='%233F4F3E'%3EOG%3C/text%3E%3C/svg%3E" />
-  <link id="dynamic-apple-icon" rel="apple-touch-icon" href="images/logo.png" />
+  <!-- Exact Company Logo for Browser Tab & iOS/Android Home Screen -->
+  <link id="dynamic-favicon" rel="icon" type="image/png" href="images/logo.png" />
+  <link id="dynamic-apple-icon" rel="apple-touch-icon" sizes="180x180" href="images/logo.png" />
 
   <!-- Open Graph / WhatsApp / Instagram Link Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="The OG Dessert Co" />
   <meta property="og:locale" content="en_IN" />
-  <meta property="og:url" content="https://mahajantejas14-eng.github.io/" />
   <meta property="og:title" content="The OG Dessert Co — Royal Indulgence, Delivered | Pimple Saudagar, Pune" />
   <meta property="og:description" content="100% Eggless artisanal dessert cloud kitchen in Pimple Saudagar, Pune. Signature Tiramisu Tubs, Gooey Fudge Brownies & Chilled Tres Leches delivered daily 4 PM – 1 AM." />
-  <meta property="og:image" content="https://mahajantejas14-eng.github.io/images/hero-spread.png" />
+  <meta property="og:image" content="images/hero-spread.png" />
   <meta property="og:image:alt" content="The OG Dessert Co Signature Dessert Spread — Tiramisu Tubs, Fudge Brownies & Tres Leches" />
 
   <!-- Twitter / X Large Card Preview -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="The OG Dessert Co — Royal Indulgence, Delivered" />
   <meta name="twitter:description" content="100% Eggless Signature Tiramisu Tubs, Gooey Fudge Brownies & Chilled Tres Leches in Pimple Saudagar, Pune. Open daily 4 PM – 1 AM." />
-  <meta name="twitter:image" content="https://mahajantejas14-eng.github.io/images/hero-spread.png" />
+  <meta name="twitter:image" content="images/hero-spread.png" />
 
   <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -86,6 +87,38 @@
       color: var(--deep-sage);
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
       overflow-x: hidden;
+    }
+
+    /* Branded App Launch Splash Screen */
+    #app-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: radial-gradient(circle at 50% 42%, #FFFDF9 0%, #F8F4EC 65%, #EFE6D6 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #app-splash.splash-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    @keyframes splashPop {
+      0% { opacity: 0; transform: scale(0.88); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .splash-logo-anim {
+      animation: splashPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes splashBar {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+    .splash-progress-fill {
+      animation: splashBar 0.85s cubic-bezier(0.4, 0, 0.2, 1) forwards;
     }
 
     /* Subtle paper grain overlay */
@@ -190,6 +223,32 @@
 <body class="paper-texture antialiased selection:bg-gold/30 selection:text-forest-dark">
 
   <!-- =========================================================
+  0. BRANDED APP LAUNCH SPLASH SCREEN (AUTO-LOADS COMPANY LOGO)
+  ========================================================== -->
+  <div id="app-splash" aria-hidden="true">
+    <div class="splash-logo-anim flex flex-col items-center text-center px-6">
+      <div id="splash-logo-wrap" class="w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 border-gold/65 shadow-luxury bg-ivory p-0.5">
+        <img
+          id="splash-logo-img"
+          src="images/logo.png"
+          alt="The OG Dessert Co"
+          loading="eager"
+          data-stem="images/logo"
+          data-ext-index="0"
+          data-fallback="logo"
+          class="w-full h-full object-cover rounded-full"
+          onerror="handleSmartImageError(this)"
+        />
+      </div>
+      <h2 class="mt-4 font-serif text-2xl sm:text-3xl font-semibold text-forest-dark tracking-tight">The OG Dessert Co</h2>
+      <p class="mt-1 text-[11px] uppercase tracking-[0.22em] text-gold font-semibold">Royal Indulgence, Delivered</p>
+      <div class="mt-5 w-32 h-1 rounded-full bg-deep-sage/15 overflow-hidden">
+        <div class="splash-progress-fill h-full rounded-full bg-gradient-to-r from-gold to-deep-sage"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
   1. GLASSMORPHIC STICKY NAVBAR
   ========================================================== -->
   <header class="glass-nav fixed top-0 inset-x-0 z-40">
@@ -197,7 +256,7 @@
       <div class="flex items-center justify-between h-20">
         <!-- Brand Logo & Name -->
         <a href="#top" class="flex items-center gap-3 group focus:outline-none">
-          <div id="nav-logo" class="w-12 h-12 shrink-0 rounded-full overflow-hidden img-shimmer transition-transform duration-300 group-hover:scale-105"></div>
+          <div id="nav-logo" class="w-12 h-12 shrink-0 rounded-full overflow-hidden bg-ivory border border-gold/30 transition-transform duration-300 group-hover:scale-105"></div>
           <div class="leading-tight">
             <span class="block font-serif text-lg sm:text-xl font-semibold tracking-tight text-forest-dark">The OG Dessert Co</span>
             <span class="block text-[11px] uppercase tracking-[0.18em] text-sage font-medium">Pimple Saudagar • Pune</span>
@@ -561,7 +620,7 @@
       <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-ivory/15">
         <div class="md:col-span-5 space-y-4">
           <div class="flex items-center gap-3.5">
-            <div id="footer-logo" class="w-14 h-14 rounded-full overflow-hidden shrink-0 img-shimmer"></div>
+            <div id="footer-logo" class="w-14 h-14 rounded-full overflow-hidden shrink-0 bg-ivory/10"></div>
             <div>
               <h3 class="font-serif text-xl font-semibold text-ivory">The OG Dessert Co</h3>
               <p class="text-xs text-gold tracking-widest uppercase">Royal Indulgence, Delivered</p>
@@ -754,7 +813,7 @@
         <button onclick="openWhatsAppModal()" class="w-full py-3.5 rounded-full bg-deep-sage text-ivory text-sm font-semibold hover:bg-forest-dark transition-all shadow-soft">
           Checkout via WhatsApp
         </button>
-        <button onclick="openZomatoModal()" class="w-full py-3 rounded-full bg-ivory border border-gold/60 text-forest-dark text-xs font-semibold hover:bg-gold-light/60 transition-all">
+        <button onclick="openZomatoModal()" class="w-full py-3.5 rounded-full bg-ivory border border-gold/60 text-forest-dark text-xs font-semibold hover:bg-gold-light/60 transition-all">
           Order on Zomato
         </button>
       </div>
@@ -941,7 +1000,6 @@
       whatsappNumber: '917588406143',
       zomatoStoreUrl: '', // Paste your exact Zomato restaurant URL here once live
       instagramUrl: '',   // Paste your Instagram profile URL here once created (e.g. 'https://instagram.com/theogdessertco')
-      siteUrl: 'https://mahajantejas14-eng.github.io/',
       storeTimings: '4:00 PM – 1:00 AM',
       packagingFee: 20,
       freeDeliveryThreshold: 499,
@@ -999,8 +1057,26 @@
     ];
 
     // ---------------------------------------------------------
-    // 0. FREE VISITOR ANALYTICS LOADER (CLARITY + GA4) & PWA HOOK
+    // 0. APP SPLASH SCREEN, SERVICE WORKER, ANALYTICS & PWA HOOK
     // ---------------------------------------------------------
+    function hideAppSplash() {
+      const splash = document.getElementById('app-splash');
+      if (!splash || splash.classList.contains('splash-hidden')) return;
+      splash.classList.add('splash-hidden');
+      setTimeout(() => {
+        if (splash.parentNode) splash.remove();
+      }, 500);
+    }
+
+    // Hard failsafe so splash never blocks the screen
+    setTimeout(hideAppSplash, 1900);
+
+    function registerServiceWorker() {
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    }
+
     function initAnalytics() {
       if (CONFIG.clarityId) {
         (function(c, l, a, r, i, t, y) {
@@ -1096,14 +1172,22 @@
     }
 
     // ---------------------------------------------------------
-    // 2. SMART IMAGE LOADER (SHIMMER + FALLBACK) & TAB FAVICON SYNC
+    // 2. SMART IMAGE LOADER & TAB/APP FAVICON SYNC
     // ---------------------------------------------------------
     function syncTabFavicon() {
       const exts = ['png', 'jpg', 'jpeg', 'webp'];
       let idx = 0;
 
       function tryNext() {
-        if (idx >= exts.length) return;
+        if (idx >= exts.length) {
+          // No uploaded logo file found — set clean SVG OG badge favicon
+          const fav = document.getElementById('dynamic-favicon');
+          if (fav) {
+            fav.type = 'image/svg+xml';
+            fav.href = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%238A9A86' stroke='%23C8A252' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23F8F4EC' stroke='%23C8A252' stroke-width='1.5'/%3E%3Cpath d='M25 22l2-5 3 2.5 2-3.5 2 3.5 3-2.5 2 5z' fill='%23C8A252'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='21' font-weight='700' fill='%233F4F3E'%3EOG%3C/text%3E%3C/svg%3E";
+          }
+          return;
+        }
         const src = `images/logo.${exts[idx]}`;
         const probe = new Image();
         probe.onload = () => {
@@ -1138,7 +1222,7 @@
       tryNext();
     }
 
-    function renderSmartImageHTML(imagePath, altText, fallbackType, category = '', extraClasses = 'w-full h-full object-cover') {
+    function renderSmartImageHTML(imagePath, altText, fallbackType, category = '', extraClasses = 'w-full h-full object-cover', eager = false) {
       const stem = imagePath.replace(/\.[^/.]+$/, '');
       const safeAlt = altText.replace(/'/g, "\\'");
       const safeCat = category.replace(/'/g, "\\'");
@@ -1147,13 +1231,13 @@
         <img
           src="${stem}.png"
           alt="${altText}"
-          loading="lazy"
+          loading="${eager ? 'eager' : 'lazy'}"
           data-stem="${stem}"
           data-ext-index="0"
           data-fallback="${fallbackType}"
           data-name="${safeAlt}"
           data-cat="${safeCat}"
-          class="${extraClasses} opacity-0 transition-opacity duration-300"
+          class="${extraClasses} ${eager ? '' : 'opacity-0 transition-opacity duration-300'}"
           onload="handleSmartImageLoad(this)"
           onerror="handleSmartImageError(this)"
         />
@@ -1557,9 +1641,9 @@
     // 6. RENDER BRAND ASSETS, REVIEWS, LINKS & PARTY INQUIRY
     // ---------------------------------------------------------
     function renderBrandAssets() {
-      document.getElementById('nav-logo').innerHTML = renderSmartImageHTML('images/logo.png', 'The OG Dessert Co Logo', 'logo');
-      document.getElementById('footer-logo').innerHTML = renderSmartImageHTML('images/logo.png', 'The OG Dessert Co Logo', 'logo');
-      document.getElementById('hero-spread-container').innerHTML = renderSmartImageHTML('images/hero-spread.png', 'The OG Dessert Co Signature Spread', 'hero');
+      document.getElementById('nav-logo').innerHTML = renderSmartImageHTML('images/logo.png', 'The OG Dessert Co Logo', 'logo', '', 'w-full h-full object-cover', true);
+      document.getElementById('footer-logo').innerHTML = renderSmartImageHTML('images/logo.png', 'The OG Dessert Co Logo', 'logo', '', 'w-full h-full object-cover', true);
+      document.getElementById('hero-spread-container').innerHTML = renderSmartImageHTML('images/hero-spread.png', 'The OG Dessert Co Signature Spread', 'hero', '', 'w-full h-full object-cover', true);
 
       const footerWa = document.getElementById('footer-whatsapp-link');
       if (footerWa && CONFIG.whatsappNumber) {
@@ -1863,8 +1947,9 @@
     // 8. PHOTO LIGHTBOX MODAL & 1-TAP SHARE
     // ---------------------------------------------------------
     function shareDessertItem(item) {
+      const baseUrl = window.location.href.split('#')[0];
       const shareText = `Look at this ${item.name} (₹${item.price}) from The OG Dessert Co, Pimple Saudagar! 🍰✨`;
-      const shareUrl = `${CONFIG.siteUrl}#menu`;
+      const shareUrl = `${baseUrl}#menu`;
       trackEvent('share_dessert', { item_name: item.name });
 
       if (navigator.share) {
@@ -2112,7 +2197,6 @@
         return;
       }
 
-      // Free Delivery Nudge Progress Bar
       if (progressWrap) {
         progressWrap.classList.remove('hidden');
         const remaining = Math.max(0, CONFIG.freeDeliveryThreshold - subtotal);
@@ -2126,7 +2210,6 @@
         }
       }
 
-      // Coupon UI State
       const couponInputRow = document.getElementById('coupon-input-row');
       const couponChips = document.getElementById('coupon-quick-chips');
       const couponAppliedBox = document.getElementById('coupon-applied-box');
@@ -2454,6 +2537,7 @@
     });
 
     document.addEventListener('DOMContentLoaded', () => {
+      registerServiceWorker();
       initAnalytics();
       syncTabFavicon();
       updateLiveKitchenStatus();
@@ -2464,6 +2548,8 @@
       renderCategoryPills();
       renderMenu();
       renderCart();
+
+      setTimeout(hideAppSplash, 850);
 
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
