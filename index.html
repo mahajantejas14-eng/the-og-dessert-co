@@ -774,14 +774,10 @@
 
     <!-- Drawer Footer -->
     <div id="cart-footer" class="border-t border-deep-sage/10 bg-cream/85 p-4 sm:p-5 space-y-3.5 hidden">
-      <!-- Quick 1-Tap Upsells -->
-      <div class="space-y-1.5">
+      <!-- Quick 1-Tap Upsells (Dynamic live prices & stock aware) -->
+      <div id="cart-upsells-section" class="space-y-1.5">
         <p class="text-[11px] font-bold uppercase tracking-wider text-sage">Pair With Warm Dips</p>
-        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5">
-          <button onclick="addToCart('addon-choco-dip')" class="shrink-0 px-3 py-1.5 rounded-full bg-ivory border border-gold/40 text-xs font-medium text-deep-sage hover:border-gold">+ Choco Dip ₹39</button>
-          <button onclick="addToCart('addon-nutella-dip')" class="shrink-0 px-3 py-1.5 rounded-full bg-ivory border border-gold/40 text-xs font-medium text-deep-sage hover:border-gold">+ Nutella Dip ₹59</button>
-          <button onclick="addToCart('addon-crumble')" class="shrink-0 px-3 py-1.5 rounded-full bg-ivory border border-gold/40 text-xs font-medium text-deep-sage hover:border-gold">+ Crumble ₹39</button>
-        </div>
+        <div id="cart-upsells-list" class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
       </div>
 
       <!-- Dynamic Launch Promo / Coupon Engine -->
@@ -799,10 +795,8 @@
           </button>
         </div>
 
-        <!-- 1-Tap Available Coupon Chips (Dynamically populated) -->
         <div id="coupon-quick-chips" class="flex flex-wrap items-center gap-1.5"></div>
 
-        <!-- Applied Coupon Pill -->
         <div id="coupon-applied-box" class="hidden items-center justify-between px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-xs">
           <div class="flex items-center gap-2 min-w-0">
             <span class="text-emerald-700 font-bold">✓</span>
@@ -846,10 +840,10 @@
   </aside>
 
   <!-- =========================================================
-       CLEAN ADMIN LOGIN & LIVE DISCOUNT MANAGER MODAL
+       CLEAN ADMIN LOGIN & LIVE STORE MANAGER MODAL
   ========================================================== -->
   <div id="admin-modal" onclick="closeAdminModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-dark/70 backdrop-blur-sm">
-    <div onclick="event.stopPropagation()" class="bg-ivory rounded-3xl max-w-xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-gold/40 overflow-hidden">
+    <div onclick="event.stopPropagation()" class="bg-ivory rounded-3xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-gold/40 overflow-hidden">
       <!-- Modal Header -->
       <div class="px-6 py-4 bg-forest-dark text-ivory flex items-center justify-between">
         <div>
@@ -896,43 +890,69 @@
         </button>
       </div>
 
-      <!-- VIEW 2: ADMIN DISCOUNT DASHBOARD (ONLY VISIBLE AFTER VERIFIED LOGIN) -->
+      <!-- VIEW 2: ADMIN DASHBOARD (DISCOUNTS + MENU PRICES & STOCK) -->
       <div id="admin-dashboard-view" class="hidden flex-1 flex-col min-h-0">
+        <!-- Admin Sub-Tab Bar -->
+        <div class="px-5 sm:px-6 pt-3.5 pb-3 bg-cream/90 border-b border-deep-sage/10 flex items-center gap-2">
+          <button id="admin-tab-btn-discounts" onclick="switchAdminTab('discounts')" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold transition-all bg-deep-sage text-ivory shadow-soft">
+            Discounts &amp; Delivery
+          </button>
+          <button id="admin-tab-btn-menu" onclick="switchAdminTab('menu')" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold transition-all bg-ivory border border-deep-sage/15 text-deep-sage hover:border-gold">
+            Menu Prices &amp; Stock
+          </button>
+        </div>
+
+        <!-- Scrollable Tab Body -->
         <div class="p-5 sm:p-6 overflow-y-auto space-y-5 flex-1">
-          <!-- Master Toggle + Free Delivery Threshold -->
-          <div class="p-4 rounded-2xl bg-cream border border-gold/35 space-y-3.5">
-            <div class="flex items-center justify-between gap-4">
-              <div>
-                <h4 class="font-serif text-base font-semibold text-forest-dark">All Promo Discounts</h4>
-                <p class="text-[11px] text-deep-sage/75">Turn OFF to hide all promo codes &amp; banners instantly</p>
+          <!-- TAB A: DISCOUNTS & DELIVERY -->
+          <div id="admin-panel-discounts" class="space-y-5">
+            <div class="p-4 rounded-2xl bg-cream border border-gold/35 space-y-3.5">
+              <div class="flex items-center justify-between gap-4">
+                <div>
+                  <h4 class="font-serif text-base font-semibold text-forest-dark">All Promo Discounts</h4>
+                  <p class="text-[11px] text-deep-sage/75">Turn OFF to hide all promo codes &amp; banners instantly</p>
+                </div>
+                <label class="og-switch" aria-label="Toggle all discounts">
+                  <input id="admin-master-toggle" type="checkbox" onchange="updateAdminDraftMaster()" />
+                  <span class="og-slider"></span>
+                </label>
               </div>
-              <label class="og-switch" aria-label="Toggle all discounts">
-                <input id="admin-master-toggle" type="checkbox" onchange="updateAdminDraftMaster()" />
-                <span class="og-slider"></span>
-              </label>
+
+              <div class="pt-3 border-t border-deep-sage/10 flex items-center justify-between gap-4">
+                <div>
+                  <label for="admin-free-delivery" class="block text-xs font-semibold text-forest-dark">Free Delivery Above (₹)</label>
+                  <p class="text-[10px] text-sage">Set 0 to hide the free delivery progress bar</p>
+                </div>
+                <input id="admin-free-delivery" type="number" min="0" step="10" oninput="updateAdminDraftFreeDelivery(this.value)" class="w-24 px-3 py-1.5 rounded-xl bg-ivory border border-deep-sage/20 text-xs font-bold text-forest-dark text-right focus:outline-none focus:border-gold" />
+              </div>
             </div>
 
-            <div class="pt-3 border-t border-deep-sage/10 flex items-center justify-between gap-4">
-              <div>
-                <label for="admin-free-delivery" class="block text-xs font-semibold text-forest-dark">Free Delivery Above (₹)</label>
-                <p class="text-[10px] text-sage">Set 0 to hide the free delivery progress bar</p>
-              </div>
-              <input id="admin-free-delivery" type="number" min="0" step="10" oninput="updateAdminDraftFreeDelivery(this.value)" class="w-24 px-3 py-1.5 rounded-xl bg-ivory border border-deep-sage/20 text-xs font-bold text-forest-dark text-right focus:outline-none focus:border-gold" />
+            <div class="flex items-center justify-between">
+              <h4 class="font-serif text-lg font-semibold text-forest-dark">Discount Codes</h4>
+              <button onclick="addAdminDraftCoupon()" class="px-3.5 py-1.5 rounded-full bg-gold-light border border-gold text-espresso text-xs font-bold hover:bg-gold hover:text-ivory transition-colors">
+                + Add Discount
+              </button>
             </div>
+
+            <div id="admin-coupons-list" class="space-y-3"></div>
           </div>
 
-          <!-- Coupons List Header -->
-          <div class="flex items-center justify-between">
-            <h4 class="font-serif text-lg font-semibold text-forest-dark">Discount Codes</h4>
-            <button onclick="addAdminDraftCoupon()" class="px-3.5 py-1.5 rounded-full bg-gold-light border border-gold text-espresso text-xs font-bold hover:bg-gold hover:text-ivory transition-colors">
-              + Add Discount
-            </button>
+          <!-- TAB B: MENU PRICES & OUT OF STOCK -->
+          <div id="admin-panel-menu" class="hidden space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div class="relative flex-1">
+                <svg class="w-4 h-4 text-sage absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+                <input id="admin-menu-search" type="text" placeholder="Search dessert to edit price or stock..." oninput="renderAdminMenuEditor()" class="w-full pl-10 pr-3.5 py-2 rounded-xl bg-cream border border-deep-sage/15 text-xs text-forest-dark placeholder:text-deep-sage/45 focus:outline-none focus:border-gold" />
+              </div>
+              <span id="admin-stock-summary" class="shrink-0 text-[11px] font-semibold px-3 py-1.5 rounded-full bg-cream border border-gold/30 text-forest-dark text-center">
+                17 items • All In Stock
+              </span>
+            </div>
+
+            <div id="admin-menu-list" class="space-y-5"></div>
           </div>
 
-          <!-- Editable Coupon Cards -->
-          <div id="admin-coupons-list" class="space-y-3"></div>
-
-          <!-- Publish Status Banner -->
+          <!-- Publish Status Banner (Shared across both tabs) -->
           <div id="admin-save-status" class="hidden rounded-2xl px-4 py-3 text-xs font-medium"></div>
         </div>
 
@@ -973,7 +993,7 @@
         <p id="lightbox-desc" class="text-xs sm:text-sm text-deep-sage/80 leading-relaxed"></p>
         <div id="lightbox-allergens" class="flex flex-wrap gap-1.5 pt-1"></div>
         <div class="pt-3 flex items-center gap-2.5">
-          <button id="lightbox-add-btn" class="flex-1 py-3.5 rounded-full bg-deep-sage text-ivory text-sm font-semibold hover:bg-forest-dark transition-all shadow-soft">
+          <button id="lightbox-add-btn" class="flex-1 py-3.5 rounded-full bg-deep-sage text-ivory text-sm font-semibold hover:bg-forest-dark disabled:opacity-45 disabled:cursor-not-allowed transition-all shadow-soft">
             Add to Bag
           </button>
           <button id="lightbox-share-btn" aria-label="Share this dessert" title="Share this dessert" class="px-4 py-3.5 rounded-full bg-cream border border-gold/55 text-forest-dark hover:bg-gold-light/70 transition-all inline-flex items-center gap-1.5 text-xs font-semibold">
@@ -992,7 +1012,7 @@
     <div onclick="event.stopPropagation()" class="bg-ivory rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-gold/30 overflow-hidden">
       <div class="px-6 py-5 bg-cream border-b border-deep-sage/10 flex items-center justify-between">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-widest text-gold">Serves 2 • Base ₹519</span>
+          <span id="customizer-base-label" class="text-[11px] font-bold uppercase tracking-widest text-gold">Serves 2 • Base ₹519</span>
           <h3 class="font-serif text-2xl font-semibold text-forest-dark">Customize Date Night Box</h3>
         </div>
         <button onclick="closeCustomizer()" class="p-2 rounded-full hover:bg-deep-sage/10 text-deep-sage">
@@ -1135,14 +1155,67 @@
       adminCredsStorageKey: 'og_dessert_co_admin_v1'
     };
 
-    // Fallback default offers (automatically overridden by live offers.json on page load)
+    const CATEGORIES = [
+      'All',
+      'Signature Tiramisu Tubs',
+      'Gooey Fudge Brownies',
+      'Chilled Tres Leches Tubs',
+      'Combos & Dessert Boxes',
+      'Add-Ons'
+    ];
+
+    const MENU_ITEMS = [
+      { id: 'tiramisu-classic', category: 'Signature Tiramisu Tubs', name: 'The OG Classic Tiramisu', price: 249, weight: '200g (250 ml Tub)', image: 'images/classic-tiramisu.png', allergens: ['Dairy', 'Gluten'], badge: 'Bestseller', bestseller: true, outOfStock: false, desc: 'Chilled espresso-soaked sponge layered with silky mascarpone cream, Dutch cocoa dust, and dark chocolate curls.' },
+      { id: 'tiramisu-hazelnut', category: 'Signature Tiramisu Tubs', name: 'Hazelnut Mocha Tiramisu', price: 279, weight: '200g (250 ml Tub)', image: 'images/hazelnut-mocha-tiramisu.png', allergens: ['Dairy', 'Gluten', 'Nuts'], badge: null, bestseller: false, outOfStock: false, desc: 'Signature espresso tiramisu elevated with mocha mascarpone, roasted hazelnut praline, and dark chocolate shavings.' },
+      { id: 'tiramisu-biscoff', category: 'Signature Tiramisu Tubs', name: 'Lotus Biscoff Tiramisu', price: 299, weight: '200g (250 ml Tub)', image: 'images/lotus-biscoff-tiramisu.png', allergens: ['Dairy', 'Gluten', 'Soy'], badge: 'Trending', bestseller: true, outOfStock: false, desc: 'Creamy chilled mascarpone layers swirled with caramelised Lotus Biscoff spread, spiced crumble, and crisp biscuit garnish.' },
+
+      { id: 'brownie-dark', category: 'Gooey Fudge Brownies', name: 'The OG Dark Chocolate Brownie', price: 149, weight: '95g (1 Piece)', image: 'images/og-dark-brownie.png', allergens: ['Dairy', 'Gluten', 'Soy'], badge: 'Bestseller', bestseller: true, outOfStock: false, desc: 'Dense, fudgy Belgian dark chocolate brownie with a crackly top and gooey center. Microwave 15 sec for best melt.' },
+      { id: 'brownie-walnut', category: 'Gooey Fudge Brownies', name: 'Roasted Walnut Fudge Brownie', price: 169, weight: '100g (1 Piece)', image: 'images/walnut-brownie.png', allergens: ['Dairy', 'Gluten', 'Nuts'], badge: null, bestseller: false, outOfStock: false, desc: 'Rich Belgian dark chocolate fudge brownie loaded with crunchy toasted California walnuts.' },
+      { id: 'brownie-nutella', category: 'Gooey Fudge Brownies', name: 'Loaded Nutella Brownie', price: 189, weight: '110g (1 Piece)', image: 'images/nutella-brownie.png', allergens: ['Dairy', 'Gluten', 'Nuts'], badge: 'Bestseller', bestseller: true, outOfStock: false, desc: 'Signature gooey dark chocolate brownie lavishly topped with warm velvety Nutella drizzle and chopped roasted hazelnuts.' },
+      { id: 'brownie-biscoff', category: 'Gooey Fudge Brownies', name: 'Lotus Biscoff Overload Brownie', price: 199, weight: '115g (1 Piece)', image: 'images/biscoff-brownie.png', allergens: ['Dairy', 'Gluten', 'Soy'], badge: null, bestseller: false, outOfStock: false, desc: 'Fudgy chocolate brownie drenched in melted caramelised Biscoff glaze, spiced crumble, and a whole Biscoff biscuit.' },
+
+      { id: 'tres-classic', category: 'Chilled Tres Leches Tubs', name: 'The OG Classic Tres Leches', price: 229, weight: '200g (250 ml Tub)', image: 'images/classic-tres-leches.png', allergens: ['Dairy', 'Gluten'], badge: null, bestseller: false, outOfStock: false, desc: 'Ultra-soft vanilla sponge soaked in our chilled signature three-milk blend, whipped cream, and cinnamon dust.' },
+      { id: 'tres-rose', category: 'Chilled Tres Leches Tubs', name: 'Rose & Pistachio Tres Leches', price: 259, weight: '200g (250 ml Tub)', image: 'images/rose-pistachio-tres-leches.png', allergens: ['Dairy', 'Gluten', 'Nuts'], badge: null, bestseller: false, outOfStock: false, desc: 'Fragrant chilled rose milk cake topped with whipped cream swirls, roasted green pistachios, and dried rose petals.' },
+      { id: 'tres-choco', category: 'Chilled Tres Leches Tubs', name: 'Belgian Chocolate Tres Leches', price: 259, weight: '200g (250 ml Tub)', image: 'images/belgian-chocolate-tres-leches.png', allergens: ['Dairy', 'Gluten', 'Soy'], badge: null, bestseller: false, outOfStock: false, desc: 'Soft cocoa sponge drenched in chilled chocolate-infused three-milk soak, chocolate whipped cream, ganache drizzle, and curls.' },
+      { id: 'tres-rasmalai', category: 'Chilled Tres Leches Tubs', name: 'Rasmalai Tres Leches', price: 269, weight: '200g (250 ml Tub)', image: 'images/rasmalai-tres-leches.png', allergens: ['Dairy', 'Gluten', 'Nuts'], badge: 'Pune Favourite', bestseller: true, outOfStock: false, desc: 'Saffron and cardamom milk-soaked sponge topped with creamy malai frosting, kesar strands, and slivered nuts.' },
+
+      { id: 'combo-trio', category: 'Combos & Dessert Boxes', name: 'The OG Tasting Trio', price: 579, weight: '495g (Serves 2–3)', image: 'images/tasting-trio.png', allergens: ['Dairy', 'Gluten', 'Soy'], badge: 'Best Value', bestseller: true, outOfStock: false, desc: '1 Classic Tiramisu Tub + 1 Classic Tres Leches Tub + 1 OG Dark Chocolate Brownie.' },
+      { id: 'combo-datenight', category: 'Combos & Dessert Boxes', name: 'Date Night Box', price: 519, weight: '420g (Serves 2)', image: 'images/date-night-box.png', allergens: ['Dairy', 'Gluten', 'Nuts'], badge: 'Customizable', bestseller: true, customizable: true, outOfStock: false, desc: 'Choose any 1 Chilled Tub (Tiramisu or Tres Leches) paired with any 2 Gooey Fudge Brownies.' },
+      { id: 'combo-brownie4', category: 'Combos & Dessert Boxes', name: 'Assorted Brownie Box of 4', price: 649, weight: '420g (4 Pieces)', image: 'images/brownie-box-4.png', allergens: ['Dairy', 'Gluten', 'Nuts'], badge: 'Gift Ready', bestseller: false, outOfStock: false, desc: '1 OG Dark Chocolate, 1 Roasted Walnut, 1 Loaded Nutella, and 1 Lotus Biscoff Overload Brownie in a cream gift box.' },
+
+      { id: 'addon-choco-dip', category: 'Add-Ons', name: 'Warm Belgian Chocolate Dip', price: 39, weight: '30 ml', image: 'images/belgian-chocolate-dip.png', allergens: ['Dairy', 'Soy'], badge: null, bestseller: false, outOfStock: false, desc: 'Rich, glossy melted Belgian dark chocolate ganache dip — pairs perfectly with warm brownies.' },
+      { id: 'addon-nutella-dip', category: 'Add-Ons', name: 'Warm Nutella Dip', price: 59, weight: '30 ml', image: 'images/nutella-dip.png', allergens: ['Dairy', 'Nuts', 'Soy'], badge: null, bestseller: false, outOfStock: false, desc: 'Velvety warm hazelnut-chocolate Nutella dip served in a spill-proof mini tub.' },
+      { id: 'addon-crumble', category: 'Add-Ons', name: 'Roasted Pistachio & Biscoff Crumble', price: 39, weight: '30g', image: 'images/pistachio-biscoff-crumble.png', allergens: ['Gluten', 'Nuts', 'Soy'], badge: null, bestseller: false, outOfStock: false, desc: 'Crunchy roasted green pistachios paired with caramelised spiced Biscoff biscuit crumble.' }
+    ];
+
+    const BASE_MENU_PRICES = Object.fromEntries(MENU_ITEMS.map(m => [m.id, m.price]));
+
+    const TUB_OPTIONS = [
+      { id: 'classic-tiramisu', menuId: 'tiramisu-classic', name: 'Classic Tiramisu', extra: 0 },
+      { id: 'hazelnut-mocha', menuId: 'tiramisu-hazelnut', name: 'Hazelnut Mocha Tiramisu', extra: 30 },
+      { id: 'lotus-biscoff-tira', menuId: 'tiramisu-biscoff', name: 'Lotus Biscoff Tiramisu', extra: 50 },
+      { id: 'classic-tres', menuId: 'tres-classic', name: 'Classic Tres Leches', extra: 0 },
+      { id: 'rose-pistachio', menuId: 'tres-rose', name: 'Rose & Pistachio Tres Leches', extra: 20 },
+      { id: 'belgian-choco-tres', menuId: 'tres-choco', name: 'Belgian Chocolate Tres Leches', extra: 20 },
+      { id: 'rasmalai-tres', menuId: 'tres-rasmalai', name: 'Rasmalai Tres Leches', extra: 30 }
+    ];
+
+    const BROWNIE_OPTIONS = [
+      { id: 'og-dark', menuId: 'brownie-dark', name: 'OG Dark Chocolate', extra: 0 },
+      { id: 'walnut', menuId: 'brownie-walnut', name: 'Roasted Walnut Fudge', extra: 15 },
+      { id: 'nutella', menuId: 'brownie-nutella', name: 'Loaded Nutella', extra: 30 },
+      { id: 'biscoff', menuId: 'brownie-biscoff', name: 'Biscoff Overload', extra: 40 }
+    ];
+
+    // Fallback default store config (overridden live by offers.json on page load)
     const DEFAULT_OFFERS = {
       offersEnabled: true,
       freeDeliveryThreshold: 499,
       coupons: [
         { code: 'OG10', enabled: true, type: 'percent', value: 10, maxDiscount: 150, minOrder: 0 },
         { code: 'FIRST50', enabled: true, type: 'flat', value: 50, maxDiscount: 0, minOrder: 399 }
-      ]
+      ],
+      menuOverrides: {}
     };
 
     let OFFERS_STATE = JSON.parse(JSON.stringify(DEFAULT_OFFERS));
@@ -1172,7 +1245,7 @@
     ];
 
     // ---------------------------------------------------------
-    // 0. LIVE OFFERS.JSON LOADER & HELPERS
+    // 0. LIVE OFFERS & MENU OVERRIDES LOADER
     // ---------------------------------------------------------
     function sanitizeCouponCode(raw) {
       return String(raw || '').toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 18);
@@ -1199,11 +1272,63 @@
             }))
             .filter(c => c.code.length > 0)
         : [];
+
+      const menuOverrides = {};
+      if (data.menuOverrides && typeof data.menuOverrides === 'object') {
+        MENU_ITEMS.forEach(item => {
+          const ov = data.menuOverrides[item.id];
+          if (!ov || typeof ov !== 'object') return;
+          const basePrice = BASE_MENU_PRICES[item.id];
+          const price = Math.max(1, Math.round(Number(ov.price) || basePrice));
+          const outOfStock = Boolean(ov.outOfStock);
+          if (price !== basePrice || outOfStock) {
+            menuOverrides[item.id] = { price, outOfStock };
+          }
+        });
+      }
+
       return {
         offersEnabled: data.offersEnabled !== false,
         freeDeliveryThreshold: Math.max(0, Number(data.freeDeliveryThreshold) || 0),
-        coupons
+        coupons,
+        menuOverrides
       };
+    }
+
+    function applyMenuOverrides() {
+      const overrides = OFFERS_STATE.menuOverrides || {};
+      MENU_ITEMS.forEach(item => {
+        const ov = overrides[item.id];
+        item.price = (ov && typeof ov.price === 'number' && ov.price > 0) ? ov.price : BASE_MENU_PRICES[item.id];
+        item.outOfStock = Boolean(ov && ov.outOfStock);
+      });
+
+      // Keep existing saved cart synced with live prices & remove items marked Out of Stock
+      let cartChanged = false;
+      cart = cart.filter(c => {
+        const item = MENU_ITEMS.find(m => m.id === c.id);
+        if (!item) return true;
+        if (item.outOfStock) {
+          cartChanged = true;
+          return false;
+        }
+        if (!c.cartId.startsWith('datenight-') && c.price !== item.price) {
+          c.price = item.price;
+          cartChanged = true;
+        }
+        return true;
+      });
+      if (cartChanged) saveCartToStorage();
+    }
+
+    function isMenuItemOutOfStock(menuId) {
+      const item = MENU_ITEMS.find(m => m.id === menuId);
+      return Boolean(item && item.outOfStock);
+    }
+
+    function getDateNightBasePrice() {
+      const item = MENU_ITEMS.find(m => m.id === 'combo-datenight');
+      return item ? item.price : 519;
     }
 
     function getEnabledCoupons() {
@@ -1224,11 +1349,14 @@
         OFFERS_STATE = normalizeOffersPayload(data);
       } catch (e) {}
 
+      applyMenuOverrides();
+
       if (appliedCouponCode && !getActiveCouponByCode(appliedCouponCode)) {
         appliedCouponCode = '';
         saveCouponToStorage();
       }
       renderOffersUI();
+      renderMenu();
       renderCart();
     }
 
@@ -1264,10 +1392,11 @@
     }
 
     // ---------------------------------------------------------
-    // 1. SILENT BACKGROUND REPO DETECTION & ADMIN AUTH ENGINE
+    // 1. SILENT BACKGROUND REPO DETECTION & ADMIN STORE MANAGER
     // ---------------------------------------------------------
     let adminSession = null;
     let adminDraftOffers = null;
+    let activeAdminTab = 'discounts';
 
     function detectGitHubRepoFromUrl() {
       const host = window.location.hostname || '';
@@ -1336,8 +1465,10 @@
 
     function showAdminDashboard() {
       adminDraftOffers = JSON.parse(JSON.stringify(OFFERS_STATE));
+      if (!adminDraftOffers.menuOverrides) adminDraftOffers.menuOverrides = {};
+
       document.getElementById('admin-modal-subtitle').textContent = 'Owner Control Panel';
-      document.getElementById('admin-modal-title').textContent = 'Admin — Live Discounts';
+      document.getElementById('admin-modal-title').textContent = 'Admin — Store Manager';
       document.getElementById('admin-login-view').classList.add('hidden');
       document.getElementById('admin-dashboard-view').classList.remove('hidden');
       document.getElementById('admin-dashboard-view').classList.add('flex');
@@ -1346,7 +1477,30 @@
       const navLabel = document.getElementById('nav-admin-label');
       if (navLabel) navLabel.textContent = 'Admin ●';
 
+      switchAdminTab(activeAdminTab);
       renderAdminDashboard();
+    }
+
+    function switchAdminTab(tab) {
+      activeAdminTab = tab === 'menu' ? 'menu' : 'discounts';
+      const discBtn = document.getElementById('admin-tab-btn-discounts');
+      const menuBtn = document.getElementById('admin-tab-btn-menu');
+      const discPanel = document.getElementById('admin-panel-discounts');
+      const menuPanel = document.getElementById('admin-panel-menu');
+
+      const isMenu = activeAdminTab === 'menu';
+      discPanel.classList.toggle('hidden', isMenu);
+      menuPanel.classList.toggle('hidden', !isMenu);
+
+      discBtn.className = !isMenu
+        ? 'flex-1 py-2 px-3 rounded-xl text-xs font-bold transition-all bg-deep-sage text-ivory shadow-soft'
+        : 'flex-1 py-2 px-3 rounded-xl text-xs font-bold transition-all bg-ivory border border-deep-sage/15 text-deep-sage hover:border-gold';
+
+      menuBtn.className = isMenu
+        ? 'flex-1 py-2 px-3 rounded-xl text-xs font-bold transition-all bg-deep-sage text-ivory shadow-soft'
+        : 'flex-1 py-2 px-3 rounded-xl text-xs font-bold transition-all bg-ivory border border-deep-sage/15 text-deep-sage hover:border-gold';
+
+      if (isMenu) renderAdminMenuEditor();
     }
 
     async function handleAdminLogin() {
@@ -1403,7 +1557,9 @@
           if (fileJson.content) {
             const decoded = decodeURIComponent(escape(atob(fileJson.content.replace(/\n/g, ''))));
             OFFERS_STATE = normalizeOffersPayload(JSON.parse(decoded));
+            applyMenuOverrides();
             renderOffersUI();
+            renderMenu();
             renderCart();
           }
         }
@@ -1447,59 +1603,169 @@
             No discount codes yet. Click <strong>+ Add Discount</strong> above to create one.
           </div>
         `;
-        return;
+      } else {
+        listEl.innerHTML = adminDraftOffers.coupons.map((c, idx) => `
+          <div class="p-4 rounded-2xl bg-cream/75 border ${c.enabled ? 'border-gold/50' : 'border-deep-sage/15 opacity-75'} space-y-3">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 flex-1 min-w-0">
+                <input
+                  type="text"
+                  value="${c.code}"
+                  placeholder="CODE"
+                  oninput="updateAdminDraftCoupon(${idx}, 'code', this.value)"
+                  class="w-32 px-3 py-1.5 rounded-xl bg-ivory border border-deep-sage/20 text-xs font-mono font-bold uppercase tracking-wider text-forest-dark focus:outline-none focus:border-gold"
+                />
+                <span class="text-[11px] font-semibold ${c.enabled ? 'text-emerald-700' : 'text-sage'}">
+                  ${c.enabled ? 'ON (Live)' : 'OFF'}
+                </span>
+              </div>
+
+              <div class="flex items-center gap-2.5">
+                <label class="og-switch" aria-label="Toggle ${c.code}">
+                  <input type="checkbox" ${c.enabled ? 'checked' : ''} onchange="updateAdminDraftCoupon(${idx}, 'enabled', this.checked)" />
+                  <span class="og-slider"></span>
+                </label>
+                <button onclick="deleteAdminDraftCoupon(${idx})" title="Delete coupon" class="p-1.5 rounded-lg text-red-700/75 hover:bg-red-50 hover:text-red-700 transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div>
+                <label class="block text-[10px] font-semibold text-sage mb-1">Type</label>
+                <select onchange="updateAdminDraftCoupon(${idx}, 'type', this.value)" class="w-full px-2.5 py-1.5 rounded-xl bg-ivory border border-deep-sage/15 text-xs text-forest-dark focus:outline-none focus:border-gold">
+                  <option value="percent" ${c.type === 'percent' ? 'selected' : ''}>% Off</option>
+                  <option value="flat" ${c.type === 'flat' ? 'selected' : ''}>Flat ₹ Off</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-sage mb-1">${c.type === 'percent' ? 'Discount %' : 'Discount ₹'}</label>
+                <input type="number" min="1" value="${c.value}" oninput="updateAdminDraftCoupon(${idx}, 'value', this.value)" class="w-full px-2.5 py-1.5 rounded-xl bg-ivory border border-deep-sage/15 text-xs font-semibold text-forest-dark focus:outline-none focus:border-gold" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-sage mb-1">Min Order (₹)</label>
+                <input type="number" min="0" value="${c.minOrder}" oninput="updateAdminDraftCoupon(${idx}, 'minOrder', this.value)" class="w-full px-2.5 py-1.5 rounded-xl bg-ivory border border-deep-sage/15 text-xs font-semibold text-forest-dark focus:outline-none focus:border-gold" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-sage mb-1">Max Cap (₹)</label>
+                <input type="number" min="0" value="${c.maxDiscount}" ${c.type === 'flat' ? 'disabled' : ''} oninput="updateAdminDraftCoupon(${idx}, 'maxDiscount', this.value)" class="w-full px-2.5 py-1.5 rounded-xl bg-ivory border border-deep-sage/15 text-xs font-semibold text-forest-dark disabled:opacity-40 focus:outline-none focus:border-gold" />
+              </div>
+            </div>
+          </div>
+        `).join('');
       }
 
-      listEl.innerHTML = adminDraftOffers.coupons.map((c, idx) => `
-        <div class="p-4 rounded-2xl bg-cream/75 border ${c.enabled ? 'border-gold/50' : 'border-deep-sage/15 opacity-75'} space-y-3">
-          <div class="flex items-center justify-between gap-3">
-            <div class="flex items-center gap-2.5 flex-1 min-w-0">
-              <input
-                type="text"
-                value="${c.code}"
-                placeholder="CODE"
-                oninput="updateAdminDraftCoupon(${idx}, 'code', this.value)"
-                class="w-32 px-3 py-1.5 rounded-xl bg-ivory border border-deep-sage/20 text-xs font-mono font-bold uppercase tracking-wider text-forest-dark focus:outline-none focus:border-gold"
-              />
-              <span class="text-[11px] font-semibold ${c.enabled ? 'text-emerald-700' : 'text-sage'}">
-                ${c.enabled ? 'ON (Live)' : 'OFF'}
-              </span>
-            </div>
+      renderAdminMenuEditor();
+    }
 
-            <div class="flex items-center gap-2.5">
-              <label class="og-switch" aria-label="Toggle ${c.code}">
-                <input type="checkbox" ${c.enabled ? 'checked' : ''} onchange="updateAdminDraftCoupon(${idx}, 'enabled', this.checked)" />
-                <span class="og-slider"></span>
-              </label>
-              <button onclick="deleteAdminDraftCoupon(${idx})" title="Delete coupon" class="p-1.5 rounded-lg text-red-700/75 hover:bg-red-50 hover:text-red-700 transition-colors">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/></svg>
-              </button>
+    function getAdminDraftItemState(itemId) {
+      const ov = (adminDraftOffers && adminDraftOffers.menuOverrides && adminDraftOffers.menuOverrides[itemId]) || null;
+      return {
+        price: ov && typeof ov.price === 'number' ? ov.price : BASE_MENU_PRICES[itemId],
+        outOfStock: Boolean(ov && ov.outOfStock)
+      };
+    }
+
+    function updateAdminDraftMenuItem(itemId, field, value) {
+      if (!adminDraftOffers) return;
+      if (!adminDraftOffers.menuOverrides) adminDraftOffers.menuOverrides = {};
+      const current = getAdminDraftItemState(itemId);
+      const next = {
+        price: field === 'price' ? Math.max(1, parseInt(value, 10) || BASE_MENU_PRICES[itemId]) : current.price,
+        outOfStock: field === 'outOfStock' ? Boolean(value) : current.outOfStock
+      };
+
+      if (next.price === BASE_MENU_PRICES[itemId] && !next.outOfStock) {
+        delete adminDraftOffers.menuOverrides[itemId];
+      } else {
+        adminDraftOffers.menuOverrides[itemId] = next;
+      }
+
+      if (field === 'outOfStock') {
+        renderAdminMenuEditor();
+      } else {
+        updateAdminStockSummary();
+      }
+    }
+
+    function updateAdminStockSummary() {
+      const summaryEl = document.getElementById('admin-stock-summary');
+      if (!summaryEl || !adminDraftOffers) return;
+      const oosCount = MENU_ITEMS.filter(m => getAdminDraftItemState(m.id).outOfStock).length;
+      summaryEl.textContent = oosCount === 0
+        ? `${MENU_ITEMS.length} items • All In Stock`
+        : `${MENU_ITEMS.length} items • ${oosCount} Out of Stock`;
+    }
+
+    function renderAdminMenuEditor() {
+      const listEl = document.getElementById('admin-menu-list');
+      if (!listEl || !adminDraftOffers) return;
+
+      updateAdminStockSummary();
+      const q = (document.getElementById('admin-menu-search')?.value || '').trim().toLowerCase();
+      const realCats = CATEGORIES.filter(c => c !== 'All');
+
+      const sectionsHTML = realCats.map(cat => {
+        const items = MENU_ITEMS.filter(m =>
+          m.category === cat &&
+          (!q || m.name.toLowerCase().includes(q) || m.category.toLowerCase().includes(q))
+        );
+        if (!items.length) return '';
+
+        return `
+          <div class="space-y-2">
+            <h5 class="text-[11px] font-bold uppercase tracking-wider text-gold border-b border-deep-sage/10 pb-1">${cat}</h5>
+            <div class="space-y-2">
+              ${items.map(item => {
+                const st = getAdminDraftItemState(item.id);
+                const inStock = !st.outOfStock;
+                return `
+                  <div class="p-3 rounded-2xl bg-cream/75 border ${inStock ? 'border-deep-sage/12' : 'border-red-200 bg-red-50/40'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="min-w-0 flex-1">
+                      <div class="flex items-center gap-2">
+                        <p class="font-serif text-sm font-semibold text-forest-dark truncate">${item.name}</p>
+                        <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full ${inStock ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-red-100 text-red-700 border border-red-200'}">
+                          ${inStock ? 'In Stock' : 'Out of Stock'}
+                        </span>
+                      </div>
+                      <p class="text-[10px] text-sage mt-0.5">${item.weight}</p>
+                    </div>
+
+                    <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+                      <div class="inline-flex items-center gap-1 bg-ivory border border-deep-sage/20 rounded-xl px-2.5 py-1">
+                        <span class="text-xs font-bold text-sage">₹</span>
+                        <input
+                          type="number"
+                          min="1"
+                          value="${st.price}"
+                          aria-label="Price for ${item.name}"
+                          oninput="updateAdminDraftMenuItem('${item.id}', 'price', this.value)"
+                          class="w-16 bg-transparent text-xs font-bold text-forest-dark focus:outline-none text-right"
+                        />
+                      </div>
+
+                      <div class="flex items-center gap-2">
+                        <span class="text-[10px] font-semibold text-deep-sage/75">${inStock ? 'Stock ON' : 'Stock OFF'}</span>
+                        <label class="og-switch" aria-label="Stock toggle for ${item.name}">
+                          <input type="checkbox" ${inStock ? 'checked' : ''} onchange="updateAdminDraftMenuItem('${item.id}', 'outOfStock', !this.checked)" />
+                          <span class="og-slider"></span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
             </div>
           </div>
+        `;
+      }).filter(Boolean).join('');
 
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <div>
-              <label class="block text-[10px] font-semibold text-sage mb-1">Type</label>
-              <select onchange="updateAdminDraftCoupon(${idx}, 'type', this.value)" class="w-full px-2.5 py-1.5 rounded-xl bg-ivory border border-deep-sage/15 text-xs text-forest-dark focus:outline-none focus:border-gold">
-                <option value="percent" ${c.type === 'percent' ? 'selected' : ''}>% Off</option>
-                <option value="flat" ${c.type === 'flat' ? 'selected' : ''}>Flat ₹ Off</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-[10px] font-semibold text-sage mb-1">${c.type === 'percent' ? 'Discount %' : 'Discount ₹'}</label>
-              <input type="number" min="1" value="${c.value}" oninput="updateAdminDraftCoupon(${idx}, 'value', this.value)" class="w-full px-2.5 py-1.5 rounded-xl bg-ivory border border-deep-sage/15 text-xs font-semibold text-forest-dark focus:outline-none focus:border-gold" />
-            </div>
-            <div>
-              <label class="block text-[10px] font-semibold text-sage mb-1">Min Order (₹)</label>
-              <input type="number" min="0" value="${c.minOrder}" oninput="updateAdminDraftCoupon(${idx}, 'minOrder', this.value)" class="w-full px-2.5 py-1.5 rounded-xl bg-ivory border border-deep-sage/15 text-xs font-semibold text-forest-dark focus:outline-none focus:border-gold" />
-            </div>
-            <div>
-              <label class="block text-[10px] font-semibold text-sage mb-1">Max Cap (₹)</label>
-              <input type="number" min="0" value="${c.maxDiscount}" ${c.type === 'flat' ? 'disabled' : ''} oninput="updateAdminDraftCoupon(${idx}, 'maxDiscount', this.value)" class="w-full px-2.5 py-1.5 rounded-xl bg-ivory border border-deep-sage/15 text-xs font-semibold text-forest-dark disabled:opacity-40 focus:outline-none focus:border-gold" />
-            </div>
-          </div>
+      listEl.innerHTML = sectionsHTML || `
+        <div class="p-6 rounded-2xl bg-cream/70 text-center text-xs text-deep-sage/70">
+          No dessert matched your search.
         </div>
-      `).join('');
+      `;
     }
 
     function updateAdminDraftMaster() {
@@ -1571,7 +1837,7 @@
         }
 
         const body = {
-          message: 'Update live discounts via Admin Panel',
+          message: 'Update live discounts, prices & stock via Admin Panel',
           content: utf8ToBase64(jsonContent),
           branch
         };
@@ -1593,18 +1859,21 @@
 
         OFFERS_STATE = cleanedPayload;
         adminDraftOffers = JSON.parse(JSON.stringify(cleanedPayload));
+        applyMenuOverrides();
+
         if (appliedCouponCode && !getActiveCouponByCode(appliedCouponCode)) {
           appliedCouponCode = '';
           saveCouponToStorage();
         }
         renderOffersUI();
+        renderMenu();
         renderCart();
         renderAdminDashboard();
 
         statusEl.className = 'rounded-2xl px-4 py-3 text-xs font-medium bg-emerald-50 border border-emerald-200 text-emerald-900';
-        statusEl.innerHTML = '✓ <strong>Saved &amp; published live!</strong> Updates will appear for all customers in ~30–60 seconds.';
+        statusEl.innerHTML = '✓ <strong>Saved &amp; published live!</strong> Discounts, prices &amp; stock status will update for all customers in ~30–60 seconds.';
         statusEl.classList.remove('hidden');
-        showToast('Discounts published live!');
+        showToast('Store changes published live!');
       } catch (err) {
         statusEl.className = 'rounded-2xl px-4 py-3 text-xs font-medium bg-red-50 border border-red-200 text-red-800';
         statusEl.textContent = err.message || 'Could not save changes. Please try again.';
@@ -1853,60 +2122,7 @@
     }
 
     // ---------------------------------------------------------
-    // 5. COMPLETE MENU DATA
-    // ---------------------------------------------------------
-    const CATEGORIES = [
-      'All',
-      'Signature Tiramisu Tubs',
-      'Gooey Fudge Brownies',
-      'Chilled Tres Leches Tubs',
-      'Combos & Dessert Boxes',
-      'Add-Ons'
-    ];
-
-    const MENU_ITEMS = [
-      { id: 'tiramisu-classic', category: 'Signature Tiramisu Tubs', name: 'The OG Classic Tiramisu', price: 249, weight: '200g (250 ml Tub)', image: 'images/classic-tiramisu.png', allergens: ['Dairy', 'Gluten'], badge: 'Bestseller', bestseller: true, desc: 'Chilled espresso-soaked sponge layered with silky mascarpone cream, Dutch cocoa dust, and dark chocolate curls.' },
-      { id: 'tiramisu-hazelnut', category: 'Signature Tiramisu Tubs', name: 'Hazelnut Mocha Tiramisu', price: 279, weight: '200g (250 ml Tub)', image: 'images/hazelnut-mocha-tiramisu.png', allergens: ['Dairy', 'Gluten', 'Nuts'], badge: null, bestseller: false, desc: 'Signature espresso tiramisu elevated with mocha mascarpone, roasted hazelnut praline, and dark chocolate shavings.' },
-      { id: 'tiramisu-biscoff', category: 'Signature Tiramisu Tubs', name: 'Lotus Biscoff Tiramisu', price: 299, weight: '200g (250 ml Tub)', image: 'images/lotus-biscoff-tiramisu.png', allergens: ['Dairy', 'Gluten', 'Soy'], badge: 'Trending', bestseller: true, desc: 'Creamy chilled mascarpone layers swirled with caramelised Lotus Biscoff spread, spiced crumble, and crisp biscuit garnish.' },
-
-      { id: 'brownie-dark', category: 'Gooey Fudge Brownies', name: 'The OG Dark Chocolate Brownie', price: 149, weight: '95g (1 Piece)', image: 'images/og-dark-brownie.png', allergens: ['Dairy', 'Gluten', 'Soy'], badge: 'Bestseller', bestseller: true, desc: 'Dense, fudgy Belgian dark chocolate brownie with a crackly top and gooey center. Microwave 15 sec for best melt.' },
-      { id: 'brownie-walnut', category: 'Gooey Fudge Brownies', name: 'Roasted Walnut Fudge Brownie', price: 169, weight: '100g (1 Piece)', image: 'images/walnut-brownie.png', allergens: ['Dairy', 'Gluten', 'Nuts'], badge: null, bestseller: false, desc: 'Rich Belgian dark chocolate fudge brownie loaded with crunchy toasted California walnuts.' },
-      { id: 'brownie-nutella', category: 'Gooey Fudge Brownies', name: 'Loaded Nutella Brownie', price: 189, weight: '110g (1 Piece)', image: 'images/nutella-brownie.png', allergens: ['Dairy', 'Gluten', 'Nuts'], badge: 'Bestseller', bestseller: true, desc: 'Signature gooey dark chocolate brownie lavishly topped with warm velvety Nutella drizzle and chopped roasted hazelnuts.' },
-      { id: 'brownie-biscoff', category: 'Gooey Fudge Brownies', name: 'Lotus Biscoff Overload Brownie', price: 199, weight: '115g (1 Piece)', image: 'images/biscoff-brownie.png', allergens: ['Dairy', 'Gluten', 'Soy'], badge: null, bestseller: false, desc: 'Fudgy chocolate brownie drenched in melted caramelised Biscoff glaze, spiced crumble, and a whole Biscoff biscuit.' },
-
-      { id: 'tres-classic', category: 'Chilled Tres Leches Tubs', name: 'The OG Classic Tres Leches', price: 229, weight: '200g (250 ml Tub)', image: 'images/classic-tres-leches.png', allergens: ['Dairy', 'Gluten'], badge: null, bestseller: false, desc: 'Ultra-soft vanilla sponge soaked in our chilled signature three-milk blend, whipped cream, and cinnamon dust.' },
-      { id: 'tres-rose', category: 'Chilled Tres Leches Tubs', name: 'Rose & Pistachio Tres Leches', price: 259, weight: '200g (250 ml Tub)', image: 'images/rose-pistachio-tres-leches.png', allergens: ['Dairy', 'Gluten', 'Nuts'], badge: null, bestseller: false, desc: 'Fragrant chilled rose milk cake topped with whipped cream swirls, roasted green pistachios, and dried rose petals.' },
-      { id: 'tres-choco', category: 'Chilled Tres Leches Tubs', name: 'Belgian Chocolate Tres Leches', price: 259, weight: '200g (250 ml Tub)', image: 'images/belgian-chocolate-tres-leches.png', allergens: ['Dairy', 'Gluten', 'Soy'], badge: null, bestseller: false, desc: 'Soft cocoa sponge drenched in chilled chocolate-infused three-milk soak, chocolate whipped cream, ganache drizzle, and curls.' },
-      { id: 'tres-rasmalai', category: 'Chilled Tres Leches Tubs', name: 'Rasmalai Tres Leches', price: 269, weight: '200g (250 ml Tub)', image: 'images/rasmalai-tres-leches.png', allergens: ['Dairy', 'Gluten', 'Nuts'], badge: 'Pune Favourite', bestseller: true, desc: 'Saffron and cardamom milk-soaked sponge topped with creamy malai frosting, kesar strands, and slivered nuts.' },
-
-      { id: 'combo-trio', category: 'Combos & Dessert Boxes', name: 'The OG Tasting Trio', price: 579, weight: '495g (Serves 2–3)', image: 'images/tasting-trio.png', allergens: ['Dairy', 'Gluten', 'Soy'], badge: 'Best Value', bestseller: true, desc: '1 Classic Tiramisu Tub + 1 Classic Tres Leches Tub + 1 OG Dark Chocolate Brownie.' },
-      { id: 'combo-datenight', category: 'Combos & Dessert Boxes', name: 'Date Night Box', price: 519, weight: '420g (Serves 2)', image: 'images/date-night-box.png', allergens: ['Dairy', 'Gluten', 'Nuts'], badge: 'Customizable', bestseller: true, customizable: true, desc: 'Choose any 1 Chilled Tub (Tiramisu or Tres Leches) paired with any 2 Gooey Fudge Brownies.' },
-      { id: 'combo-brownie4', category: 'Combos & Dessert Boxes', name: 'Assorted Brownie Box of 4', price: 649, weight: '420g (4 Pieces)', image: 'images/brownie-box-4.png', allergens: ['Dairy', 'Gluten', 'Nuts'], badge: 'Gift Ready', bestseller: false, desc: '1 OG Dark Chocolate, 1 Roasted Walnut, 1 Loaded Nutella, and 1 Lotus Biscoff Overload Brownie in a cream gift box.' },
-
-      { id: 'addon-choco-dip', category: 'Add-Ons', name: 'Warm Belgian Chocolate Dip', price: 39, weight: '30 ml', image: 'images/belgian-chocolate-dip.png', allergens: ['Dairy', 'Soy'], badge: null, bestseller: false, desc: 'Rich, glossy melted Belgian dark chocolate ganache dip — pairs perfectly with warm brownies.' },
-      { id: 'addon-nutella-dip', category: 'Add-Ons', name: 'Warm Nutella Dip', price: 59, weight: '30 ml', image: 'images/nutella-dip.png', allergens: ['Dairy', 'Nuts', 'Soy'], badge: null, bestseller: false, desc: 'Velvety warm hazelnut-chocolate Nutella dip served in a spill-proof mini tub.' },
-      { id: 'addon-crumble', category: 'Add-Ons', name: 'Roasted Pistachio & Biscoff Crumble', price: 39, weight: '30g', image: 'images/pistachio-biscoff-crumble.png', allergens: ['Gluten', 'Nuts', 'Soy'], badge: null, bestseller: false, desc: 'Crunchy roasted green pistachios paired with caramelised spiced Biscoff biscuit crumble.' }
-    ];
-
-    const TUB_OPTIONS = [
-      { id: 'classic-tiramisu', name: 'Classic Tiramisu', extra: 0 },
-      { id: 'hazelnut-mocha', name: 'Hazelnut Mocha Tiramisu', extra: 30 },
-      { id: 'lotus-biscoff-tira', name: 'Lotus Biscoff Tiramisu', extra: 50 },
-      { id: 'classic-tres', name: 'Classic Tres Leches', extra: 0 },
-      { id: 'rose-pistachio', name: 'Rose & Pistachio Tres Leches', extra: 20 },
-      { id: 'belgian-choco-tres', name: 'Belgian Chocolate Tres Leches', extra: 20 },
-      { id: 'rasmalai-tres', name: 'Rasmalai Tres Leches', extra: 30 }
-    ];
-
-    const BROWNIE_OPTIONS = [
-      { id: 'og-dark', name: 'OG Dark Chocolate', extra: 0 },
-      { id: 'walnut', name: 'Roasted Walnut Fudge', extra: 15 },
-      { id: 'nutella', name: 'Loaded Nutella', extra: 30 },
-      { id: 'biscoff', name: 'Biscoff Overload', extra: 40 }
-    ];
-
-    // ---------------------------------------------------------
-    // 6. STATE, LOCALSTORAGE PERSISTENCE & SCROLL LOCK
+    // 5. STATE, LOCALSTORAGE PERSISTENCE & SCROLL LOCK
     // ---------------------------------------------------------
     function loadCartFromStorage() {
       try {
@@ -1964,7 +2180,7 @@
     }
 
     // ---------------------------------------------------------
-    // 7. BRAND ASSETS, REVIEWS & LINKS
+    // 6. BRAND ASSETS, REVIEWS & LINKS
     // ---------------------------------------------------------
     function renderBrandAssets() {
       document.getElementById('nav-logo').innerHTML = renderSmartImageHTML('images/logo.png', 'The OG Dessert Co Logo', 'logo', '', 'w-full h-full object-cover', true);
@@ -2041,7 +2257,7 @@
     }
 
     // ---------------------------------------------------------
-    // 8. CATEGORY PILLS, QUICK MENU JUMP & MENU CARDS
+    // 7. CATEGORY PILLS, QUICK MENU JUMP & MENU CARDS
     // ---------------------------------------------------------
     function slugifyCat(cat) {
       return 'cat-' + cat.toLowerCase().replace(/[^a-z0-9]+/g, '-');
@@ -2141,22 +2357,29 @@
 
     function buildMenuCardHTML(item) {
       const qty = getCartItemQty(item.id);
-      const overlayControl = item.customizable
-        ? `<button onclick="event.stopPropagation(); openCustomizer()" class="w-[92px] py-1.5 rounded-xl bg-ivory text-forest-dark border border-gold font-bold text-xs shadow-md hover:bg-gold hover:text-ivory transition-all">ADD +</button>`
-        : qty > 0
-          ? `<div onclick="event.stopPropagation()" class="inline-flex items-center justify-between w-[92px] px-2 py-1.5 rounded-xl bg-deep-sage text-ivory font-bold text-xs shadow-md">
-               <button onclick="updateItemQtyById('${item.id}', -1)" class="w-5 h-5 flex items-center justify-center rounded hover:bg-ivory/20">−</button>
-               <span>${qty}</span>
-               <button onclick="updateItemQtyById('${item.id}', 1)" class="w-5 h-5 flex items-center justify-center rounded hover:bg-ivory/20">+</button>
-             </div>`
-          : `<button onclick="event.stopPropagation(); addToCart('${item.id}')" class="w-[92px] py-1.5 rounded-xl bg-ivory text-forest-dark border border-gold/80 font-bold text-xs shadow-md hover:bg-deep-sage hover:text-ivory hover:border-deep-sage transition-all">ADD</button>`;
+      const isOos = Boolean(item.outOfStock);
+
+      const overlayControl = isOos
+        ? `<button disabled class="w-[96px] py-1.5 rounded-xl bg-cream text-deep-sage/55 border border-deep-sage/20 font-bold text-[10px] uppercase tracking-wider shadow-sm cursor-not-allowed">SOLD OUT</button>`
+        : item.customizable
+          ? `<button onclick="event.stopPropagation(); openCustomizer()" class="w-[92px] py-1.5 rounded-xl bg-ivory text-forest-dark border border-gold font-bold text-xs shadow-md hover:bg-gold hover:text-ivory transition-all">ADD +</button>`
+          : qty > 0
+            ? `<div onclick="event.stopPropagation()" class="inline-flex items-center justify-between w-[92px] px-2 py-1.5 rounded-xl bg-deep-sage text-ivory font-bold text-xs shadow-md">
+                 <button onclick="updateItemQtyById('${item.id}', -1)" class="w-5 h-5 flex items-center justify-center rounded hover:bg-ivory/20">−</button>
+                 <span>${qty}</span>
+                 <button onclick="updateItemQtyById('${item.id}', 1)" class="w-5 h-5 flex items-center justify-center rounded hover:bg-ivory/20">+</button>
+               </div>`
+            : `<button onclick="event.stopPropagation(); addToCart('${item.id}')" class="w-[92px] py-1.5 rounded-xl bg-ivory text-forest-dark border border-gold/80 font-bold text-xs shadow-md hover:bg-deep-sage hover:text-ivory hover:border-deep-sage transition-all">ADD</button>`;
 
       return `
-        <article class="menu-card rounded-2xl bg-ivory border border-deep-sage/12 p-4 sm:p-5 flex items-start justify-between gap-4">
+        <article class="menu-card rounded-2xl bg-ivory border border-deep-sage/12 p-4 sm:p-5 flex items-start justify-between gap-4 ${isOos ? 'opacity-75' : ''}">
           <div class="flex-1 min-w-0 space-y-1.5">
             <div class="flex flex-wrap items-center gap-2">
               <span class="veg-dot" title="100% Eggless & Pure Veg"></span>
-              ${item.badge ? `<span class="px-2 py-0.5 rounded-md bg-gold-light text-espresso text-[10px] font-bold tracking-wide uppercase">${item.badge}</span>` : ''}
+              ${isOos
+                ? `<span class="px-2 py-0.5 rounded-md bg-red-50 text-red-700 border border-red-200 text-[10px] font-bold tracking-wide uppercase">Out of Stock</span>`
+                : (item.badge ? `<span class="px-2 py-0.5 rounded-md bg-gold-light text-espresso text-[10px] font-bold tracking-wide uppercase">${item.badge}</span>` : '')
+              }
             </div>
             <h3 class="font-serif text-base sm:text-lg font-semibold text-forest-dark leading-snug">${item.name}</h3>
             <div class="flex items-center gap-2.5">
@@ -2166,12 +2389,12 @@
             <p class="text-xs text-deep-sage/75 leading-relaxed line-clamp-3">${item.desc}</p>
             <div class="flex flex-wrap items-center gap-1.5 pt-1">
               ${item.allergens.map(a => `<span class="px-2 py-0.5 rounded bg-cream text-[10px] font-medium text-deep-sage/75">${a}</span>`).join('')}
-              ${item.customizable ? `<span class="text-[10px] font-semibold text-gold ml-1">Customisable</span>` : ''}
+              ${item.customizable && !isOos ? `<span class="text-[10px] font-semibold text-gold ml-1">Customisable</span>` : ''}
             </div>
           </div>
 
           <div class="relative shrink-0 w-28 sm:w-32 pb-3">
-            <div onclick="openLightbox('${item.id}')" role="button" tabindex="0" aria-label="Zoom ${item.name} photo" class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden border border-gold/25 bg-cream img-shimmer cursor-zoom-in group shadow-soft">
+            <div onclick="openLightbox('${item.id}')" role="button" tabindex="0" aria-label="Zoom ${item.name} photo" class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden border border-gold/25 bg-cream img-shimmer cursor-zoom-in group shadow-soft ${isOos ? 'grayscale opacity-70' : ''}">
               ${renderSmartImageHTML(item.image, item.name, 'item', item.category, 'w-full h-full object-cover transition-transform duration-300 group-hover:scale-105')}
             </div>
             <div class="absolute bottom-0 left-1/2 -translate-x-1/2">${overlayControl}</div>
@@ -2216,7 +2439,7 @@
     }
 
     // ---------------------------------------------------------
-    // 9. LIGHTBOX & SHARE
+    // 8. LIGHTBOX & SHARE
     // ---------------------------------------------------------
     function shareDessertItem(item) {
       const baseUrl = window.location.href.split('#')[0];
@@ -2238,7 +2461,7 @@
       trackEvent('view_item', { item_name: item.name, price: item.price });
       const wrap = document.getElementById('lightbox-img-wrap');
       wrap.classList.add('img-shimmer');
-      wrap.innerHTML = renderSmartImageHTML(item.image, item.name, 'item', item.category, 'w-full h-full object-cover');
+      wrap.innerHTML = renderSmartImageHTML(item.image, item.name, 'item', item.category, `w-full h-full object-cover ${item.outOfStock ? 'grayscale opacity-75' : ''}`);
 
       document.getElementById('lightbox-title').textContent = item.name;
       document.getElementById('lightbox-weight').textContent = item.weight;
@@ -2246,18 +2469,31 @@
       document.getElementById('lightbox-desc').textContent = item.desc;
 
       const badgeEl = document.getElementById('lightbox-badge');
-      if (item.badge) { badgeEl.textContent = item.badge; badgeEl.classList.remove('hidden'); }
-      else badgeEl.classList.add('hidden');
+      if (item.outOfStock) {
+        badgeEl.textContent = 'Out of Stock';
+        badgeEl.classList.remove('hidden');
+      } else if (item.badge) {
+        badgeEl.textContent = item.badge;
+        badgeEl.classList.remove('hidden');
+      } else {
+        badgeEl.classList.add('hidden');
+      }
 
       document.getElementById('lightbox-allergens').innerHTML = item.allergens
         .map(a => `<span class="px-2.5 py-0.5 rounded-md bg-cream text-[11px] font-medium text-deep-sage/80">Contains ${a}</span>`)
         .join('');
 
       const addBtn = document.getElementById('lightbox-add-btn');
-      if (item.customizable) {
+      if (item.outOfStock) {
+        addBtn.textContent = 'Currently Out of Stock';
+        addBtn.disabled = true;
+        addBtn.onclick = null;
+      } else if (item.customizable) {
+        addBtn.disabled = false;
         addBtn.textContent = `Customize Box — ₹${item.price}`;
         addBtn.onclick = () => { closeLightbox(); openCustomizer(); };
       } else {
+        addBtn.disabled = false;
         addBtn.textContent = `Add to Bag — ₹${item.price}`;
         addBtn.onclick = () => { addToCart(item.id); closeLightbox(); };
       }
@@ -2277,7 +2513,7 @@
     }
 
     // ---------------------------------------------------------
-    // 10. CART LOGIC & DYNAMIC COUPON ENGINE
+    // 9. CART LOGIC & DYNAMIC COUPON ENGINE
     // ---------------------------------------------------------
     function calculateCartTotals() {
       const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
@@ -2351,6 +2587,10 @@
     function addToCart(id) {
       const item = MENU_ITEMS.find(m => m.id === id);
       if (!item) return;
+      if (item.outOfStock) {
+        showToast(`${item.name} is currently out of stock`);
+        return;
+      }
 
       const existing = cart.find(c => c.cartId === id);
       if (existing) existing.qty += 1;
@@ -2392,6 +2632,35 @@
       renderMenu();
       renderCart();
       showToast('Bag cleared');
+    }
+
+    function renderCartUpsells() {
+      const wrap = document.getElementById('cart-upsells-section');
+      const list = document.getElementById('cart-upsells-list');
+      if (!wrap || !list) return;
+
+      const upsellIds = [
+        { id: 'addon-choco-dip', short: 'Choco Dip' },
+        { id: 'addon-nutella-dip', short: 'Nutella Dip' },
+        { id: 'addon-crumble', short: 'Crumble' }
+      ];
+
+      const available = upsellIds
+        .map(u => {
+          const item = MENU_ITEMS.find(m => m.id === u.id);
+          return item && !item.outOfStock ? { ...u, price: item.price } : null;
+        })
+        .filter(Boolean);
+
+      if (available.length === 0) {
+        wrap.classList.add('hidden');
+        return;
+      }
+
+      wrap.classList.remove('hidden');
+      list.innerHTML = available
+        .map(u => `<button onclick="addToCart('${u.id}')" class="shrink-0 px-3 py-1.5 rounded-full bg-ivory border border-gold/40 text-xs font-medium text-deep-sage hover:border-gold">+ ${u.short} ₹${u.price}</button>`)
+        .join('');
     }
 
     function renderCart() {
@@ -2442,6 +2711,8 @@
         `;
         return;
       }
+
+      renderCartUpsells();
 
       const threshold = OFFERS_STATE.freeDeliveryThreshold;
       if (progressWrap && threshold > 0) {
@@ -2538,10 +2809,15 @@
     }
 
     // ---------------------------------------------------------
-    // 11. DATE NIGHT BOX CUSTOMIZER
+    // 10. DATE NIGHT BOX CUSTOMIZER (LIVE PRICE & STOCK AWARE)
     // ---------------------------------------------------------
     function openCustomizer() {
-      selectedTubId = TUB_OPTIONS[0].id;
+      if (isMenuItemOutOfStock('combo-datenight')) {
+        showToast('Date Night Box is currently out of stock');
+        return;
+      }
+      const firstAvailableTub = TUB_OPTIONS.find(t => !isMenuItemOutOfStock(t.menuId));
+      selectedTubId = firstAvailableTub ? firstAvailableTub.id : '';
       selectedBrownies = {};
       renderCustomizer();
       const modal = document.getElementById('customizer-modal');
@@ -2557,10 +2833,17 @@
       syncBodyScrollLock();
     }
 
-    function selectTub(id) { selectedTubId = id; renderCustomizer(); }
+    function selectTub(id) {
+      const t = TUB_OPTIONS.find(o => o.id === id);
+      if (!t || isMenuItemOutOfStock(t.menuId)) return;
+      selectedTubId = id;
+      renderCustomizer();
+    }
 
     function adjustCustomBrownie(id, delta) {
-      const totalSelected = Object.values(selectedBrownies).reduce((a, b) => a + b, 0);
+      const b = BROWNIE_OPTIONS.find(o => o.id === id);
+      if (!b || (delta > 0 && isMenuItemOutOfStock(b.menuId))) return;
+      const totalSelected = Object.values(selectedBrownies).reduce((a, bVal) => a + bVal, 0);
       const current = selectedBrownies[id] || 0;
       if (delta > 0 && totalSelected >= 2) return;
       const next = Math.max(0, current + delta);
@@ -2570,6 +2853,10 @@
     }
 
     function renderCustomizer() {
+      const basePrice = getDateNightBasePrice();
+      const baseLabel = document.getElementById('customizer-base-label');
+      if (baseLabel) baseLabel.textContent = `Serves 2 • Base ₹${basePrice}`;
+
       const tubsEl = document.getElementById('customizer-tubs');
       const browniesEl = document.getElementById('customizer-brownies');
       const counterEl = document.getElementById('brownie-counter');
@@ -2577,13 +2864,20 @@
       const addBtn = document.getElementById('add-custom-box-btn');
 
       tubsEl.innerHTML = TUB_OPTIONS.map(t => {
-        const active = t.id === selectedTubId;
+        const oos = isMenuItemOutOfStock(t.menuId);
+        const active = !oos && t.id === selectedTubId;
         return `
-          <button onclick="selectTub('${t.id}')" class="p-3.5 rounded-2xl border text-left flex items-center justify-between transition-all ${
-            active ? 'bg-sage-light/85 border-deep-sage shadow-soft' : 'bg-cream/60 border-deep-sage/10 hover:border-gold'
+          <button onclick="selectTub('${t.id}')" ${oos ? 'disabled' : ''} class="p-3.5 rounded-2xl border text-left flex items-center justify-between transition-all ${
+            oos
+              ? 'bg-cream/40 border-deep-sage/10 opacity-50 cursor-not-allowed'
+              : active
+                ? 'bg-sage-light/85 border-deep-sage shadow-soft'
+                : 'bg-cream/60 border-deep-sage/10 hover:border-gold'
           }">
             <span class="text-xs font-semibold text-forest-dark">${t.name}</span>
-            <span class="text-xs font-bold ${t.extra > 0 ? 'text-espresso' : 'text-sage'}">${t.extra > 0 ? '+₹' + t.extra : 'Included'}</span>
+            <span class="text-xs font-bold ${oos ? 'text-red-700' : t.extra > 0 ? 'text-espresso' : 'text-sage'}">
+              ${oos ? 'Sold Out' : t.extra > 0 ? '+₹' + t.extra : 'Included'}
+            </span>
           </button>
         `;
       }).join('');
@@ -2592,36 +2886,43 @@
       counterEl.textContent = `${totalBrownies}/2 selected`;
 
       browniesEl.innerHTML = BROWNIE_OPTIONS.map(b => {
+        const oos = isMenuItemOutOfStock(b.menuId);
         const count = selectedBrownies[b.id] || 0;
         return `
           <div class="p-3.5 rounded-2xl border flex items-center justify-between transition-all ${
-            count > 0 ? 'bg-gold-light/60 border-gold shadow-soft' : 'bg-cream/60 border-deep-sage/10'
+            oos
+              ? 'bg-cream/40 border-deep-sage/10 opacity-50'
+              : count > 0
+                ? 'bg-gold-light/60 border-gold shadow-soft'
+                : 'bg-cream/60 border-deep-sage/10'
           }">
             <div>
               <p class="text-xs font-semibold text-forest-dark">${b.name}</p>
-              <p class="text-[11px] font-medium text-espresso/75">${b.extra > 0 ? '+₹' + b.extra : 'Included'}</p>
+              <p class="text-[11px] font-medium ${oos ? 'text-red-700' : 'text-espresso/75'}">${oos ? 'Sold Out' : b.extra > 0 ? '+₹' + b.extra : 'Included'}</p>
             </div>
             <div class="inline-flex items-center gap-2 px-2 py-1 rounded-full bg-ivory border border-deep-sage/15 text-xs font-bold">
-              <button onclick="adjustCustomBrownie('${b.id}', -1)" class="w-5 h-5 flex items-center justify-center rounded-full hover:bg-cream">−</button>
+              <button onclick="adjustCustomBrownie('${b.id}', -1)" ${count === 0 ? 'disabled' : ''} class="w-5 h-5 flex items-center justify-center rounded-full hover:bg-cream disabled:opacity-30">−</button>
               <span class="min-w-[12px] text-center">${count}</span>
-              <button onclick="adjustCustomBrownie('${b.id}', 1)" ${totalBrownies >= 2 ? 'disabled' : ''} class="w-5 h-5 flex items-center justify-center rounded-full hover:bg-cream disabled:opacity-30">+</button>
+              <button onclick="adjustCustomBrownie('${b.id}', 1)" ${oos || totalBrownies >= 2 ? 'disabled' : ''} class="w-5 h-5 flex items-center justify-center rounded-full hover:bg-cream disabled:opacity-30">+</button>
             </div>
           </div>
         `;
       }).join('');
 
-      const tubObj = TUB_OPTIONS.find(t => t.id === selectedTubId);
+      const tubObj = TUB_OPTIONS.find(t => t.id === selectedTubId && !isMenuItemOutOfStock(t.menuId));
       let brownieExtra = 0;
       for (const [bId, qty] of Object.entries(selectedBrownies)) {
         const bObj = BROWNIE_OPTIONS.find(b => b.id === bId);
         if (bObj) brownieExtra += bObj.extra * qty;
       }
-      priceEl.textContent = `₹${519 + (tubObj ? tubObj.extra : 0) + brownieExtra}`;
-      addBtn.disabled = totalBrownies !== 2;
+      priceEl.textContent = `₹${basePrice + (tubObj ? tubObj.extra : 0) + brownieExtra}`;
+      addBtn.disabled = !tubObj || totalBrownies !== 2;
     }
 
     function addCustomDateNightBox() {
-      const tubObj = TUB_OPTIONS.find(t => t.id === selectedTubId);
+      const basePrice = getDateNightBasePrice();
+      const tubObj = TUB_OPTIONS.find(t => t.id === selectedTubId && !isMenuItemOutOfStock(t.menuId));
+      if (!tubObj) return;
       const brownieNames = [];
       let brownieExtra = 0;
       for (const [bId, qty] of Object.entries(selectedBrownies)) {
@@ -2631,7 +2932,7 @@
           brownieExtra += bObj.extra * qty;
         }
       }
-      const finalPrice = 519 + tubObj.extra + brownieExtra;
+      const finalPrice = basePrice + tubObj.extra + brownieExtra;
       cart.push({
         cartId: `datenight-${Date.now()}`,
         id: 'combo-datenight',
@@ -2653,7 +2954,7 @@
     }
 
     // ---------------------------------------------------------
-    // 12. WHATSAPP CHECKOUT, ZOMATO & TOAST
+    // 11. WHATSAPP CHECKOUT, ZOMATO & TOAST
     // ---------------------------------------------------------
     function syncWhatsAppOrderText() {
       const name = document.getElementById('wa-cust-name').value.trim();
@@ -2753,7 +3054,7 @@
     }
 
     // ---------------------------------------------------------
-    // 13. ESC KEY HANDLER & INITIALIZATION
+    // 12. ESC KEY HANDLER & INITIALIZATION
     // ---------------------------------------------------------
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
