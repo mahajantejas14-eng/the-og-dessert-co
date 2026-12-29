@@ -309,6 +309,7 @@
           <a href="#menu" class="hover:text-gold transition-colors">Menu</a>
           <a href="#menu" onclick="selectCategory('Combos & Dessert Boxes')" class="hover:text-gold transition-colors">Combos</a>
           <a href="#reviews" class="hover:text-gold transition-colors">Reviews</a>
+          <a href="#about" class="hover:text-gold transition-colors">About Us</a>
           <a href="#gifting" class="hover:text-gold transition-colors">Party Orders</a>
           <a href="#faq" class="hover:text-gold transition-colors">FAQs</a>
           <button onclick="openAdminModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-ivory/80 border border-deep-sage/15 text-xs font-semibold text-deep-sage hover:border-gold hover:text-forest-dark transition-all">
@@ -346,6 +347,7 @@
       <a href="#menu" onclick="toggleMobileMenu()" class="block py-1.5 text-sm font-medium text-deep-sage">Explore Menu</a>
       <a href="#menu" onclick="selectCategory('Combos & Dessert Boxes'); toggleMobileMenu();" class="block py-1.5 text-sm font-medium text-deep-sage">Combos &amp; Boxes</a>
       <a href="#reviews" onclick="toggleMobileMenu()" class="block py-1.5 text-sm font-medium text-deep-sage">Customer Reviews</a>
+      <a href="#about" onclick="toggleMobileMenu()" class="block py-1.5 text-sm font-medium text-deep-sage">About Us</a>
       <a href="#gifting" onclick="toggleMobileMenu()" class="block py-1.5 text-sm font-medium text-deep-sage">Party &amp; Bulk Orders</a>
       <a href="#faq" onclick="toggleMobileMenu()" class="block py-1.5 text-sm font-medium text-deep-sage">FAQs &amp; Care Guide</a>
       <button onclick="toggleMobileMenu(); handleInstagramClick();" class="block w-full text-left py-1.5 text-sm font-medium text-deep-sage">Instagram</button>
@@ -420,7 +422,7 @@
           </div>
         </div>
 
-        <!-- Right 16:9 Hero Spread Showcase -->
+        <!-- Right 16:9 Hero Brand Logo Showcase -->
         <div class="lg:col-span-6 reveal">
           <div class="relative rounded-3xl bg-ivory p-2.5 sm:p-3 border border-gold/35 shadow-luxury">
             <div id="hero-spread-container" class="relative w-full aspect-video rounded-2xl overflow-hidden img-shimmer"></div>
@@ -540,10 +542,75 @@
   </section>
 
   <!-- =========================================================
-5. ABOUT OUR CRAFT (BENTO HIGHLIGHTS)
+5. ABOUT US (OUR STORY — HUSBAND & WIFE DUO + CRAFT HIGHLIGHTS)
   ========================================================== -->
-  <section id="about" class="py-8 sm:py-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+  <section id="about" class="py-10 sm:py-16 scroll-mt-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 reveal">
+
+      <!-- Husband & Wife Story Card -->
+      <div class="relative overflow-hidden rounded-3xl bg-ivory border border-gold/35 p-6 sm:p-10 shadow-luxury">
+        <div class="absolute -right-20 -bottom-20 w-72 h-72 rounded-full bg-gold/10 blur-3xl pointer-events-none"></div>
+        <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+          <!-- Left Story Copy -->
+          <div class="lg:col-span-7 space-y-4">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold-light/80 border border-gold/40 text-espresso text-[11px] font-bold uppercase tracking-[0.18em]">
+              ✦ About Us • Husband &amp; Wife Kitchen
+            </span>
+
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-forest-dark leading-tight">
+              Two Sweet Tooths, <span class="italic text-gold font-medium">One Dream Kitchen.</span>
+            </h2>
+
+            <p class="text-sm sm:text-base text-deep-sage/85 leading-relaxed">
+              <strong class="text-forest-dark font-semibold">The OG Dessert Co</strong> was born right here in Pimple Saudagar out of a shared obsession between a husband and wife — creating truly decadent, <strong class="text-forest-dark font-semibold">100% eggless desserts</strong> that taste just as luxurious at midnight as they do in a fine patisserie.
+            </p>
+
+            <p class="text-sm text-deep-sage/80 leading-relaxed">
+              What started as late-night baking experiments in our home kitchen — perfecting the espresso balance in our tiramisu, chasing that crackly-top gooey Belgian brownie melt, and crafting ultra-chilled tres leches — has grown into our heart-and-soul cloud kitchen. No factory lines, no shortcuts, and no preservatives — every single tub and brownie box is handcrafted by us in small daily batches.
+            </p>
+
+            <blockquote class="pl-4 border-l-2 border-gold italic font-serif text-sm sm:text-base text-forest-dark/90 pt-1">
+              “We bake every single order the exact way we’d serve it at our own table — fresh, honest, and unapologetically indulgent.”
+            </blockquote>
+          </div>
+
+          <!-- Right Brand Promise Panel -->
+          <div class="lg:col-span-5">
+            <div class="rounded-3xl bg-gradient-to-br from-forest-dark via-deep-sage to-[#4A5E49] text-ivory p-6 sm:p-7 border border-gold/40 shadow-soft space-y-5">
+              <div class="flex items-center justify-between border-b border-ivory/15 pb-4">
+                <div>
+                  <span class="block text-[10px] font-bold uppercase tracking-[0.2em] text-gold">From Our Kitchen to Yours</span>
+                  <h3 class="font-serif text-xl font-semibold text-ivory mt-0.5">The OG Promise</h3>
+                </div>
+                <span class="w-10 h-10 rounded-full bg-gold/20 border border-gold/50 flex items-center justify-center text-gold text-lg">✦</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3.5">
+                <div class="rounded-2xl bg-ivory/10 border border-ivory/10 p-3.5">
+                  <p class="font-serif text-lg font-semibold text-gold">Husband &amp; Wife</p>
+                  <p class="text-[11px] text-ivory/80 mt-0.5">Personally run &amp; handcrafted by us</p>
+                </div>
+                <div class="rounded-2xl bg-ivory/10 border border-ivory/10 p-3.5">
+                  <p class="font-serif text-lg font-semibold text-gold">100% Eggless</p>
+                  <p class="text-[11px] text-ivory/80 mt-0.5">Pure veg kitchen with zero compromise</p>
+                </div>
+                <div class="rounded-2xl bg-ivory/10 border border-ivory/10 p-3.5">
+                  <p class="font-serif text-lg font-semibold text-gold">Small Batches</p>
+                  <p class="text-[11px] text-ivory/80 mt-0.5">Made fresh daily, never mass-produced</p>
+                </div>
+                <div class="rounded-2xl bg-ivory/10 border border-ivory/10 p-3.5">
+                  <p class="font-serif text-lg font-semibold text-gold">Pune’s Own</p>
+                  <p class="text-[11px] text-ivory/80 mt-0.5">Rooted in Pimple Saudagar with love</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Craft Highlight Cards -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
         <div class="bento-card rounded-3xl bg-ivory border border-deep-sage/10 p-6 space-y-2.5">
           <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-semibold border border-emerald-200">
@@ -571,6 +638,7 @@
           </p>
         </div>
       </div>
+
     </div>
   </section>
 
@@ -2464,32 +2532,32 @@
     }
 
     function renderBrandAssets() {
-  document.getElementById('nav-logo').innerHTML = renderSmartImageHTML('images/logo.png', 'The OG Dessert Co Logo', 'logo', '', 'w-full h-full object-cover', true);
-  document.getElementById('footer-logo').innerHTML = renderSmartImageHTML('images/logo.png', 'The OG Dessert Co Logo', 'logo', '', 'w-full h-full object-cover', true);
+      document.getElementById('nav-logo').innerHTML = renderSmartImageHTML('images/logo.png', 'The OG Dessert Co Logo', 'logo', '', 'w-full h-full object-cover', true);
+      document.getElementById('footer-logo').innerHTML = renderSmartImageHTML('images/logo.png', 'The OG Dessert Co Logo', 'logo', '', 'w-full h-full object-cover', true);
 
-  const heroContainer = document.getElementById('hero-spread-container');
-  heroContainer.classList.remove('img-shimmer');
-  heroContainer.innerHTML = `
-    <div class="w-full h-full bg-gradient-to-br from-deep-sage via-[#4E614D] to-sage flex flex-col items-center justify-center p-6 text-center relative">
-      <div class="w-24 h-24 sm:w-28 sm:h-28 mb-3 rounded-full overflow-hidden border-2 border-gold/65 shadow-luxury bg-ivory p-0.5">
-        ${renderSmartImageHTML('images/logo.png', 'The OG Dessert Co Logo', 'logo', '', 'w-full h-full object-cover rounded-full', true)}
-      </div>
-      <p class="font-serif text-xl sm:text-2xl text-ivory font-semibold">The OG Dessert Co</p>
-      <p class="text-xs text-gold tracking-widest uppercase mt-1">Tiramisu • Brownies • Tres Leches</p>
-    </div>
-  `;
+      const heroContainer = document.getElementById('hero-spread-container');
+      heroContainer.classList.remove('img-shimmer');
+      heroContainer.innerHTML = `
+        <div class="w-full h-full bg-gradient-to-br from-deep-sage via-[#4E614D] to-sage flex flex-col items-center justify-center p-6 text-center relative">
+          <div class="w-24 h-24 sm:w-28 sm:h-28 mb-3 rounded-full overflow-hidden border-2 border-gold/65 shadow-luxury bg-ivory p-0.5">
+            ${renderSmartImageHTML('images/logo.png', 'The OG Dessert Co Logo', 'logo', '', 'w-full h-full object-cover rounded-full', true)}
+          </div>
+          <p class="font-serif text-xl sm:text-2xl text-ivory font-semibold">The OG Dessert Co</p>
+          <p class="text-xs text-gold tracking-widest uppercase mt-1">Tiramisu • Brownies • Tres Leches</p>
+        </div>
+      `;
 
-  const footerWa = document.getElementById('footer-whatsapp-link');
-  if (footerWa && CONFIG.whatsappNumber) footerWa.href = `https://wa.me/${CONFIG.whatsappNumber}`;
+      const footerWa = document.getElementById('footer-whatsapp-link');
+      if (footerWa && CONFIG.whatsappNumber) footerWa.href = `https://wa.me/${CONFIG.whatsappNumber}`;
 
-  const partyBtn = document.getElementById('party-inquiry-link');
-  if (partyBtn) {
-    const partyMsg = encodeURIComponent('Hello The OG Dessert Co! ✦ I would like to inquire about a Bulk / Party / Gifting order in Pune.\n\nEvent Date: \nApproximate Guests / Boxes: ');
-    partyBtn.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${partyMsg}`;
-  }
+      const partyBtn = document.getElementById('party-inquiry-link');
+      if (partyBtn) {
+        const partyMsg = encodeURIComponent('Hello The OG Dessert Co! ✦ I would like to inquire about a Bulk / Party / Gifting order in Pune.\n\nEvent Date: \nApproximate Guests / Boxes: ');
+        partyBtn.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${partyMsg}`;
+      }
 
-  syncStoreLinksUI();
-}
+      syncStoreLinksUI();
+    }
 
     function renderReviews() {
       const grid = document.getElementById('reviews-grid');
