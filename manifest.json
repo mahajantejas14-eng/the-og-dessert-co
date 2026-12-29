@@ -1,0 +1,24 @@
+{
+  "name": "The OG Dessert Co — Pune",
+  "short_name": "The OG Co",
+  "description": "100% Eggless Signature Tiramisu Tubs, Gooey Fudge Brownies & Chilled Tres Leches in Pimple Saudagar, Pune.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8F4EC",
+  "theme_color": "#3F4F3E",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "images/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "images/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
