@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#3F4F3E" />
 
   <!-- Security Headers (CSP & Referrer Policy) -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://script.google.com https://script.googleusercontent.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
 
   <!-- Preload Company Logo for Instant Launch -->
@@ -524,14 +524,24 @@
   ========================================================== -->
   <section id="reviews" class="py-10 sm:py-14">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
         <div>
           <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold">Taster &amp; Customer Love</span>
           <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-forest-dark mt-1.5">Pimple Saudagar Loves Us</h2>
         </div>
-        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-ivory border border-gold/35 shadow-soft text-xs font-semibold text-forest-dark self-start sm:self-auto">
-          <span class="text-gold text-sm">★★★★★</span>
-          <span>4.9 / 5 Average Rating</span>
+        <div class="flex flex-wrap items-center gap-2.5 self-start lg:self-auto">
+          <div id="reviews-avg-badge" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-ivory border border-gold/35 shadow-soft text-xs font-semibold text-forest-dark">
+            <span class="text-gold text-sm">★★★★★</span>
+            <span id="reviews-avg-text">4.9 / 5 Average Rating</span>
+          </div>
+          <a id="google-review-btn" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-ivory border border-deep-sage/20 text-xs font-semibold text-forest-dark hover:border-gold hover:bg-gold-light/40 transition-all shadow-soft">
+            <span class="text-gold">G</span>
+            <span>Google Reviews ↗</span>
+          </a>
+          <button onclick="openReviewModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-deep-sage text-ivory text-xs font-semibold hover:bg-forest-dark transition-all shadow-soft">
+            <span>★</span>
+            <span>Leave a Review</span>
+          </button>
         </div>
       </div>
 
@@ -1011,12 +1021,16 @@
       <!-- VIEW 2: ADMIN DASHBOARD (DISCOUNTS + MENU PRICES & STOCK + STORE & LINKS) -->
       <div id="admin-dashboard-view" class="hidden flex-1 flex-col min-h-0">
         <!-- Admin Sub-Tab Bar -->
-        <div class="px-4 sm:px-6 pt-3.5 pb-3 bg-cream/90 border-b border-deep-sage/10 grid grid-cols-3 gap-2">
+        <div class="px-4 sm:px-6 pt-3.5 pb-3 bg-cream/90 border-b border-deep-sage/10 grid grid-cols-2 sm:grid-cols-4 gap-2">
           <button id="admin-tab-btn-discounts" onclick="switchAdminTab('discounts')" class="py-2 px-2.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all bg-deep-sage text-ivory shadow-soft">
             Discounts
           </button>
           <button id="admin-tab-btn-menu" onclick="switchAdminTab('menu')" class="py-2 px-2.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all bg-ivory border border-deep-sage/15 text-deep-sage hover:border-gold">
             Menu &amp; Stock
+          </button>
+          <button id="admin-tab-btn-reviews" onclick="switchAdminTab('reviews')" class="py-2 px-2.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all bg-ivory border border-deep-sage/15 text-deep-sage hover:border-gold inline-flex items-center justify-center gap-1.5">
+            <span>Reviews</span>
+            <span id="admin-pending-reviews-badge" class="hidden px-1.5 py-0.5 rounded-full bg-amber-500 text-ivory text-[10px] font-bold leading-none">0</span>
           </button>
           <button id="admin-tab-btn-store" onclick="switchAdminTab('store')" class="py-2 px-2.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all bg-ivory border border-deep-sage/15 text-deep-sage hover:border-gold">
             Store &amp; Links
@@ -1071,6 +1085,94 @@
             </div>
 
             <div id="admin-menu-list" class="space-y-5"></div>
+          </div>
+
+          <!-- TAB R: REVIEWS APPROVAL & GOOGLE REVIEW LINK -->
+          <div id="admin-panel-reviews" class="hidden space-y-5">
+            <!-- Google Review Link + Optional Cross-Device Endpoint -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-cream border border-gold/35 space-y-4">
+              <div>
+                <h4 class="font-serif text-base font-semibold text-forest-dark">Google Review Link &amp; Live Sync</h4>
+                <p class="text-[11px] text-deep-sage/75 mt-0.5">Add your Google Business review link (shows live on the site) and optional webhook URL to receive customer reviews from all phones.</p>
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <label for="admin-google-review-url" class="text-[11px] font-semibold text-forest-dark">Google Review Link</label>
+                  <div class="flex items-center gap-2">
+                    <button type="button" onclick="testAdminDraftLink('googleReviewUrl')" class="text-[11px] font-semibold text-deep-sage hover:text-gold">Test ↗</button>
+                    <button type="button" onclick="clearAdminDraftLink('googleReviewUrl')" class="text-[11px] font-semibold text-red-700/80 hover:underline">Clear</button>
+                  </div>
+                </div>
+                <input
+                  id="admin-google-review-url"
+                  type="url"
+                  maxlength="300"
+                  placeholder="https://g.page/r/YOUR-BUSINESS-ID/review"
+                  oninput="updateAdminDraftStore('googleReviewUrl', this.value)"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-deep-sage/20 text-xs text-forest-dark placeholder:text-deep-sage/40 focus:outline-none focus:border-gold"
+                />
+              </div>
+
+              <div class="space-y-1.5 pt-2 border-t border-deep-sage/10">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="admin-reviews-endpoint" class="text-[11px] font-semibold text-forest-dark">Review Inbox Webhook URL <span class="font-normal text-sage">(Optional)</span></label>
+                  <button type="button" onclick="syncPendingReviewsFromEndpoint()" class="text-[11px] font-semibold text-deep-sage hover:text-gold">Sync Inbox ↻</button>
+                </div>
+                <input
+                  id="admin-reviews-endpoint"
+                  type="url"
+                  maxlength="300"
+                  placeholder="https://script.google.com/macros/s/.../exec"
+                  oninput="updateAdminDraftStore('reviewsEndpoint', this.value)"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-deep-sage/20 text-xs text-forest-dark placeholder:text-deep-sage/40 focus:outline-none focus:border-gold"
+                />
+                <p class="text-[10px] text-sage leading-relaxed">Without a webhook URL, reviews submitted on this device appear instantly under Pending below, and customers can also send their review to you on WhatsApp.</p>
+              </div>
+            </div>
+
+            <!-- Reviews Sub-Tabs: Pending Approval vs Live Approved -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="inline-flex p-1 rounded-xl bg-cream border border-deep-sage/12 gap-1">
+                <button id="admin-rev-subtab-pending" type="button" onclick="switchAdminReviewSubTab('pending')" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-amber-100 text-amber-900 transition-all">
+                  Pending Approval (0)
+                </button>
+                <button id="admin-rev-subtab-approved" type="button" onclick="switchAdminReviewSubTab('approved')" class="px-3 py-1.5 rounded-lg text-[11px] font-bold text-deep-sage/75 hover:text-forest-dark transition-all">
+                  Live on Site (3)
+                </button>
+              </div>
+              <button type="button" onclick="openAdminAddReviewForm()" class="px-3.5 py-1.5 rounded-full bg-gold-light border border-gold text-espresso text-xs font-bold hover:bg-gold hover:text-ivory transition-colors">
+                + Add Review
+              </button>
+            </div>
+
+            <!-- Inline Quick Add Review Form -->
+            <div id="admin-add-review-form" class="hidden p-4 rounded-2xl bg-gold-light/40 border border-gold/50 space-y-3">
+              <div class="flex items-center justify-between">
+                <h5 class="font-serif text-sm font-semibold text-forest-dark">Add Verified Review</h5>
+                <button type="button" onclick="closeAdminAddReviewForm()" class="text-[11px] font-semibold text-deep-sage hover:text-red-700">Cancel</button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <input id="admin-new-rev-name" type="text" maxlength="50" placeholder="Customer name" class="px-3 py-2 rounded-xl bg-ivory border border-deep-sage/15 text-xs text-forest-dark focus:outline-none focus:border-gold" />
+                <input id="admin-new-rev-area" type="text" maxlength="40" placeholder="Area (e.g. Wakad)" value="Pimple Saudagar" class="px-3 py-2 rounded-xl bg-ivory border border-deep-sage/15 text-xs text-forest-dark focus:outline-none focus:border-gold" />
+                <select id="admin-new-rev-rating" class="px-3 py-2 rounded-xl bg-ivory border border-deep-sage/15 text-xs text-forest-dark focus:outline-none focus:border-gold">
+                  <option value="5">5 Stars (★★★★★)</option>
+                  <option value="4">4 Stars (★★★★)</option>
+                  <option value="3">3 Stars (★★★)</option>
+                  <option value="2">2 Stars (★★)</option>
+                  <option value="1">1 Star (★)</option>
+                </select>
+              </div>
+              <input id="admin-new-rev-ordered" type="text" maxlength="60" placeholder="Dessert ordered (e.g. Lotus Biscoff Tiramisu)" class="w-full px-3 py-2 rounded-xl bg-ivory border border-deep-sage/15 text-xs text-forest-dark focus:outline-none focus:border-gold" />
+              <textarea id="admin-new-rev-quote" rows="2" maxlength="320" placeholder="Customer review text..." class="w-full px-3 py-2 rounded-xl bg-ivory border border-deep-sage/15 text-xs text-forest-dark focus:outline-none focus:border-gold"></textarea>
+              <button type="button" onclick="saveAdminNewReview()" class="w-full py-2.5 rounded-full bg-deep-sage text-ivory text-xs font-semibold hover:bg-forest-dark transition-all">
+                Add to Live Reviews
+              </button>
+            </div>
+
+            <!-- Pending & Approved Lists -->
+            <div id="admin-reviews-pending-list" class="space-y-3"></div>
+            <div id="admin-reviews-approved-list" class="hidden space-y-3"></div>
           </div>
 
           <!-- TAB C: STORE OPEN/CLOSED, SOCIAL LINKS & FSSAI -->
@@ -1340,6 +1442,94 @@
   </div>
 
   <!-- =========================================================
+       CUSTOMER "LEAVE A REVIEW" MODAL (MODERATION QUEUE)
+  ========================================================== -->
+  <div id="review-modal" onclick="closeReviewModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-dark/65 backdrop-blur-sm">
+    <div onclick="event.stopPropagation()" class="bg-ivory rounded-3xl max-w-md w-full max-h-[92vh] overflow-y-auto p-6 shadow-2xl border border-gold/35 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-gold">Share Your Experience</span>
+          <h3 class="font-serif text-xl font-semibold text-forest-dark">Leave a Review</h3>
+        </div>
+        <button onclick="closeReviewModal()" aria-label="Close Review Modal" class="p-1.5 rounded-full hover:bg-deep-sage/10 text-deep-sage">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Form View -->
+      <form id="customer-review-form" onsubmit="submitCustomerReview(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-[11px] font-semibold text-deep-sage mb-1.5">Your Rating</label>
+          <div id="review-star-picker" class="inline-flex items-center gap-1.5">
+            <button type="button" onclick="setReviewRating(1)" data-star="1" class="text-2xl text-gold transition-transform hover:scale-110" aria-label="1 star">★</button>
+            <button type="button" onclick="setReviewRating(2)" data-star="2" class="text-2xl text-gold transition-transform hover:scale-110" aria-label="2 stars">★</button>
+            <button type="button" onclick="setReviewRating(3)" data-star="3" class="text-2xl text-gold transition-transform hover:scale-110" aria-label="3 stars">★</button>
+            <button type="button" onclick="setReviewRating(4)" data-star="4" class="text-2xl text-gold transition-transform hover:scale-110" aria-label="4 stars">★</button>
+            <button type="button" onclick="setReviewRating(5)" data-star="5" class="text-2xl text-gold transition-transform hover:scale-110" aria-label="5 stars">★</button>
+            <span id="review-rating-label" class="ml-2 text-xs font-semibold text-forest-dark">5 / 5</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label for="rev-cust-name" class="block text-[11px] font-semibold text-deep-sage mb-1">Your Name *</label>
+            <input id="rev-cust-name" type="text" required maxlength="50" placeholder="e.g. Priya Sharma" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-deep-sage/15 text-xs text-forest-dark placeholder:text-deep-sage/45 focus:outline-none focus:border-gold" />
+          </div>
+          <div>
+            <label for="rev-cust-area" class="block text-[11px] font-semibold text-deep-sage mb-1">Area (Pune)</label>
+            <select id="rev-cust-area" class="w-full px-3 py-2.5 rounded-xl bg-cream border border-deep-sage/15 text-xs text-forest-dark focus:outline-none focus:border-gold">
+              <option value="Pimple Saudagar">Pimple Saudagar</option>
+              <option value="Wakad">Wakad</option>
+              <option value="Rahatani">Rahatani</option>
+              <option value="Baner">Baner</option>
+              <option value="Pimple Gurav">Pimple Gurav</option>
+              <option value="Pune">Other Pune Area</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="rev-cust-ordered" class="block text-[11px] font-semibold text-deep-sage mb-1">What Did You Order?</label>
+          <select id="rev-cust-ordered" class="w-full px-3 py-2.5 rounded-xl bg-cream border border-deep-sage/15 text-xs text-forest-dark focus:outline-none focus:border-gold"></select>
+        </div>
+
+        <div>
+          <label for="rev-cust-quote" class="block text-[11px] font-semibold text-deep-sage mb-1">Your Review *</label>
+          <textarea id="rev-cust-quote" required rows="3" maxlength="320" placeholder="Tell us what you loved about the taste, freshness, or packaging..." class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-deep-sage/15 text-xs text-forest-dark placeholder:text-deep-sage/45 focus:outline-none focus:border-gold"></textarea>
+        </div>
+
+        <p class="text-[11px] text-sage leading-relaxed">
+          All reviews are verified and approved by our kitchen before appearing publicly on the website.
+        </p>
+
+        <button id="rev-submit-btn" type="submit" class="w-full py-3.5 rounded-full bg-deep-sage text-ivory text-xs sm:text-sm font-semibold hover:bg-forest-dark disabled:opacity-50 transition-all shadow-soft">
+          Submit Review for Approval
+        </button>
+      </form>
+
+      <!-- Thank You / Confirmation View -->
+      <div id="customer-review-success" class="hidden text-center py-4 space-y-3">
+        <div class="w-12 h-12 mx-auto rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center text-xl">✓</div>
+        <h4 class="font-serif text-xl font-semibold text-forest-dark">Thank You for Your Review!</h4>
+        <p id="customer-review-success-msg" class="text-xs text-deep-sage/80 leading-relaxed">
+          Your feedback has been sent to our admin portal for approval. Once approved, it will go live on the website automatically.
+        </p>
+        <div class="pt-2 flex flex-col gap-2">
+          <a id="rev-whatsapp-notify-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-full bg-deep-sage text-ivory text-xs font-semibold hover:bg-forest-dark transition-all shadow-soft">
+            Send Review Copy on WhatsApp
+          </a>
+          <a id="rev-google-cta-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden w-full py-3 rounded-full bg-gold-light border border-gold text-espresso text-xs font-semibold hover:bg-gold hover:text-ivory transition-all">
+            Also Post on Google Reviews ↗
+          </a>
+          <button type="button" onclick="closeReviewModal()" class="w-full py-2.5 rounded-full bg-cream text-deep-sage text-xs font-semibold">
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
        ZOMATO INFO MODAL
   ========================================================== -->
   <div id="zomato-modal" onclick="closeZomatoModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-dark/60 backdrop-blur-sm">
@@ -1422,6 +1612,7 @@
       cartStorageKey: 'og_dessert_co_cart_v1',
       customerStorageKey: 'og_dessert_co_customer_v1',
       couponStorageKey: 'og_dessert_co_coupon_v1',
+      pendingReviewsStorageKey: 'og_dessert_co_pending_reviews_v1',
       legacyAdminLocalKey: 'og_dessert_co_admin_v1',
       adminSessionKey: 'og_dessert_co_admin_sess_v2',
       adminLockKey: 'og_dessert_co_admin_lock_v2',
@@ -1504,8 +1695,40 @@
         closedMessage: 'Kitchen Closed Today • Back Soon',
         zomatoUrl: CONFIG.zomatoStoreUrl || '',
         instagramUrl: CONFIG.instagramUrl || '',
-        fssaiNumber: CONFIG.fssaiNumber || ''
-      }
+        fssaiNumber: CONFIG.fssaiNumber || '',
+        googleReviewUrl: '',
+        reviewsEndpoint: ''
+      },
+      reviews: [
+        {
+          id: 'rev-default-1',
+          name: 'Aditi Kulkarni',
+          area: 'Pimple Saudagar',
+          rating: 5,
+          ordered: 'Lotus Biscoff Tiramisu',
+          quote: 'Honestly the creamiest eggless tiramisu I have had in Pune. Not overly sweet, super fresh mascarpone, and the spill-proof tub arrived chilled.',
+          createdAt: '2026-12-01T12:00:00Z'
+        },
+        {
+          id: 'rev-default-2',
+          name: 'Siddharth Deshmukh',
+          area: 'Wakad',
+          rating: 5,
+          ordered: 'Date Night Box',
+          quote: 'Ordered the Date Night Box at 11:30 PM — microwaved the Nutella brownie for 15 seconds like they suggested and it was pure molten heaven.',
+          createdAt: '2026-12-05T18:30:00Z'
+        },
+        {
+          id: 'rev-default-3',
+          name: 'Neha Joshi',
+          area: 'Rahatani',
+          rating: 5,
+          ordered: 'Rasmalai Tres Leches',
+          quote: 'The saffron cardamom milk soak is spot on! Loved the packaging too — already planning to order the Assorted Brownie Box for my sister’s birthday.',
+          createdAt: '2026-12-10T15:00:00Z'
+        }
+      ],
+      pendingReviews: []
     };
 
     let OFFERS_STATE = JSON.parse(JSON.stringify(DEFAULT_OFFERS));
@@ -1603,15 +1826,38 @@
         closedMessage: String(rawStore.closedMessage || 'Kitchen Closed Today • Back Soon').trim().slice(0, 120) || 'Kitchen Closed Today • Back Soon',
         zomatoUrl: sanitizeExternalUrl(rawStore.zomatoUrl !== undefined ? rawStore.zomatoUrl : CONFIG.zomatoStoreUrl),
         instagramUrl: sanitizeExternalUrl(rawStore.instagramUrl !== undefined ? rawStore.instagramUrl : CONFIG.instagramUrl),
-        fssaiNumber: sanitizeFssaiNumber(rawStore.fssaiNumber !== undefined ? rawStore.fssaiNumber : CONFIG.fssaiNumber)
+        fssaiNumber: sanitizeFssaiNumber(rawStore.fssaiNumber !== undefined ? rawStore.fssaiNumber : CONFIG.fssaiNumber),
+        googleReviewUrl: sanitizeExternalUrl(rawStore.googleReviewUrl || ''),
+        reviewsEndpoint: sanitizeExternalUrl(rawStore.reviewsEndpoint || '')
       };
+
+      const sanitizeReviewList = (arr, fallbackList) => {
+        if (!Array.isArray(arr)) return JSON.parse(JSON.stringify(fallbackList));
+        return arr
+          .slice(0, 50)
+          .map((r, i) => ({
+            id: sanitizeCartId(r && r.id ? r.id : `rev-${Date.now()}-${i}`),
+            name: String((r && r.name) || '').trim().slice(0, 50),
+            area: String((r && r.area) || 'Pune').trim().slice(0, 40) || 'Pune',
+            rating: Math.min(5, Math.max(1, Math.round(Number(r && r.rating) || 5))),
+            ordered: String((r && r.ordered) || 'The OG Dessert Co').trim().slice(0, 60) || 'The OG Dessert Co',
+            quote: String((r && r.quote) || '').trim().slice(0, 320),
+            createdAt: String((r && r.createdAt) || new Date().toISOString()).slice(0, 40)
+          }))
+          .filter(r => r.name.length > 0 && r.quote.length > 0);
+      };
+
+      const reviews = sanitizeReviewList(data.reviews, DEFAULT_OFFERS.reviews);
+      const pendingReviews = sanitizeReviewList(data.pendingReviews, []);
 
       return {
         offersEnabled: data.offersEnabled !== false,
         freeDeliveryThreshold: Math.min(50000, Math.max(0, Math.round(Number(data.freeDeliveryThreshold) || 0))),
         coupons,
         menuOverrides,
-        storeSettings
+        storeSettings,
+        reviews,
+        pendingReviews
       };
     }
 
@@ -1726,6 +1972,7 @@
       updateLiveKitchenStatus();
       syncStoreLinksUI();
       renderOffersUI();
+      renderReviews();
       renderMenu();
       renderCart();
     }
@@ -1893,6 +2140,13 @@
       if (!adminDraftOffers.storeSettings) {
         adminDraftOffers.storeSettings = JSON.parse(JSON.stringify(DEFAULT_OFFERS.storeSettings));
       }
+      if (!Array.isArray(adminDraftOffers.reviews)) {
+        adminDraftOffers.reviews = JSON.parse(JSON.stringify(DEFAULT_OFFERS.reviews));
+      }
+      if (!Array.isArray(adminDraftOffers.pendingReviews)) {
+        adminDraftOffers.pendingReviews = [];
+      }
+      mergeLocalPendingReviewsIntoDraft();
 
       document.getElementById('admin-modal-subtitle').textContent = 'Owner Control Panel';
       document.getElementById('admin-modal-title').textContent = 'Admin — Store Manager';
@@ -1908,16 +2162,17 @@
 
     function switchAdminTab(tab) {
       resetAdminIdleTimer();
-      activeAdminTab = ['discounts', 'menu', 'store'].includes(tab) ? tab : 'discounts';
+      activeAdminTab = ['discounts', 'menu', 'reviews', 'store'].includes(tab) ? tab : 'discounts';
 
       const tabs = {
         discounts: { btn: 'admin-tab-btn-discounts', panel: 'admin-panel-discounts' },
         menu: { btn: 'admin-tab-btn-menu', panel: 'admin-panel-menu' },
+        reviews: { btn: 'admin-tab-btn-reviews', panel: 'admin-panel-reviews' },
         store: { btn: 'admin-tab-btn-store', panel: 'admin-panel-store' }
       };
 
-      const activeClass = 'py-2 px-2.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all bg-deep-sage text-ivory shadow-soft';
-      const inactiveClass = 'py-2 px-2.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all bg-ivory border border-deep-sage/15 text-deep-sage hover:border-gold';
+      const activeClass = 'py-2 px-2.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all bg-deep-sage text-ivory shadow-soft inline-flex items-center justify-center gap-1.5';
+      const inactiveClass = 'py-2 px-2.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all bg-ivory border border-deep-sage/15 text-deep-sage hover:border-gold inline-flex items-center justify-center gap-1.5';
 
       Object.entries(tabs).forEach(([key, ids]) => {
         const isCurrent = key === activeAdminTab;
@@ -1928,6 +2183,10 @@
       });
 
       if (activeAdminTab === 'menu') renderAdminMenuEditor();
+      if (activeAdminTab === 'reviews') {
+        renderAdminReviewsManager();
+        syncPendingReviewsFromEndpoint(true);
+      }
       if (activeAdminTab === 'store') renderAdminStoreSettings();
     }
 
@@ -2127,6 +2386,7 @@
       }
 
       renderAdminMenuEditor();
+      renderAdminReviewsManager();
       renderAdminStoreSettings();
     }
 
@@ -2185,7 +2445,7 @@
         adminDraftOffers.storeSettings.forceOpen = Boolean(value);
       } else if (field === 'closedMessage') {
         adminDraftOffers.storeSettings.closedMessage = String(value || '').slice(0, 120);
-      } else if (field === 'zomatoUrl' || field === 'instagramUrl') {
+      } else if (field === 'zomatoUrl' || field === 'instagramUrl' || field === 'googleReviewUrl' || field === 'reviewsEndpoint') {
         adminDraftOffers.storeSettings[field] = String(value || '').trim().slice(0, 300);
       } else if (field === 'fssaiNumber') {
         adminDraftOffers.storeSettings.fssaiNumber = sanitizeFssaiNumber(value);
@@ -2196,7 +2456,13 @@
       resetAdminIdleTimer();
       if (!adminDraftOffers || !adminDraftOffers.storeSettings) return;
       adminDraftOffers.storeSettings[field] = '';
-      const inputId = field === 'zomatoUrl' ? 'admin-zomato-url' : 'admin-instagram-url';
+      const inputMap = {
+        zomatoUrl: 'admin-zomato-url',
+        instagramUrl: 'admin-instagram-url',
+        googleReviewUrl: 'admin-google-review-url',
+        reviewsEndpoint: 'admin-reviews-endpoint'
+      };
+      const inputId = inputMap[field] || 'admin-zomato-url';
       const el = document.getElementById(inputId);
       if (el) el.value = '';
     }
@@ -2423,6 +2689,7 @@
 
         OFFERS_STATE = cleanedPayload;
         adminDraftOffers = JSON.parse(JSON.stringify(cleanedPayload));
+        saveLocalPendingReviews(cleanedPayload.pendingReviews || []);
         applyMenuOverrides();
 
         if (appliedCouponCode && !getActiveCouponByCode(appliedCouponCode)) {
@@ -2432,6 +2699,7 @@
         updateLiveKitchenStatus();
         syncStoreLinksUI();
         renderOffersUI();
+        renderReviews();
         renderMenu();
         renderCart();
         renderAdminDashboard();
@@ -2808,7 +3076,7 @@
     let selectedDeliverySlot = DELIVERY_SLOTS[0];
 
     function syncBodyScrollLock() {
-      const overlayIds = ['lightbox-modal', 'customizer-modal', 'whatsapp-modal', 'zomato-modal', 'quick-menu-modal', 'admin-modal'];
+      const overlayIds = ['lightbox-modal', 'customizer-modal', 'whatsapp-modal', 'zomato-modal', 'quick-menu-modal', 'admin-modal', 'review-modal'];
       const anyModalOpen = overlayIds.some(id => {
         const el = document.getElementById(id);
         return el && !el.classList.contains('hidden');
@@ -2852,6 +3120,20 @@
       document.querySelectorAll('.js-fssai-number').forEach(el => {
         el.textContent = fssaiNum;
       });
+
+      const googleUrl = sanitizeExternalUrl(
+        (OFFERS_STATE.storeSettings && OFFERS_STATE.storeSettings.googleReviewUrl) || ''
+      );
+      const googleBtn = document.getElementById('google-review-btn');
+      const googleCta = document.getElementById('rev-google-cta-link');
+      if (googleBtn) {
+        googleBtn.classList.toggle('hidden', !googleUrl);
+        if (googleUrl) googleBtn.href = googleUrl;
+      }
+      if (googleCta) {
+        googleCta.classList.toggle('hidden', !googleUrl);
+        if (googleUrl) googleCta.href = googleUrl;
+      }
     }
 
     function renderBrandAssets() {
@@ -2882,27 +3164,410 @@
       syncStoreLinksUI();
     }
 
+    let selectedCustomerRating = 5;
+    let activeAdminReviewSubTab = 'pending';
+
+    function getLiveApprovedReviews() {
+      return Array.isArray(OFFERS_STATE.reviews) && OFFERS_STATE.reviews.length > 0
+        ? OFFERS_STATE.reviews
+        : DEFAULT_OFFERS.reviews;
+    }
+
+    function loadLocalPendingReviews() {
+      try {
+        const raw = localStorage.getItem(CONFIG.pendingReviewsStorageKey);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) { return []; }
+    }
+
+    function saveLocalPendingReviews(list) {
+      try { localStorage.setItem(CONFIG.pendingReviewsStorageKey, JSON.stringify((list || []).slice(0, 50))); } catch (e) {}
+    }
+
+    function mergeLocalPendingReviewsIntoDraft() {
+      if (!adminDraftOffers) return;
+      if (!Array.isArray(adminDraftOffers.pendingReviews)) adminDraftOffers.pendingReviews = [];
+      const approvedIds = new Set((adminDraftOffers.reviews || []).map(r => r.id));
+      const existingIds = new Set(adminDraftOffers.pendingReviews.map(r => r.id));
+      const localPending = loadLocalPendingReviews();
+      localPending.forEach(r => {
+        if (r && r.id && !approvedIds.has(r.id) && !existingIds.has(r.id)) {
+          adminDraftOffers.pendingReviews.unshift(r);
+          existingIds.add(r.id);
+        }
+      });
+    }
+
     function renderReviews() {
       const grid = document.getElementById('reviews-grid');
+      const avgText = document.getElementById('reviews-avg-text');
       if (!grid) return;
-      grid.innerHTML = REVIEWS.map(r => `
-        <article class="review-card rounded-3xl bg-ivory border border-deep-sage/12 p-6 flex flex-col justify-between gap-4 shadow-soft">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-gold text-sm tracking-wider">${'★'.repeat(r.rating)}</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-cream text-[10px] font-semibold text-deep-sage">${escapeHTML(r.ordered)}</span>
+      const list = getLiveApprovedReviews();
+      if (avgText && list.length > 0) {
+        const avg = (list.reduce((sum, r) => sum + (Number(r.rating) || 5), 0) / list.length).toFixed(1);
+        avgText.textContent = `${avg} / 5 (${list.length} Review${list.length > 1 ? 's' : ''})`;
+      }
+      grid.innerHTML = list.map(r => {
+        const stars = Math.min(5, Math.max(1, Math.round(Number(r.rating) || 5)));
+        return `
+          <article class="review-card rounded-3xl bg-ivory border border-deep-sage/12 p-6 flex flex-col justify-between gap-4 shadow-soft">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-gold text-sm tracking-wider" aria-label="${stars} out of 5 stars">${'★'.repeat(stars)}${'☆'.repeat(5 - stars)}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-cream text-[10px] font-semibold text-deep-sage truncate max-w-[160px]">${escapeHTML(r.ordered || 'The OG Dessert Co')}</span>
+              </div>
+              <p class="text-xs sm:text-sm text-deep-sage/85 leading-relaxed">“${escapeHTML(r.quote)}”</p>
             </div>
-            <p class="text-xs sm:text-sm text-deep-sage/85 leading-relaxed">“${escapeHTML(r.quote)}”</p>
-          </div>
-          <div class="pt-3 border-t border-deep-sage/10 flex items-center justify-between">
-            <div>
-              <p class="font-serif text-sm font-semibold text-forest-dark">${escapeHTML(r.name)}</p>
-              <p class="text-[11px] text-sage">${escapeHTML(r.area)}, Pune</p>
+            <div class="pt-3 border-t border-deep-sage/10 flex items-center justify-between">
+              <div>
+                <p class="font-serif text-sm font-semibold text-forest-dark">${escapeHTML(r.name)}</p>
+                <p class="text-[11px] text-sage">${escapeHTML(r.area || 'Pune')}${String(r.area || '').toLowerCase().includes('pune') ? '' : ', Pune'}</p>
+              </div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">Verified</span>
             </div>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">Verified</span>
-          </div>
-        </article>
-      `).join('');
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openReviewModal() {
+      const form = document.getElementById('customer-review-form');
+      const success = document.getElementById('customer-review-success');
+      const orderedSelect = document.getElementById('rev-cust-ordered');
+      if (orderedSelect) {
+        orderedSelect.innerHTML = MENU_ITEMS.map(item =>
+          `<option value="${escapeHTML(item.name)}">${escapeHTML(item.name)}</option>`
+        ).join('');
+      }
+      const saved = loadCustomerDetails();
+      const nameEl = document.getElementById('rev-cust-name');
+      const areaEl = document.getElementById('rev-cust-area');
+      const quoteEl = document.getElementById('rev-cust-quote');
+      if (nameEl) nameEl.value = saved.name || '';
+      if (areaEl && saved.area) areaEl.value = saved.area;
+      if (quoteEl) quoteEl.value = '';
+      setReviewRating(5);
+
+      if (form) form.classList.remove('hidden');
+      if (success) success.classList.add('hidden');
+
+      const modal = document.getElementById('review-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      syncBodyScrollLock();
+    }
+
+    function closeReviewModal() {
+      const modal = document.getElementById('review-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      syncBodyScrollLock();
+    }
+
+    function setReviewRating(val) {
+      selectedCustomerRating = Math.min(5, Math.max(1, Number(val) || 5));
+      document.querySelectorAll('#review-star-picker button[data-star]').forEach(btn => {
+        const starNum = Number(btn.dataset.star);
+        btn.classList.toggle('text-gold', starNum <= selectedCustomerRating);
+        btn.classList.toggle('text-deep-sage/25', starNum > selectedCustomerRating);
+      });
+      const label = document.getElementById('review-rating-label');
+      if (label) label.textContent = `${selectedCustomerRating} / 5`;
+    }
+
+    async function submitCustomerReview(event) {
+      event.preventDefault();
+      const name = (document.getElementById('rev-cust-name')?.value || '').trim().slice(0, 50);
+      const area = (document.getElementById('rev-cust-area')?.value || 'Pimple Saudagar').trim().slice(0, 40);
+      const ordered = (document.getElementById('rev-cust-ordered')?.value || 'The OG Dessert Co').trim().slice(0, 60);
+      const quote = (document.getElementById('rev-cust-quote')?.value || '').trim().slice(0, 320);
+      const submitBtn = document.getElementById('rev-submit-btn');
+
+      if (!name || !quote) {
+        showToast('Please enter your name and review.');
+        return;
+      }
+
+      const newReview = {
+        id: `rev-${Date.now()}`,
+        name,
+        area,
+        rating: selectedCustomerRating,
+        ordered,
+        quote,
+        createdAt: new Date().toISOString()
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting...';
+
+      // Save to local pending queue so it appears in Admin → Reviews on this device immediately
+      const localList = loadLocalPendingReviews();
+      localList.unshift(newReview);
+      saveLocalPendingReviews(localList);
+
+      // Also POST to optional Google Apps Script / Webhook URL if configured in Admin
+      const endpoint = sanitizeExternalUrl((OFFERS_STATE.storeSettings && OFFERS_STATE.storeSettings.reviewsEndpoint) || '');
+      let sentRemote = false;
+      if (endpoint) {
+        try {
+          await fetch(endpoint, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'submit', review: newReview })
+          });
+          sentRemote = true;
+        } catch (e) {}
+      }
+
+      // Prepare WhatsApp notification link so owner always gets notified
+      const waText = [
+        'New Customer Review (Pending Approval) ★',
+        `Name: ${name}`,
+        `Area: ${area}`,
+        `Rating: ${selectedCustomerRating}/5`,
+        `Ordered: ${ordered}`,
+        `Review: "${quote}"`
+      ].join('\n');
+      const waLink = document.getElementById('rev-whatsapp-notify-link');
+      if (waLink) {
+        waLink.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(waText)}`;
+      }
+
+      const successMsg = document.getElementById('customer-review-success-msg');
+      if (successMsg) {
+        successMsg.textContent = sentRemote
+          ? 'Your review has been submitted to our admin inbox for approval. Once approved, it will appear live on the website automatically.'
+          : 'Your review is saved for approval! Tap below to also send a copy on WhatsApp so our kitchen can approve and publish it right away.';
+      }
+
+      document.getElementById('customer-review-form').classList.add('hidden');
+      document.getElementById('customer-review-success').classList.remove('hidden');
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit Review for Approval';
+      trackEvent('submit_review', { rating: selectedCustomerRating });
+      showToast('Review submitted for approval!');
+    }
+
+    async function syncPendingReviewsFromEndpoint(silent = false) {
+      if (!adminDraftOffers || !adminDraftOffers.storeSettings) return;
+      const endpoint = sanitizeExternalUrl(adminDraftOffers.storeSettings.reviewsEndpoint || '');
+      if (!endpoint) {
+        if (!silent) showToast('Add a Review Inbox Webhook URL first');
+        return;
+      }
+      try {
+        const sep = endpoint.includes('?') ? '&' : '?';
+        const res = await fetch(`${endpoint}${sep}action=list&t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error('Failed to fetch');
+        const data = await res.json();
+        const incoming = Array.isArray(data) ? data : (Array.isArray(data.pendingReviews) ? data.pendingReviews : []);
+        const approvedIds = new Set((adminDraftOffers.reviews || []).map(r => r.id));
+        const pendingIds = new Set((adminDraftOffers.pendingReviews || []).map(r => r.id));
+        let added = 0;
+        incoming.forEach((r, i) => {
+          const clean = {
+            id: sanitizeCartId(r && r.id ? r.id : `rev-remote-${Date.now()}-${i}`),
+            name: String((r && r.name) || '').trim().slice(0, 50),
+            area: String((r && r.area) || 'Pune').trim().slice(0, 40) || 'Pune',
+            rating: Math.min(5, Math.max(1, Math.round(Number(r && r.rating) || 5))),
+            ordered: String((r && r.ordered) || 'The OG Dessert Co').trim().slice(0, 60),
+            quote: String((r && r.quote) || '').trim().slice(0, 320),
+            createdAt: String((r && r.createdAt) || new Date().toISOString()).slice(0, 40)
+          };
+          if (clean.name && clean.quote && !approvedIds.has(clean.id) && !pendingIds.has(clean.id)) {
+            adminDraftOffers.pendingReviews.unshift(clean);
+            pendingIds.add(clean.id);
+            added += 1;
+          }
+        });
+        renderAdminReviewsManager();
+        if (!silent) showToast(added > 0 ? `${added} new pending review(s) synced!` : 'No new pending reviews');
+      } catch (e) {
+        if (!silent) showToast('Could not sync from webhook URL');
+      }
+    }
+
+    function switchAdminReviewSubTab(subTab) {
+      activeAdminReviewSubTab = subTab === 'approved' ? 'approved' : 'pending';
+      const pBtn = document.getElementById('admin-rev-subtab-pending');
+      const aBtn = document.getElementById('admin-rev-subtab-approved');
+      const pList = document.getElementById('admin-reviews-pending-list');
+      const aList = document.getElementById('admin-reviews-approved-list');
+
+      if (pBtn) {
+        pBtn.className = activeAdminReviewSubTab === 'pending'
+          ? 'px-3 py-1.5 rounded-lg text-[11px] font-bold bg-amber-100 text-amber-900 transition-all'
+          : 'px-3 py-1.5 rounded-lg text-[11px] font-bold text-deep-sage/75 hover:text-forest-dark transition-all';
+      }
+      if (aBtn) {
+        aBtn.className = activeAdminReviewSubTab === 'approved'
+          ? 'px-3 py-1.5 rounded-lg text-[11px] font-bold bg-emerald-100 text-emerald-900 transition-all'
+          : 'px-3 py-1.5 rounded-lg text-[11px] font-bold text-deep-sage/75 hover:text-forest-dark transition-all';
+      }
+      if (pList) pList.classList.toggle('hidden', activeAdminReviewSubTab !== 'pending');
+      if (aList) aList.classList.toggle('hidden', activeAdminReviewSubTab !== 'approved');
+    }
+
+    function renderAdminReviewsManager() {
+      if (!adminDraftOffers) return;
+      if (!Array.isArray(adminDraftOffers.reviews)) adminDraftOffers.reviews = JSON.parse(JSON.stringify(DEFAULT_OFFERS.reviews));
+      if (!Array.isArray(adminDraftOffers.pendingReviews)) adminDraftOffers.pendingReviews = [];
+
+      const st = adminDraftOffers.storeSettings || {};
+      const gInput = document.getElementById('admin-google-review-url');
+      const eInput = document.getElementById('admin-reviews-endpoint');
+      if (gInput && document.activeElement !== gInput) gInput.value = st.googleReviewUrl || '';
+      if (eInput && document.activeElement !== eInput) eInput.value = st.reviewsEndpoint || '';
+
+      const pending = adminDraftOffers.pendingReviews;
+      const approved = adminDraftOffers.reviews;
+
+      const tabBadge = document.getElementById('admin-pending-reviews-badge');
+      if (tabBadge) {
+        tabBadge.textContent = pending.length;
+        tabBadge.classList.toggle('hidden', pending.length === 0);
+      }
+
+      const pBtn = document.getElementById('admin-rev-subtab-pending');
+      const aBtn = document.getElementById('admin-rev-subtab-approved');
+      if (pBtn) pBtn.textContent = `Pending Approval (${pending.length})`;
+      if (aBtn) aBtn.textContent = `Live on Site (${approved.length})`;
+
+      const pList = document.getElementById('admin-reviews-pending-list');
+      if (pList) {
+        pList.innerHTML = pending.length === 0
+          ? `<div class="p-6 rounded-2xl bg-cream/70 border border-dashed border-deep-sage/20 text-center text-xs text-deep-sage/75">No pending customer reviews right now.</div>`
+          : pending.map((r, idx) => `
+            <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <p class="font-serif text-sm font-semibold text-forest-dark">${escapeHTML(r.name)} <span class="font-sans text-[11px] font-normal text-sage">• ${escapeHTML(r.area || 'Pune')}</span></p>
+                  <p class="text-[11px] text-gold font-semibold">${'★'.repeat(Math.min(5, Math.max(1, r.rating || 5)))} <span class="text-deep-sage/70 font-normal">• ${escapeHTML(r.ordered || '')}</span></p>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold uppercase tracking-wider shrink-0">Pending</span>
+              </div>
+              <p class="text-xs text-deep-sage/85 leading-relaxed">“${escapeHTML(r.quote)}”</p>
+              <div class="flex items-center gap-2 pt-1">
+                <button type="button" onclick="approvePendingReview(${idx})" class="flex-1 py-2 rounded-xl bg-emerald-700 text-ivory text-xs font-bold hover:bg-emerald-800 transition-colors">
+                  ✓ Approve &amp; Move Live
+                </button>
+                <button type="button" onclick="rejectPendingReview(${idx})" class="px-3.5 py-2 rounded-xl bg-ivory border border-red-200 text-red-700 text-xs font-semibold hover:bg-red-50 transition-colors">
+                  Reject
+                </button>
+              </div>
+            </div>
+          `).join('');
+      }
+
+      const aList = document.getElementById('admin-reviews-approved-list');
+      if (aList) {
+        aList.innerHTML = approved.length === 0
+          ? `<div class="p-6 rounded-2xl bg-cream/70 border border-dashed border-deep-sage/20 text-center text-xs text-deep-sage/75">No live reviews yet. Approve a pending review or click <strong>+ Add Review</strong>.</div>`
+          : approved.map((r, idx) => `
+            <div class="p-4 rounded-2xl bg-cream/75 border border-deep-sage/12 space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <p class="font-serif text-sm font-semibold text-forest-dark">${escapeHTML(r.name)} <span class="font-sans text-[11px] font-normal text-sage">• ${escapeHTML(r.area || 'Pune')}</span></p>
+                  <p class="text-[11px] text-gold font-semibold">${'★'.repeat(Math.min(5, Math.max(1, r.rating || 5)))} <span class="text-deep-sage/70 font-normal">• ${escapeHTML(r.ordered || '')}</span></p>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold uppercase tracking-wider shrink-0">Live</span>
+              </div>
+              <p class="text-xs text-deep-sage/85 leading-relaxed">“${escapeHTML(r.quote)}”</p>
+              <div class="flex items-center gap-2 pt-1">
+                <button type="button" onclick="moveReviewToPending(${idx})" class="px-3 py-1.5 rounded-xl bg-ivory border border-deep-sage/15 text-deep-sage text-[11px] font-semibold hover:border-gold transition-colors">
+                  Move to Pending
+                </button>
+                <button type="button" onclick="deleteApprovedReview(${idx})" class="px-3 py-1.5 rounded-xl bg-ivory border border-red-200 text-red-700 text-[11px] font-semibold hover:bg-red-50 transition-colors">
+                  Delete
+                </button>
+              </div>
+            </div>
+          `).join('');
+      }
+
+      switchAdminReviewSubTab(activeAdminReviewSubTab);
+    }
+
+    function approvePendingReview(idx) {
+      resetAdminIdleTimer();
+      if (!adminDraftOffers || !adminDraftOffers.pendingReviews[idx]) return;
+      const [rev] = adminDraftOffers.pendingReviews.splice(idx, 1);
+      adminDraftOffers.reviews.unshift(rev);
+      saveLocalPendingReviews(adminDraftOffers.pendingReviews);
+      renderAdminReviewsManager();
+      showToast('Approved! Click "Save & Publish Live" to post on site.');
+    }
+
+    function rejectPendingReview(idx) {
+      resetAdminIdleTimer();
+      if (!adminDraftOffers || !adminDraftOffers.pendingReviews[idx]) return;
+      adminDraftOffers.pendingReviews.splice(idx, 1);
+      saveLocalPendingReviews(adminDraftOffers.pendingReviews);
+      renderAdminReviewsManager();
+      showToast('Pending review removed.');
+    }
+
+    function moveReviewToPending(idx) {
+      resetAdminIdleTimer();
+      if (!adminDraftOffers || !adminDraftOffers.reviews[idx]) return;
+      const [rev] = adminDraftOffers.reviews.splice(idx, 1);
+      adminDraftOffers.pendingReviews.unshift(rev);
+      renderAdminReviewsManager();
+      showToast('Moved to Pending. Click "Save & Publish Live" to update.');
+    }
+
+    function deleteApprovedReview(idx) {
+      resetAdminIdleTimer();
+      if (!adminDraftOffers || !adminDraftOffers.reviews[idx]) return;
+      adminDraftOffers.reviews.splice(idx, 1);
+      renderAdminReviewsManager();
+      showToast('Review deleted. Click "Save & Publish Live" to update.');
+    }
+
+    function openAdminAddReviewForm() {
+      resetAdminIdleTimer();
+      document.getElementById('admin-add-review-form')?.classList.remove('hidden');
+    }
+
+    function closeAdminAddReviewForm() {
+      document.getElementById('admin-add-review-form')?.classList.add('hidden');
+    }
+
+    function saveAdminNewReview() {
+      resetAdminIdleTimer();
+      if (!adminDraftOffers) return;
+      const name = (document.getElementById('admin-new-rev-name')?.value || '').trim().slice(0, 50);
+      const area = (document.getElementById('admin-new-rev-area')?.value || 'Pimple Saudagar').trim().slice(0, 40);
+      const rating = Math.min(5, Math.max(1, Number(document.getElementById('admin-new-rev-rating')?.value) || 5));
+      const ordered = (document.getElementById('admin-new-rev-ordered')?.value || 'The OG Dessert Co').trim().slice(0, 60);
+      const quote = (document.getElementById('admin-new-rev-quote')?.value || '').trim().slice(0, 320);
+
+      if (!name || !quote) {
+        showToast('Name and review text are required.');
+        return;
+      }
+
+      adminDraftOffers.reviews.unshift({
+        id: `rev-admin-${Date.now()}`,
+        name,
+        area: area || 'Pune',
+        rating,
+        ordered: ordered || 'The OG Dessert Co',
+        quote,
+        createdAt: new Date().toISOString()
+      });
+
+      document.getElementById('admin-new-rev-name').value = '';
+      document.getElementById('admin-new-rev-ordered').value = '';
+      document.getElementById('admin-new-rev-quote').value = '';
+      closeAdminAddReviewForm();
+      activeAdminReviewSubTab = 'approved';
+      renderAdminReviewsManager();
+      showToast('Added! Click "Save & Publish Live" to show on site.');
     }
 
     function handleInstagramClick() {
@@ -3777,6 +4442,7 @@
       if (e.key !== 'Escape') return;
       if (!document.getElementById('admin-modal').classList.contains('hidden')) return closeAdminModal();
       if (!document.getElementById('whatsapp-modal').classList.contains('hidden')) return closeWhatsAppModal();
+      if (!document.getElementById('review-modal').classList.contains('hidden')) return closeReviewModal();
       if (!document.getElementById('zomato-modal').classList.contains('hidden')) return closeZomatoModal();
       if (!document.getElementById('lightbox-modal').classList.contains('hidden')) return closeLightbox();
       if (!document.getElementById('customizer-modal').classList.contains('hidden')) return closeCustomizer();
