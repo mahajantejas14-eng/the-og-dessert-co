@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#3F4F3E" />
 
   <!-- Security Headers (CSP & Referrer Policy) -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://script.google.com https://script.googleusercontent.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://www.clarity.ms https://*.clarity.ms https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://script.google.com https://script.googleusercontent.com https://www.clarity.ms https://*.clarity.ms https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
 
   <!-- Preload Company Logo for Instant Launch -->
@@ -505,6 +505,25 @@
       <!-- Sticky Category Filter Pills -->
       <div class="sticky top-20 z-30 -mx-4 px-4 sm:mx-0 sm:px-0 py-3 bg-cream/90 backdrop-blur-md border-b border-gold/15 mb-6">
         <div id="category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
+      </div>
+
+      <!-- Repeat Last Order Bar (auto-shown for returning customers) -->
+      <div id="repeat-order-banner" class="hidden mb-6 rounded-2xl bg-gradient-to-r from-ivory via-gold-light/55 to-ivory border border-gold/45 px-4 sm:px-5 py-3.5 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-full bg-forest-dark text-gold text-[10px] font-bold uppercase tracking-wider">Welcome Back</span>
+            <span id="repeat-order-date" class="text-[11px] text-sage font-medium"></span>
+          </div>
+          <p id="repeat-order-summary" class="text-xs sm:text-sm font-semibold text-forest-dark mt-1 truncate"></p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="repeatLastOrder()" class="px-4 py-2 rounded-full bg-deep-sage text-ivory text-xs font-semibold hover:bg-forest-dark transition-all shadow-soft">
+            ↺ Repeat Last Order
+          </button>
+          <button type="button" onclick="dismissLastOrderBanner()" aria-label="Dismiss last order" class="p-1.5 rounded-full text-deep-sage/55 hover:text-deep-sage hover:bg-deep-sage/10 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
       </div>
 
       <!-- Menu Cards Container -->
@@ -1436,7 +1455,7 @@
 
       <div class="flex gap-2.5">
         <button onclick="copyWhatsAppOrder()" class="flex-1 py-3 rounded-full bg-ivory border border-gold/60 text-forest-dark text-xs font-semibold hover:bg-gold-light/60 transition-all">Copy Order</button>
-        <a id="whatsapp-direct-link" href="#" target="_blank" rel="noopener noreferrer" onclick="trackEvent('whatsapp_order_sent')" class="flex-1 py-3 rounded-full bg-deep-sage text-ivory text-xs font-semibold text-center hover:bg-forest-dark transition-all shadow-soft">Send on WhatsApp</a>
+        <a id="whatsapp-direct-link" href="#" target="_blank" rel="noopener noreferrer" onclick="saveLastOrderFromCart(); trackEvent('whatsapp_order_sent')" class="flex-1 py-3 rounded-full bg-deep-sage text-ivory text-xs font-semibold text-center hover:bg-forest-dark transition-all shadow-soft">Send on WhatsApp</a>
       </div>
     </div>
   </div>
@@ -1613,6 +1632,7 @@
       customerStorageKey: 'og_dessert_co_customer_v1',
       couponStorageKey: 'og_dessert_co_coupon_v1',
       pendingReviewsStorageKey: 'og_dessert_co_pending_reviews_v1',
+      lastOrderStorageKey: 'og_dessert_co_last_order_v1',
       legacyAdminLocalKey: 'og_dessert_co_admin_v1',
       adminSessionKey: 'og_dessert_co_admin_sess_v2',
       adminLockKey: 'og_dessert_co_admin_lock_v2',
@@ -1973,6 +1993,7 @@
       syncStoreLinksUI();
       renderOffersUI();
       renderReviews();
+      renderRepeatOrderUI();
       renderMenu();
       renderCart();
     }
@@ -3064,6 +3085,139 @@
       try { localStorage.setItem(CONFIG.customerStorageKey, JSON.stringify(details)); } catch (e) {}
     }
 
+    function loadLastOrderFromStorage() {
+      try {
+        const raw = localStorage.getItem(CONFIG.lastOrderStorageKey);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.items) || parsed.items.length === 0) return null;
+        return parsed;
+      } catch (e) { return null; }
+    }
+
+    function saveLastOrderFromCart() {
+      if (!cart || cart.length === 0) return;
+      try {
+        const snapshot = {
+          savedAt: new Date().toISOString(),
+          total: calculateCartTotals().grandTotal,
+          items: cart.map(i => ({
+            cartId: i.cartId,
+            id: i.id,
+            qty: i.qty,
+            tubId: i.tubId || null,
+            brownies: i.brownies || null
+          }))
+        };
+        localStorage.setItem(CONFIG.lastOrderStorageKey, JSON.stringify(snapshot));
+        renderRepeatOrderUI();
+      } catch (e) {}
+    }
+
+    function getLastOrderDisplayInfo() {
+      const last = loadLastOrderFromStorage();
+      if (!last) return null;
+      const validItems = [];
+      let totalQty = 0;
+      for (const entry of last.items) {
+        const item = MENU_ITEMS.find(m => m.id === entry.id);
+        if (!item || item.outOfStock) continue;
+        const qty = Math.min(50, Math.max(1, Math.floor(Number(entry.qty) || 1)));
+        totalQty += qty;
+        validItems.push({ entry, item, qty });
+      }
+      if (validItems.length === 0) return null;
+      const label = validItems.map(v => `${v.qty}x ${v.item.name}`).join(', ');
+      let dateLabel = '';
+      if (last.savedAt) {
+        try {
+          dateLabel = new Date(last.savedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+        } catch (e) {}
+      }
+      return { validItems, totalQty, label, dateLabel };
+    }
+
+    function renderRepeatOrderUI() {
+      const banner = document.getElementById('repeat-order-banner');
+      if (!banner) return;
+      const info = getLastOrderDisplayInfo();
+      if (!info || banner.dataset.dismissed === '1') {
+        banner.classList.add('hidden');
+        return;
+      }
+      const summaryEl = document.getElementById('repeat-order-summary');
+      const dateEl = document.getElementById('repeat-order-date');
+      if (summaryEl) summaryEl.textContent = info.label;
+      if (dateEl) dateEl.textContent = info.dateLabel ? `Ordered ${info.dateLabel}` : 'Last Order';
+      banner.classList.remove('hidden');
+    }
+
+    function dismissLastOrderBanner() {
+      const banner = document.getElementById('repeat-order-banner');
+      if (!banner) return;
+      banner.dataset.dismissed = '1';
+      banner.classList.add('hidden');
+    }
+
+    function repeatLastOrder() {
+      const info = getLastOrderDisplayInfo();
+      if (!info) {
+        showToast('Previous items are currently out of stock.');
+        return;
+      }
+      let addedCount = 0;
+      const last = loadLastOrderFromStorage();
+      const skipped = last ? Math.max(0, last.items.length - info.validItems.length) : 0;
+
+      for (const { entry, item, qty } of info.validItems) {
+        if (entry.cartId && String(entry.cartId).startsWith('datenight-') && item.id === 'combo-datenight' && entry.tubId && entry.brownies) {
+          const verified = computeCustomDateNightPrice(entry.tubId, entry.brownies);
+          if (verified) {
+            cart.push({
+              cartId: `datenight-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+              id: item.id,
+              name: 'Date Night Box (Custom)',
+              price: verified.price,
+              qty,
+              meta: verified.meta,
+              tubId: entry.tubId,
+              brownies: { ...entry.brownies },
+              image: item.image,
+              category: item.category
+            });
+            addedCount += qty;
+            continue;
+          }
+        }
+        const existing = cart.find(c => c.cartId === item.id);
+        if (existing) existing.qty = Math.min(50, existing.qty + qty);
+        else {
+          cart.push({
+            cartId: item.id,
+            id: item.id,
+            name: item.name,
+            price: item.price,
+            qty,
+            meta: item.weight,
+            image: item.image,
+            category: item.category
+          });
+        }
+        addedCount += qty;
+      }
+
+      if (addedCount === 0) {
+        showToast('Could not restore last order right now.');
+        return;
+      }
+      saveCartToStorage();
+      renderMenu();
+      renderCart();
+      toggleCart(true);
+      trackEvent('repeat_last_order', { items_count: addedCount });
+      showToast(skipped > 0 ? `Added ${addedCount} item(s) (${skipped} sold out skipped)` : `Last order added to bag!`);
+    }
+
     let activeCategory = 'All';
     let searchQuery = '';
     let bestsellersOnly = false;
@@ -3729,7 +3883,7 @@
           </div>
 
           <div class="relative shrink-0 w-28 sm:w-32 pb-3">
-            <div onclick="openLightbox('${item.id}')" role="button" tabindex="0" aria-label="Zoom ${escapeHTML(item.name)} photo" class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden border border-gold/25 bg-cream img-shimmer cursor-zoom-in group shadow-soft ${isOos ? 'grayscale opacity-70' : ''}">
+            <div onclick="openLightbox('${item.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('${item.id}');}" role="button" tabindex="0" aria-label="Zoom ${escapeHTML(item.name)} photo" class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden border border-gold/25 bg-cream img-shimmer cursor-zoom-in group shadow-soft focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 ${isOos ? 'grayscale opacity-70' : ''}">
               ${renderSmartImageHTML(item.image, item.name, 'item', item.category, 'w-full h-full object-cover transition-transform duration-300 group-hover:scale-105')}
             </div>
             <div class="absolute bottom-0 left-1/2 -translate-x-1/2">${overlayControl}</div>
@@ -4052,7 +4206,10 @@
             <div class="w-16 h-16 rounded-full bg-cream flex items-center justify-center text-gold text-2xl">✦</div>
             <h4 class="font-serif text-lg font-semibold text-forest-dark">Your bag is empty</h4>
             <p class="text-xs text-deep-sage/70 max-w-xs">Add a chilled Tiramisu tub, gooey brownie, or build your own Date Night Box.</p>
-            <button onclick="toggleCart(false)" class="mt-2 px-5 py-2.5 rounded-full bg-deep-sage text-ivory text-xs font-semibold">Browse Menu</button>
+            <div class="flex flex-wrap items-center justify-center gap-2 mt-2">
+              <button onclick="toggleCart(false)" class="px-5 py-2.5 rounded-full bg-deep-sage text-ivory text-xs font-semibold">Browse Menu</button>
+              ${getLastOrderDisplayInfo() ? `<button onclick="repeatLastOrder()" class="px-4 py-2.5 rounded-full bg-gold-light border border-gold text-espresso text-xs font-semibold hover:bg-gold hover:text-ivory transition-colors">↺ Repeat Last Order</button>` : ''}
+            </div>
           </div>
         `;
         return;
@@ -4395,6 +4552,7 @@
     }
 
     function copyWhatsAppOrder() {
+      saveLastOrderFromCart();
       const textarea = document.getElementById('whatsapp-order-text');
       const text = textarea.value;
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -4461,6 +4619,7 @@
       renderBrandAssets();
       renderReviews();
       renderOffersUI();
+      renderRepeatOrderUI();
       renderCategoryPills();
       renderMenu();
       renderCart();
