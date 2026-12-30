@@ -19,7 +19,32 @@
       "minOrder": 399
     }
   ],
-  "menuOverrides": {},
+  "menuOverrides": {
+    "tiramisu-hazelnut": {
+      "price": 279,
+      "outOfStock": true
+    },
+    "brownie-nutella": {
+      "price": 189,
+      "outOfStock": true
+    },
+    "tres-classic": {
+      "price": 229,
+      "outOfStock": true
+    },
+    "combo-brownie4": {
+      "price": 649,
+      "outOfStock": true
+    },
+    "addon-nutella-dip": {
+      "price": 59,
+      "outOfStock": true
+    },
+    "addon-crumble": {
+      "price": 39,
+      "outOfStock": true
+    }
+  },
   "storeSettings": {
     "isOpen": false,
     "forceOpen": false,
