@@ -50,6 +50,39 @@
     "forceOpen": false,
     "closedMessage": "Kitchen Closed Today • Back Soon",
     "zomatoUrl": "",
-    "instagramUrl": ""
-  }
+    "instagramUrl": "",
+    "fssaiNumber": "215XXXXXXXXXXX",
+    "googleReviewUrl": "",
+    "reviewsEndpoint": "https://script.google.com/macros/s/AKfycbw-u5eT5FLMVWij1FH_L7SDVNja_9CUVs6uiwzp3l3K0LE5q7io4qS4gBnlg3gKUzd0WA/exec"
+  },
+  "reviews": [
+    {
+      "id": "rev-default-1",
+      "name": "Aditi Kulkarni",
+      "area": "Pimple Saudagar",
+      "rating": 5,
+      "ordered": "Lotus Biscoff Tiramisu",
+      "quote": "Honestly the creamiest eggless tiramisu I have had in Pune. Not overly sweet, super fresh mascarpone, and the spill-proof tub arrived chilled.",
+      "createdAt": "2026-12-01T12:00:00Z"
+    },
+    {
+      "id": "rev-default-2",
+      "name": "Siddharth Deshmukh",
+      "area": "Wakad",
+      "rating": 5,
+      "ordered": "Date Night Box",
+      "quote": "Ordered the Date Night Box at 11:30 PM — microwaved the Nutella brownie for 15 seconds like they suggested and it was pure molten heaven.",
+      "createdAt": "2026-12-05T18:30:00Z"
+    },
+    {
+      "id": "rev-default-3",
+      "name": "Neha Joshi",
+      "area": "Rahatani",
+      "rating": 5,
+      "ordered": "Rasmalai Tres Leches",
+      "quote": "The saffron cardamom milk soak is spot on! Loved the packaging too — already planning to order the Assorted Brownie Box for my sister’s birthday.",
+      "createdAt": "2026-12-10T15:00:00Z"
+    }
+  ],
+  "pendingReviews": []
 }
