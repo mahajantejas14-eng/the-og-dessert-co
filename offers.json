@@ -57,6 +57,15 @@
   },
   "reviews": [
     {
+      "id": "rev-1798659637452",
+      "name": "Tejas",
+      "area": "Pimple Saudagar",
+      "rating": 5,
+      "ordered": "The OG Classic Tiramisu",
+      "quote": "Awsome",
+      "createdAt": "2026-12-30T19:40:37.452Z"
+    },
+    {
       "id": "rev-default-1",
       "name": "Aditi Kulkarni",
       "area": "Pimple Saudagar",
@@ -84,5 +93,51 @@
       "createdAt": "2026-12-10T15:00:00Z"
     }
   ],
-  "pendingReviews": []
+  "pendingReviews": [
+    {
+      "id": "rev-1798659600662",
+      "name": "Kaveri mahajan",
+      "area": "Pimple Saudagar",
+      "rating": 5,
+      "ordered": "The OG Classic Tiramisu",
+      "quote": "A",
+      "createdAt": "2026-12-30T19:40:00.662Z"
+    },
+    {
+      "id": "rev-1798659534748",
+      "name": "Kaveri mahajan",
+      "area": "Pimple Saudagar",
+      "rating": 5,
+      "ordered": "The OG Classic Tiramisu",
+      "quote": "A1",
+      "createdAt": "2026-12-30T19:38:54.748Z"
+    },
+    {
+      "id": "rev-1798629569568",
+      "name": "Kaveri mahajan",
+      "area": "Pimple Saudagar",
+      "rating": 5,
+      "ordered": "The OG Classic Tiramisu",
+      "quote": "Bestest I ever had",
+      "createdAt": "2026-12-30T11:19:29.568Z"
+    },
+    {
+      "id": "rev-1798629988419",
+      "name": "Tejas Mahajan",
+      "area": "Pimple Saudagar",
+      "rating": 5,
+      "ordered": "The OG Classic Tiramisu",
+      "quote": "Yess",
+      "createdAt": "2026-12-30T11:26:28.419Z"
+    },
+    {
+      "id": "rev-1798659484426",
+      "name": "Tejas Mahajan",
+      "area": "Pimple Saudagar",
+      "rating": 5,
+      "ordered": "The OG Classic Tiramisu",
+      "quote": "Ok",
+      "createdAt": "2026-12-30T19:38:04.426Z"
+    }
+  ]
 }
