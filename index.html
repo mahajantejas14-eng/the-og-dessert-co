@@ -1208,6 +1208,11 @@
 
               <p id="admin-item-upload-status" class="hidden text-[11px] font-medium text-deep-sage"></p>
 
+              <label id="admin-item-delete-img-wrap" class="hidden inline-flex items-center gap-2 text-[11px] text-red-700 cursor-pointer pt-0.5">
+                <input id="admin-item-delete-img" type="checkbox" class="accent-red-600" />
+                <span>Also delete uploaded photo from GitHub (<code>images/</code>)</span>
+              </label>
+
               <div class="flex items-center gap-2 pt-1">
                 <button id="admin-item-save-btn" type="button" onclick="saveAdminItemEditor()" class="flex-1 py-2.5 rounded-full bg-deep-sage text-ivory text-xs font-semibold hover:bg-forest-dark disabled:opacity-50 transition-all shadow-soft">
                   Save Item
@@ -3043,6 +3048,9 @@
 
       const titleEl = document.getElementById('admin-item-editor-title');
       const deleteBtn = document.getElementById('admin-item-delete-btn');
+      const deleteImgWrap = document.getElementById('admin-item-delete-img-wrap');
+      const deleteImgCb = document.getElementById('admin-item-delete-img');
+      if (deleteImgCb) deleteImgCb.checked = false;
       const statusEl = document.getElementById('admin-item-upload-status');
       const fileInput = document.getElementById('admin-item-img-file');
       if (fileInput) fileInput.value = '';
@@ -3068,6 +3076,10 @@
         });
         previewAdminItemImageUrl(item.image || '');
         if (deleteBtn) deleteBtn.classList.toggle('hidden', !item.isCustom);
+        if (deleteImgWrap) {
+          const canDeleteImg = Boolean(item.isCustom) && isSafeCustomUploadedImage(item.image, item.id);
+          deleteImgWrap.classList.toggle('hidden', !canDeleteImg);
+        }
       } else {
         if (titleEl) titleEl.textContent = 'Add New Dessert';
         document.getElementById('admin-item-name').value = '';
@@ -3084,6 +3096,7 @@
         });
         previewAdminItemImageUrl('');
         if (deleteBtn) deleteBtn.classList.add('hidden');
+        if (deleteImgWrap) deleteImgWrap.classList.add('hidden');
       }
 
       const card = document.getElementById('admin-item-editor-card');
@@ -3257,16 +3270,105 @@
       }
     }
 
-    function deleteAdminCustomItem() {
+    function isCustomUploadedRepoPath(imgPath) {
+      const clean = String(imgPath || '').trim();
+      if (!/^images\/[a-z0-9-]+-\d{13}\.jpg$/i.test(clean)) return false;
+      const isBaseImg = Array.isArray(BASE_MENU_ITEMS) && BASE_MENU_ITEMS.some(b => String(b.image || '').trim() === clean);
+      return !isBaseImg;
+    }
+
+    function isImageUsedByOtherItem(imgPath, excludeItemId) {
+      const clean = String(imgPath || '').trim();
+      if (!clean) return false;
+      const allItems = getAdminDraftAllItems();
+      return allItems.some(m => m.id !== excludeItemId && String(m.image || '').trim() === clean);
+    }
+
+    function isSafeCustomUploadedImage(imgPath, excludeItemId) {
+      return isCustomUploadedRepoPath(imgPath) && !isImageUsedByOtherItem(imgPath, excludeItemId);
+    }
+
+    async function deleteImageFromGitHubRepo(filePath) {
+      if (!adminSession || !isCustomUploadedRepoPath(filePath)) return 'skipped';
+      const { owner, repo, branch, token } = adminSession;
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${filePath}`;
+
+      const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, {
+        method: 'GET',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: 'application/vnd.github+json'
+        }
+      });
+      if (getRes.status === 404) return 'not_found';
+      if (!getRes.ok) throw new Error('Could not verify image on GitHub.');
+      const meta = await getRes.json();
+      if (!meta || !meta.sha) throw new Error('Missing GitHub file SHA.');
+
+      const delRes = await fetch(apiUrl, {
+        method: 'DELETE',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          message: `Delete unused menu image: ${filePath}`,
+          sha: meta.sha,
+          branch
+        })
+      });
+      if (!delRes.ok) throw new Error('GitHub photo delete failed.');
+      return 'deleted';
+    }
+
+    async function deleteAdminCustomItem() {
       resetAdminIdleTimer();
       if (!adminEditingItemId || !adminDraftOffers || !Array.isArray(adminDraftOffers.customItems)) return;
       const idx = adminDraftOffers.customItems.findIndex(c => c.id === adminEditingItemId);
       if (idx === -1) return;
+
+      const targetItem = adminDraftOffers.customItems[idx];
+      const targetId = adminEditingItemId;
+      const ovImg = adminDraftOffers.menuOverrides?.[targetId]?.image;
+      const imgPath = String((ovImg !== undefined ? ovImg : targetItem.image) || '').trim();
+      const shouldDeleteImg = Boolean(document.getElementById('admin-item-delete-img')?.checked);
+      const deleteBtn = document.getElementById('admin-item-delete-btn');
+      const statusEl = document.getElementById('admin-item-upload-status');
+
+      const safeToDeleteImg = shouldDeleteImg && isSafeCustomUploadedImage(imgPath, targetId);
+
+      if (deleteBtn) deleteBtn.disabled = true;
+      let imgResult = 'skipped';
+      let imgError = '';
+
+      if (safeToDeleteImg) {
+        if (statusEl) {
+          statusEl.classList.remove('hidden');
+          statusEl.textContent = 'Deleting photo from GitHub...';
+        }
+        try {
+          imgResult = await deleteImageFromGitHubRepo(imgPath);
+        } catch (err) {
+          imgError = err && err.message ? err.message : 'Photo delete failed.';
+        }
+      }
+
       adminDraftOffers.customItems.splice(idx, 1);
-      if (adminDraftOffers.menuOverrides) delete adminDraftOffers.menuOverrides[adminEditingItemId];
+      if (adminDraftOffers.menuOverrides) delete adminDraftOffers.menuOverrides[targetId];
+      if (deleteBtn) deleteBtn.disabled = false;
       closeAdminItemEditor();
       renderAdminMenuEditor();
-      showToast('Item deleted! Tap "Save & Publish Live" to update.');
+
+      if (imgResult === 'deleted') {
+        showToast('Item & GitHub photo deleted! Tap "Save & Publish Live" to update.');
+      } else if (imgError) {
+        showToast('Item deleted, but photo delete failed — check GitHub manually.');
+      } else if (shouldDeleteImg && !safeToDeleteImg) {
+        showToast('Item deleted (photo kept because it is base or shared). Tap "Save & Publish Live".');
+      } else {
+        showToast('Item deleted! Tap "Save & Publish Live" to update.');
+      }
     }
 
     function renderAdminMenuEditor() {
