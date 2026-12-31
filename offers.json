@@ -104,8 +104,32 @@
       "price": 39,
       "outOfStock": false,
       "dailyStock": 10
+    },
+    "custom-plain-dosa-6lm4": {
+      "price": 110,
+      "outOfStock": false,
+      "dailyStock": 10
     }
   },
+  "customItems": [
+    {
+      "id": "custom-plain-dosa-6lm4",
+      "category": "Signature Tiramisu Tubs",
+      "name": "Plain Dosa",
+      "price": 110,
+      "weight": "1 Serving",
+      "image": "images/plain-dosa-1798717876490.jpg",
+      "allergens": [
+        "Dairy",
+        "Gluten"
+      ],
+      "badge": "New",
+      "bestseller": false,
+      "outOfStock": false,
+      "desc": "",
+      "isCustom": true
+    }
+  ],
   "storeSettings": {
     "isOpen": true,
     "forceOpen": false,
