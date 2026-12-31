@@ -1104,14 +1104,17 @@
             <div id="admin-coupons-list" class="space-y-3"></div>
           </div>
 
-          <!-- TAB B: MENU PRICES & OUT OF STOCK -->
+          <!-- TAB B: MENU ITEMS, PRICES, IMAGES & STOCK -->
           <div id="admin-panel-menu" class="hidden space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
               <div class="relative flex-1">
                 <svg class="w-4 h-4 text-sage absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
-                <input id="admin-menu-search" type="text" maxlength="60" placeholder="Search dessert to edit price or stock..." oninput="renderAdminMenuEditor()" class="w-full pl-10 pr-3.5 py-2 rounded-xl bg-cream border border-deep-sage/15 text-xs text-forest-dark placeholder:text-deep-sage/45 focus:outline-none focus:border-gold" />
+                <input id="admin-menu-search" type="text" maxlength="60" placeholder="Search dessert to edit..." oninput="renderAdminMenuEditor()" class="w-full pl-10 pr-3.5 py-2 rounded-xl bg-cream border border-deep-sage/15 text-xs text-forest-dark placeholder:text-deep-sage/45 focus:outline-none focus:border-gold" />
               </div>
-              <div class="flex items-center gap-2 shrink-0">
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button type="button" onclick="openAdminItemEditor(null)" class="px-3.5 py-1.5 rounded-full bg-deep-sage text-ivory text-[11px] font-bold hover:bg-forest-dark transition-colors whitespace-nowrap shadow-soft">
+                  + Add Item
+                </button>
                 <button type="button" onclick="syncLiveStockForAdmin()" class="px-3 py-1.5 rounded-full bg-gold-light border border-gold text-[11px] font-bold text-espresso hover:bg-gold hover:text-ivory transition-colors whitespace-nowrap">
                   Sync Qty ↻
                 </button>
@@ -1119,6 +1122,101 @@
                   17 items • All In Stock
                 </span>
               </div>
+            </div>
+
+            <!-- Inline Add / Edit Menu Item Form (with Image Upload to GitHub Repo) -->
+            <div id="admin-item-editor-card" class="hidden p-4 sm:p-5 rounded-2xl bg-gold-light/40 border border-gold/55 space-y-3.5">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-widest text-gold">Menu Editor</span>
+                  <h5 id="admin-item-editor-title" class="font-serif text-base font-semibold text-forest-dark">Add New Dessert</h5>
+                </div>
+                <button type="button" onclick="closeAdminItemEditor()" class="text-xs font-semibold text-deep-sage hover:text-red-700 px-2 py-1">Cancel</button>
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-start gap-3.5">
+                <!-- Image Preview + Upload Button -->
+                <div class="flex sm:flex-col items-center gap-2.5 shrink-0">
+                  <div id="admin-item-img-preview" class="w-20 h-20 rounded-2xl overflow-hidden border border-gold/40 bg-ivory flex items-center justify-center text-sage text-xs text-center">
+                    No Img
+                  </div>
+                  <label class="cursor-pointer px-3 py-1.5 rounded-full bg-ivory border border-gold/60 text-[11px] font-bold text-forest-dark hover:bg-gold hover:text-ivory transition-colors text-center whitespace-nowrap">
+                    Upload Photo
+                    <input id="admin-item-img-file" type="file" accept="image/*" class="hidden" onchange="handleAdminItemImageSelect(event)" />
+                  </label>
+                </div>
+
+                <!-- Core Item Fields -->
+                <div class="flex-1 w-full space-y-2.5">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div>
+                      <label for="admin-item-name" class="block text-[10px] font-semibold text-deep-sage mb-1">Item Name *</label>
+                      <input id="admin-item-name" type="text" maxlength="70" placeholder="e.g. Mango Tres Leches" class="w-full px-3 py-2 rounded-xl bg-ivory border border-deep-sage/20 text-xs text-forest-dark focus:outline-none focus:border-gold" />
+                    </div>
+                    <div>
+                      <label for="admin-item-category" class="block text-[10px] font-semibold text-deep-sage mb-1">Category *</label>
+                      <select id="admin-item-category" class="w-full px-3 py-2 rounded-xl bg-ivory border border-deep-sage/20 text-xs text-forest-dark focus:outline-none focus:border-gold"></select>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-3 gap-2">
+                    <div>
+                      <label for="admin-item-price" class="block text-[10px] font-semibold text-deep-sage mb-1">Price (₹) *</label>
+                      <input id="admin-item-price" type="number" min="1" max="50000" placeholder="249" class="w-full px-3 py-2 rounded-xl bg-ivory border border-deep-sage/20 text-xs font-bold text-forest-dark focus:outline-none focus:border-gold" />
+                    </div>
+                    <div>
+                      <label for="admin-item-weight" class="block text-[10px] font-semibold text-deep-sage mb-1">Weight / Size</label>
+                      <input id="admin-item-weight" type="text" maxlength="40" placeholder="200g Tub" class="w-full px-3 py-2 rounded-xl bg-ivory border border-deep-sage/20 text-xs text-forest-dark focus:outline-none focus:border-gold" />
+                    </div>
+                    <div>
+                      <label for="admin-item-qty" class="block text-[10px] font-semibold text-deep-sage mb-1">Daily Qty</label>
+                      <input id="admin-item-qty" type="number" min="0" max="999" placeholder="∞" class="w-full px-3 py-2 rounded-xl bg-ivory border border-deep-sage/20 text-xs font-bold text-forest-dark focus:outline-none focus:border-gold" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label for="admin-item-desc" class="block text-[10px] font-semibold text-deep-sage mb-1">Short Description</label>
+                <textarea id="admin-item-desc" rows="2" maxlength="240" placeholder="Rich, eggless freshly made dessert..." class="w-full px-3 py-2 rounded-xl bg-ivory border border-deep-sage/20 text-xs text-forest-dark focus:outline-none focus:border-gold"></textarea>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label for="admin-item-image-url" class="block text-[10px] font-semibold text-deep-sage mb-1">Image Path / URL <span class="font-normal text-sage">(auto-filled on upload)</span></label>
+                  <input id="admin-item-image-url" type="text" maxlength="300" placeholder="images/my-dessert.jpg or https://..." oninput="previewAdminItemImageUrl(this.value)" class="w-full px-3 py-2 rounded-xl bg-ivory border border-deep-sage/20 text-xs text-forest-dark focus:outline-none focus:border-gold" />
+                </div>
+                <div>
+                  <label for="admin-item-badge" class="block text-[10px] font-semibold text-deep-sage mb-1">Badge <span class="font-normal text-sage">(Optional)</span></label>
+                  <input id="admin-item-badge" type="text" maxlength="24" placeholder="e.g. New / Seasonal / Bestseller" class="w-full px-3 py-2 rounded-xl bg-ivory border border-deep-sage/20 text-xs text-forest-dark focus:outline-none focus:border-gold" />
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                <div class="flex flex-wrap items-center gap-3 text-xs text-deep-sage">
+                  <span class="text-[10px] font-semibold text-sage">Allergens:</span>
+                  <label class="inline-flex items-center gap-1 cursor-pointer"><input type="checkbox" class="admin-item-allergen accent-deep-sage" value="Dairy" checked /> Dairy</label>
+                  <label class="inline-flex items-center gap-1 cursor-pointer"><input type="checkbox" class="admin-item-allergen accent-deep-sage" value="Gluten" checked /> Gluten</label>
+                  <label class="inline-flex items-center gap-1 cursor-pointer"><input type="checkbox" class="admin-item-allergen accent-deep-sage" value="Nuts" /> Nuts</label>
+                  <label class="inline-flex items-center gap-1 cursor-pointer"><input type="checkbox" class="admin-item-allergen accent-deep-sage" value="Soy" /> Soy</label>
+                </div>
+                <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-forest-dark cursor-pointer">
+                  <input id="admin-item-bestseller" type="checkbox" class="accent-deep-sage" />
+                  <span>★ Bestseller</span>
+                </label>
+              </div>
+
+              <p id="admin-item-upload-status" class="hidden text-[11px] font-medium text-deep-sage"></p>
+
+              <div class="flex items-center gap-2 pt-1">
+                <button id="admin-item-save-btn" type="button" onclick="saveAdminItemEditor()" class="flex-1 py-2.5 rounded-full bg-deep-sage text-ivory text-xs font-semibold hover:bg-forest-dark disabled:opacity-50 transition-all shadow-soft">
+                  Save Item
+                </button>
+                <button id="admin-item-delete-btn" type="button" onclick="deleteAdminCustomItem()" class="hidden px-4 py-2.5 rounded-full bg-ivory border border-red-200 text-red-700 text-xs font-semibold hover:bg-red-50 transition-colors">
+                  Delete
+                </button>
+              </div>
+              <p class="text-[10px] text-sage">After saving an item here, tap <strong>Save &amp; Publish Live</strong> below to update the website for all customers.</p>
             </div>
 
             <div id="admin-menu-list" class="space-y-5"></div>
@@ -1763,6 +1861,7 @@
       { id: 'addon-crumble', category: 'Add-Ons', name: 'Roasted Pistachio & Biscoff Crumble', price: 39, weight: '30g', image: 'images/pistachio-biscoff-crumble.png', allergens: ['Gluten', 'Nuts', 'Soy'], badge: null, bestseller: false, outOfStock: false, desc: 'Crunchy roasted green pistachios paired with caramelised spiced Biscoff biscuit crumble.' }
     ];
 
+    const BASE_MENU_ITEMS = JSON.parse(JSON.stringify(MENU_ITEMS));
     const BASE_MENU_PRICES = Object.freeze(Object.fromEntries(MENU_ITEMS.map(m => [m.id, m.price])));
 
     const TUB_OPTIONS = Object.freeze([
@@ -1791,6 +1890,7 @@
         { code: 'FIRST50', enabled: true, type: 'flat', value: 50, maxDiscount: 0, minOrder: 399 }
       ],
       menuOverrides: {},
+      customItems: [],
       storeSettings: {
         isOpen: true,
         forceOpen: false,
@@ -1907,21 +2007,63 @@
             .filter(c => c.code.length > 0)
         : [];
 
+      const validCats = CATEGORIES.filter(c => c !== 'All');
+      const customItems = Array.isArray(data.customItems)
+        ? data.customItems
+            .slice(0, 60)
+            .map((ci, idx) => {
+              if (!ci || typeof ci !== 'object') return null;
+              const id = sanitizeCartId(ci.id || `custom-${Date.now()}-${idx}`);
+              const name = String(ci.name || '').trim().slice(0, 70);
+              const category = validCats.includes(ci.category) ? ci.category : validCats[0];
+              const price = Math.min(50000, Math.max(1, Math.round(Number(ci.price) || 1)));
+              if (!id || !name) return null;
+              return {
+                id,
+                category,
+                name,
+                price,
+                weight: String(ci.weight || '1 Serving').trim().slice(0, 40) || '1 Serving',
+                image: String(ci.image || '').trim().slice(0, 300),
+                allergens: Array.isArray(ci.allergens) ? ci.allergens.map(a => String(a).trim().slice(0, 20)).filter(Boolean).slice(0, 6) : ['Dairy', 'Gluten'],
+                badge: ci.badge ? String(ci.badge).trim().slice(0, 24) : null,
+                bestseller: Boolean(ci.bestseller),
+                outOfStock: Boolean(ci.outOfStock),
+                desc: String(ci.desc || '').trim().slice(0, 240),
+                isCustom: true
+              };
+            })
+            .filter(Boolean)
+        : [];
+
       const menuOverrides = {};
       if (data.menuOverrides && typeof data.menuOverrides === 'object') {
-        MENU_ITEMS.forEach(item => {
-          const ov = data.menuOverrides[item.id];
+        const allIds = new Set([...BASE_MENU_ITEMS.map(m => m.id), ...customItems.map(m => m.id)]);
+        allIds.forEach(itemId => {
+          const ov = data.menuOverrides[itemId];
           if (!ov || typeof ov !== 'object') return;
-          const basePrice = BASE_MENU_PRICES[item.id];
+          const baseItem = BASE_MENU_ITEMS.find(m => m.id === itemId) || customItems.find(m => m.id === itemId);
+          const basePrice = baseItem ? baseItem.price : 1;
           const price = Math.min(50000, Math.max(1, Math.round(Number(ov.price) || basePrice)));
           const rawStock = ov.dailyStock;
           const hasDailyStock = rawStock !== undefined && rawStock !== null && rawStock !== '' && !Number.isNaN(Number(rawStock));
           const dailyStock = hasDailyStock ? Math.min(999, Math.max(0, Math.floor(Number(rawStock)))) : null;
           const outOfStock = Boolean(ov.outOfStock) || (dailyStock === 0);
-          if (price !== basePrice || outOfStock || dailyStock !== null) {
-            const entry = { price, outOfStock };
-            if (dailyStock !== null) entry.dailyStock = dailyStock;
-            menuOverrides[item.id] = entry;
+
+          const entry = { price, outOfStock };
+          if (dailyStock !== null) entry.dailyStock = dailyStock;
+          if (typeof ov.name === 'string' && ov.name.trim()) entry.name = ov.name.trim().slice(0, 70);
+          if (typeof ov.category === 'string' && validCats.includes(ov.category)) entry.category = ov.category;
+          if (typeof ov.weight === 'string' && ov.weight.trim()) entry.weight = ov.weight.trim().slice(0, 40);
+          if (typeof ov.desc === 'string') entry.desc = ov.desc.trim().slice(0, 240);
+          if (ov.badge !== undefined) entry.badge = ov.badge ? String(ov.badge).trim().slice(0, 24) : null;
+          if (ov.bestseller !== undefined) entry.bestseller = Boolean(ov.bestseller);
+          if (Array.isArray(ov.allergens)) entry.allergens = ov.allergens.map(a => String(a).trim().slice(0, 20)).filter(Boolean).slice(0, 6);
+          if (typeof ov.image === 'string' && ov.image.trim()) entry.image = ov.image.trim().slice(0, 300);
+
+          const hasMetaEdit = Object.keys(entry).some(k => !['price', 'outOfStock'].includes(k));
+          if (price !== basePrice || outOfStock || hasMetaEdit) {
+            menuOverrides[itemId] = entry;
           }
         });
       }
@@ -1962,6 +2104,7 @@
         freeDeliveryThreshold: Math.min(50000, Math.max(0, Math.round(Number(data.freeDeliveryThreshold) || 0))),
         coupons,
         menuOverrides,
+        customItems,
         storeSettings,
         reviews,
         pendingReviews
@@ -2005,12 +2148,32 @@
 
     function applyMenuOverrides() {
       const overrides = OFFERS_STATE.menuOverrides || {};
-      MENU_ITEMS.forEach(item => {
+      const customList = Array.isArray(OFFERS_STATE.customItems) ? OFFERS_STATE.customItems : [];
+      const merged = [
+        ...BASE_MENU_ITEMS.map(m => JSON.parse(JSON.stringify(m))),
+        ...customList.map(m => ({ ...JSON.parse(JSON.stringify(m)), isCustom: true }))
+      ];
+      MENU_ITEMS.length = 0;
+      merged.forEach(item => {
         const ov = overrides[item.id];
-        item.price = (ov && typeof ov.price === 'number' && ov.price > 0) ? ov.price : BASE_MENU_PRICES[item.id];
-        const hasStock = ov && typeof ov.dailyStock === 'number' && !Number.isNaN(ov.dailyStock);
-        item.dailyStock = hasStock ? Math.max(0, Math.floor(ov.dailyStock)) : null;
-        item.outOfStock = Boolean((ov && ov.outOfStock) || (item.dailyStock === 0));
+        if (ov) {
+          if (typeof ov.price === 'number' && ov.price > 0) item.price = ov.price;
+          if (typeof ov.name === 'string' && ov.name.trim()) item.name = ov.name.trim();
+          if (typeof ov.category === 'string' && CATEGORIES.includes(ov.category)) item.category = ov.category;
+          if (typeof ov.weight === 'string' && ov.weight.trim()) item.weight = ov.weight.trim();
+          if (typeof ov.desc === 'string') item.desc = ov.desc.trim();
+          if (ov.badge !== undefined) item.badge = ov.badge || null;
+          if (ov.bestseller !== undefined) item.bestseller = Boolean(ov.bestseller);
+          if (Array.isArray(ov.allergens)) item.allergens = ov.allergens;
+          if (typeof ov.image === 'string' && ov.image.trim()) item.image = ov.image.trim();
+          const hasStock = typeof ov.dailyStock === 'number' && !Number.isNaN(ov.dailyStock);
+          item.dailyStock = hasStock ? Math.max(0, Math.floor(ov.dailyStock)) : null;
+          item.outOfStock = Boolean(ov.outOfStock || item.dailyStock === 0);
+        } else {
+          item.dailyStock = null;
+          item.outOfStock = Boolean(item.outOfStock);
+        }
+        MENU_ITEMS.push(item);
       });
 
       // Keep saved cart strictly verified against live menu prices & stock
@@ -2797,11 +2960,14 @@
         }
       }
 
-      if (price === BASE_MENU_PRICES[itemId] && !outOfStock && dailyStock === null) {
+      const existingOv = adminDraftOffers.menuOverrides[itemId] || {};
+      const entry = { ...existingOv, price, outOfStock };
+      if (dailyStock !== null) entry.dailyStock = dailyStock;
+      else delete entry.dailyStock;
+      const hasMeta = Object.keys(entry).some(k => !['price', 'outOfStock'].includes(k));
+      if (price === BASE_MENU_PRICES[itemId] && !outOfStock && !hasMeta) {
         delete adminDraftOffers.menuOverrides[itemId];
       } else {
-        const entry = { price, outOfStock };
-        if (dailyStock !== null) entry.dailyStock = dailyStock;
         adminDraftOffers.menuOverrides[itemId] = entry;
       }
 
@@ -2827,22 +2993,300 @@
     function updateAdminStockSummary() {
       const summaryEl = document.getElementById('admin-stock-summary');
       if (!summaryEl || !adminDraftOffers) return;
-      const oosCount = MENU_ITEMS.filter(m => getAdminDraftItemState(m.id).outOfStock).length;
+      const draftItems = getAdminDraftAllItems();
+      const oosCount = draftItems.filter(m => getAdminDraftItemState(m.id).outOfStock).length;
       summaryEl.textContent = oosCount === 0
-        ? `${MENU_ITEMS.length} items • All In Stock`
-        : `${MENU_ITEMS.length} items • ${oosCount} Out of Stock`;
+        ? `${draftItems.length} items • All In Stock`
+        : `${draftItems.length} items • ${oosCount} Out of Stock`;
+    }
+
+    function getAdminDraftAllItems() {
+      if (!adminDraftOffers) return MENU_ITEMS.slice();
+      const ovMap = adminDraftOffers.menuOverrides || {};
+      const customList = Array.isArray(adminDraftOffers.customItems) ? adminDraftOffers.customItems : [];
+      const combined = [
+        ...BASE_MENU_ITEMS.map(m => JSON.parse(JSON.stringify(m))),
+        ...customList.map(m => ({ ...JSON.parse(JSON.stringify(m)), isCustom: true }))
+      ];
+      return combined.map(item => {
+        const ov = ovMap[item.id];
+        if (!ov) return item;
+        return {
+          ...item,
+          name: (typeof ov.name === 'string' && ov.name.trim()) ? ov.name.trim() : item.name,
+          category: (typeof ov.category === 'string' && CATEGORIES.includes(ov.category)) ? ov.category : item.category,
+          price: (typeof ov.price === 'number' && ov.price > 0) ? ov.price : item.price,
+          weight: (typeof ov.weight === 'string' && ov.weight.trim()) ? ov.weight.trim() : item.weight,
+          desc: (typeof ov.desc === 'string') ? ov.desc.trim() : item.desc,
+          badge: ov.badge !== undefined ? (ov.badge || null) : item.badge,
+          bestseller: ov.bestseller !== undefined ? Boolean(ov.bestseller) : Boolean(item.bestseller),
+          allergens: Array.isArray(ov.allergens) ? ov.allergens : item.allergens,
+          image: (typeof ov.image === 'string' && ov.image.trim()) ? ov.image.trim() : item.image
+        };
+      });
+    }
+
+    let adminEditingItemId = null;
+    let adminPendingImageDataUrl = '';
+
+    function openAdminItemEditor(itemId) {
+      resetAdminIdleTimer();
+      adminEditingItemId = itemId || null;
+      adminPendingImageDataUrl = '';
+
+      const catSel = document.getElementById('admin-item-category');
+      if (catSel) {
+        catSel.innerHTML = CATEGORIES.filter(c => c !== 'All')
+          .map(c => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`)
+          .join('');
+      }
+
+      const titleEl = document.getElementById('admin-item-editor-title');
+      const deleteBtn = document.getElementById('admin-item-delete-btn');
+      const statusEl = document.getElementById('admin-item-upload-status');
+      const fileInput = document.getElementById('admin-item-img-file');
+      if (fileInput) fileInput.value = '';
+      if (statusEl) { statusEl.classList.add('hidden'); statusEl.textContent = ''; }
+
+      if (itemId) {
+        const allItems = getAdminDraftAllItems();
+        const item = allItems.find(m => m.id === itemId);
+        if (!item) return;
+        const st = getAdminDraftItemState(item.id);
+        if (titleEl) titleEl.textContent = `Edit: ${item.name}`;
+        document.getElementById('admin-item-name').value = item.name || '';
+        document.getElementById('admin-item-category').value = item.category || 'Signature Tiramisu Tubs';
+        document.getElementById('admin-item-price').value = st.price;
+        document.getElementById('admin-item-weight').value = item.weight || '';
+        document.getElementById('admin-item-qty').value = st.dailyStock !== null ? st.dailyStock : '';
+        document.getElementById('admin-item-desc').value = item.desc || '';
+        document.getElementById('admin-item-image-url').value = item.image || '';
+        document.getElementById('admin-item-badge').value = item.badge || '';
+        document.getElementById('admin-item-bestseller').checked = Boolean(item.bestseller);
+        document.querySelectorAll('.admin-item-allergen').forEach(cb => {
+          cb.checked = Array.isArray(item.allergens) && item.allergens.includes(cb.value);
+        });
+        previewAdminItemImageUrl(item.image || '');
+        if (deleteBtn) deleteBtn.classList.toggle('hidden', !item.isCustom);
+      } else {
+        if (titleEl) titleEl.textContent = 'Add New Dessert';
+        document.getElementById('admin-item-name').value = '';
+        document.getElementById('admin-item-category').value = 'Signature Tiramisu Tubs';
+        document.getElementById('admin-item-price').value = '';
+        document.getElementById('admin-item-weight').value = '';
+        document.getElementById('admin-item-qty').value = '';
+        document.getElementById('admin-item-desc').value = '';
+        document.getElementById('admin-item-image-url').value = '';
+        document.getElementById('admin-item-badge').value = 'New';
+        document.getElementById('admin-item-bestseller').checked = false;
+        document.querySelectorAll('.admin-item-allergen').forEach(cb => {
+          cb.checked = (cb.value === 'Dairy' || cb.value === 'Gluten');
+        });
+        previewAdminItemImageUrl('');
+        if (deleteBtn) deleteBtn.classList.add('hidden');
+      }
+
+      const card = document.getElementById('admin-item-editor-card');
+      if (card) {
+        card.classList.remove('hidden');
+        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function closeAdminItemEditor() {
+      adminEditingItemId = null;
+      adminPendingImageDataUrl = '';
+      document.getElementById('admin-item-editor-card')?.classList.add('hidden');
+    }
+
+    function previewAdminItemImageUrl(url) {
+      const box = document.getElementById('admin-item-img-preview');
+      if (!box) return;
+      const val = String(url || '').trim();
+      if (!val) {
+        box.innerHTML = 'No Img';
+        return;
+      }
+      box.innerHTML = renderSmartImageHTML(val, 'Preview', 'item', '', 'w-full h-full object-cover', true);
+    }
+
+    function handleAdminItemImageSelect(event) {
+      const file = event && event.target && event.target.files && event.target.files[0];
+      if (!file) return;
+      const statusEl = document.getElementById('admin-item-upload-status');
+      if (statusEl) {
+        statusEl.textContent = 'Compressing photo...';
+        statusEl.classList.remove('hidden');
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 800;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+            else { w = Math.round((w * maxDim) / h); h = maxDim; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          adminPendingImageDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          previewAdminItemImageUrl(adminPendingImageDataUrl);
+          if (statusEl) statusEl.textContent = 'Photo ready! Click "Save Item" to upload it directly to your store.';
+        };
+        img.onerror = () => {
+          if (statusEl) statusEl.textContent = 'Could not read image file. Try another photo.';
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function uploadImageToGitHubRepo(dataUrl, itemName) {
+      if (!adminSession || !dataUrl) return '';
+      const base64Body = String(dataUrl).split(',')[1] || '';
+      if (!base64Body) return '';
+      const slug = String(itemName || 'dessert').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 32) || 'dessert';
+      const filePath = `images/${slug}-${Date.now()}.jpg`;
+      const { owner, repo, branch, token } = adminSession;
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${filePath}`;
+
+      const res = await fetch(apiUrl, {
+        method: 'PUT',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          message: `Upload menu image: ${filePath}`,
+          content: base64Body,
+          branch
+        })
+      });
+      if (!res.ok) {
+        throw new Error('Image upload failed. Check your passkey permissions.');
+      }
+      return filePath;
+    }
+
+    async function saveAdminItemEditor() {
+      resetAdminIdleTimer();
+      if (!adminDraftOffers) return;
+      const saveBtn = document.getElementById('admin-item-save-btn');
+      const statusEl = document.getElementById('admin-item-upload-status');
+
+      const name = (document.getElementById('admin-item-name')?.value || '').trim().slice(0, 70);
+      const category = document.getElementById('admin-item-category')?.value || 'Signature Tiramisu Tubs';
+      const price = Math.min(50000, Math.max(1, Math.round(Number(document.getElementById('admin-item-price')?.value) || 0)));
+      const weight = (document.getElementById('admin-item-weight')?.value || '1 Serving').trim().slice(0, 40) || '1 Serving';
+      const rawQty = (document.getElementById('admin-item-qty')?.value || '').trim();
+      const dailyStock = rawQty === '' ? null : Math.min(999, Math.max(0, Math.floor(Number(rawQty) || 0)));
+      const desc = (document.getElementById('admin-item-desc')?.value || '').trim().slice(0, 240);
+      let image = (document.getElementById('admin-item-image-url')?.value || '').trim().slice(0, 300);
+      const badge = (document.getElementById('admin-item-badge')?.value || '').trim().slice(0, 24) || null;
+      const bestseller = Boolean(document.getElementById('admin-item-bestseller')?.checked);
+      const allergens = Array.from(document.querySelectorAll('.admin-item-allergen:checked')).map(cb => cb.value);
+
+      if (!name || price <= 0) {
+        showToast('Please enter item name and valid price.');
+        return;
+      }
+
+      saveBtn.disabled = true;
+      saveBtn.textContent = adminPendingImageDataUrl ? 'Uploading Photo...' : 'Saving...';
+
+      try {
+        if (adminPendingImageDataUrl) {
+          if (statusEl) {
+            statusEl.textContent = 'Uploading photo to GitHub images/ folder...';
+            statusEl.classList.remove('hidden');
+          }
+          image = await uploadImageToGitHubRepo(adminPendingImageDataUrl, name);
+          document.getElementById('admin-item-image-url').value = image;
+          adminPendingImageDataUrl = '';
+        }
+
+        if (!adminDraftOffers.menuOverrides) adminDraftOffers.menuOverrides = {};
+        if (!Array.isArray(adminDraftOffers.customItems)) adminDraftOffers.customItems = [];
+
+        if (adminEditingItemId) {
+          const id = adminEditingItemId;
+          const customIdx = adminDraftOffers.customItems.findIndex(c => c.id === id);
+          if (customIdx !== -1) {
+            adminDraftOffers.customItems[customIdx] = {
+              ...adminDraftOffers.customItems[customIdx],
+              name, category, price, weight, desc, image, badge, bestseller, allergens
+            };
+          }
+          const prevOv = adminDraftOffers.menuOverrides[id] || {};
+          const outOfStock = dailyStock === 0 ? true : (prevOv.outOfStock && prevOv.dailyStock === 0 ? false : Boolean(prevOv.outOfStock));
+          const ovEntry = { price, outOfStock, name, category, weight, desc, badge, bestseller, allergens };
+          if (image) ovEntry.image = image;
+          if (dailyStock !== null) ovEntry.dailyStock = dailyStock;
+          adminDraftOffers.menuOverrides[id] = ovEntry;
+        } else {
+          const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 20) || 'item';
+          const newId = `custom-${slug}-${Date.now().toString(36).slice(-4)}`;
+          adminDraftOffers.customItems.push({
+            id: newId, name, category, price, weight, desc, image, badge, bestseller, allergens,
+            outOfStock: dailyStock === 0,
+            isCustom: true
+          });
+          if (dailyStock !== null) {
+            adminDraftOffers.menuOverrides[newId] = { price, outOfStock: dailyStock === 0, dailyStock };
+          }
+        }
+
+        closeAdminItemEditor();
+        renderAdminMenuEditor();
+        showToast('Saved! Now tap "Save & Publish Live" to push live.');
+      } catch (err) {
+        if (statusEl) {
+          statusEl.textContent = err.message || 'Could not upload photo.';
+          statusEl.classList.remove('hidden');
+        }
+        showToast(err.message || 'Error saving item');
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'Save Item';
+      }
+    }
+
+    function deleteAdminCustomItem() {
+      resetAdminIdleTimer();
+      if (!adminEditingItemId || !adminDraftOffers || !Array.isArray(adminDraftOffers.customItems)) return;
+      const idx = adminDraftOffers.customItems.findIndex(c => c.id === adminEditingItemId);
+      if (idx === -1) return;
+      adminDraftOffers.customItems.splice(idx, 1);
+      if (adminDraftOffers.menuOverrides) delete adminDraftOffers.menuOverrides[adminEditingItemId];
+      closeAdminItemEditor();
+      renderAdminMenuEditor();
+      showToast('Item deleted! Tap "Save & Publish Live" to update.');
     }
 
     function renderAdminMenuEditor() {
       const listEl = document.getElementById('admin-menu-list');
       if (!listEl || !adminDraftOffers) return;
 
-      updateAdminStockSummary();
+      const draftItems = getAdminDraftAllItems();
+      const summaryEl = document.getElementById('admin-stock-summary');
+      if (summaryEl) {
+        const oosCount = draftItems.filter(m => getAdminDraftItemState(m.id).outOfStock).length;
+        summaryEl.textContent = oosCount === 0
+          ? `${draftItems.length} items • All In Stock`
+          : `${draftItems.length} items • ${oosCount} Out of Stock`;
+      }
+
       const q = (document.getElementById('admin-menu-search')?.value || '').trim().toLowerCase();
       const realCats = CATEGORIES.filter(c => c !== 'All');
 
       const sectionsHTML = realCats.map(cat => {
-        const items = MENU_ITEMS.filter(m =>
+        const items = draftItems.filter(m =>
           m.category === cat &&
           (!q || m.name.toLowerCase().includes(q) || m.category.toLowerCase().includes(q))
         );
@@ -2893,6 +3337,10 @@
                           class="w-14 bg-transparent text-xs font-bold text-forest-dark focus:outline-none text-right"
                         />
                       </div>
+
+                      <button type="button" onclick="openAdminItemEditor('${item.id}')" class="px-2.5 py-1 rounded-xl bg-ivory border border-gold/55 text-[10px] font-bold text-forest-dark hover:bg-gold hover:text-ivory transition-colors">
+                        Edit
+                      </button>
 
                       <div class="flex items-center gap-1.5">
                         <span class="text-[10px] font-semibold text-deep-sage/75">${inStock ? 'ON' : 'OFF'}</span>
@@ -3030,6 +3478,7 @@
         syncStoreLinksUI();
         renderOffersUI();
         renderReviews();
+        renderCategoryPills();
         renderMenu();
         renderCart();
         renderAdminDashboard();
@@ -3203,19 +3652,48 @@
     }
 
     function renderSmartImageHTML(imagePath, altText, fallbackType, category = '', extraClasses = 'w-full h-full object-cover', eager = false) {
-      const cleanPath = String(imagePath || '').replace(/[^a-zA-Z0-9/_.-]/g, '');
-      const stem = cleanPath.replace(/\.[^/.]+$/, '');
+      const raw = String(imagePath || '').trim();
       const safeAlt = escapeHTML(altText);
       const safeCat = escapeHTML(category);
       const safeFallback = escapeHTML(fallbackType);
+      const isExternal = /^https?:\/\//i.test(raw);
+      const isDataImg = /^data:image\/(png|jpeg|jpg|webp);base64,/i.test(raw);
+
+      if (isExternal || isDataImg) {
+        const safeSrc = escapeHTML(isDataImg ? raw : sanitizeExternalUrl(raw));
+        return `
+          <img
+            src="${safeSrc}"
+            alt="${safeAlt}"
+            loading="${eager ? 'eager' : 'lazy'}"
+            data-ext-index="99"
+            data-fallback="${safeFallback}"
+            data-name="${safeAlt}"
+            data-cat="${safeCat}"
+            class="${extraClasses} ${eager ? '' : 'opacity-0 transition-opacity duration-300'}"
+            onload="handleSmartImageLoad(this)"
+            onerror="handleSmartImageError(this)"
+          />
+        `;
+      }
+
+      const cleanPath = raw.replace(/[^a-zA-Z0-9/_.-]/g, '');
+      if (!cleanPath) {
+        return getCategoryFallbackHTML(category, altText);
+      }
+      const extMatch = cleanPath.match(/\.(png|jpg|jpeg|webp)$/i);
+      const initialSrc = extMatch ? cleanPath : `${cleanPath}.png`;
+      const stem = cleanPath.replace(/\.[^/.]+$/, '');
+      const exts = ['png', 'jpg', 'jpeg', 'webp'];
+      const initialExtIdx = extMatch ? Math.max(0, exts.indexOf(extMatch[1].toLowerCase())) : 0;
 
       return `
         <img
-          src="${escapeHTML(stem)}.png"
+          src="${escapeHTML(initialSrc)}"
           alt="${safeAlt}"
           loading="${eager ? 'eager' : 'lazy'}"
           data-stem="${escapeHTML(stem)}"
-          data-ext-index="0"
+          data-ext-index="${initialExtIdx}"
           data-fallback="${safeFallback}"
           data-name="${safeAlt}"
           data-cat="${safeCat}"
