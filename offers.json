@@ -28,77 +28,82 @@
     "tiramisu-hazelnut": {
       "price": 279,
       "outOfStock": false,
-      "dailyStock": 50
+      "dailyStock": 10
     },
     "tiramisu-biscoff": {
       "price": 299,
       "outOfStock": false,
-      "dailyStock": 20
+      "dailyStock": 10
     },
     "brownie-dark": {
       "price": 149,
       "outOfStock": false,
-      "dailyStock": 30
+      "dailyStock": 10
+    },
+    "brownie-walnut": {
+      "price": 169,
+      "outOfStock": false,
+      "dailyStock": 10
     },
     "brownie-nutella": {
       "price": 189,
       "outOfStock": false,
-      "dailyStock": 21
+      "dailyStock": 10
     },
     "brownie-biscoff": {
       "price": 199,
       "outOfStock": false,
-      "dailyStock": 41
+      "dailyStock": 10
     },
     "tres-classic": {
       "price": 229,
       "outOfStock": false,
-      "dailyStock": 78
+      "dailyStock": 10
     },
     "tres-rose": {
       "price": 259,
       "outOfStock": false,
-      "dailyStock": 90
+      "dailyStock": 10
     },
     "tres-choco": {
       "price": 259,
       "outOfStock": false,
-      "dailyStock": 51
+      "dailyStock": 10
     },
     "tres-rasmalai": {
       "price": 269,
       "outOfStock": false,
-      "dailyStock": 6
+      "dailyStock": 10
     },
     "combo-trio": {
       "price": 579,
       "outOfStock": false,
-      "dailyStock": 2
+      "dailyStock": 10
     },
     "combo-datenight": {
       "price": 519,
       "outOfStock": false,
-      "dailyStock": 1
+      "dailyStock": 10
     },
     "combo-brownie4": {
       "price": 649,
       "outOfStock": false,
-      "dailyStock": 3
+      "dailyStock": 10
     },
     "addon-choco-dip": {
       "price": 39,
       "outOfStock": false,
-      "dailyStock": 1
+      "dailyStock": 10
     },
     "addon-nutella-dip": {
       "price": 59,
       "outOfStock": false,
-      "dailyStock": 2
+      "dailyStock": 10
     },
     "addon-crumble": {
       "price": 39,
       "outOfStock": false,
-      "dailyStock": 1
+      "dailyStock": 10
     }
   },
   "storeSettings": {
