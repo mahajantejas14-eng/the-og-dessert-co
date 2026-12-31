@@ -564,7 +564,20 @@
         </div>
       </div>
 
-      <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+      <div class="relative">
+        <div id="reviews-grid" class="flex items-stretch gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pb-2 -mx-4 px-4 sm:mx-0 sm:px-0"></div>
+        <div id="reviews-carousel-controls" class="mt-3 flex items-center justify-between gap-3">
+          <span class="text-[11px] font-medium text-sage">← Swipe to read more reviews →</span>
+          <div class="hidden sm:flex items-center gap-2">
+            <button type="button" onclick="scrollReviewsCarousel(-1)" aria-label="Previous reviews" class="w-9 h-9 rounded-full bg-ivory border border-deep-sage/15 text-forest-dark hover:border-gold hover:bg-gold-light/40 flex items-center justify-center shadow-soft transition-all">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
+            </button>
+            <button type="button" onclick="scrollReviewsCarousel(1)" aria-label="Next reviews" class="w-9 h-9 rounded-full bg-ivory border border-deep-sage/15 text-forest-dark hover:border-gold hover:bg-gold-light/40 flex items-center justify-center shadow-soft transition-all">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -3659,10 +3672,12 @@
         const avg = (list.reduce((sum, r) => sum + (Number(r.rating) || 5), 0) / list.length).toFixed(1);
         avgText.textContent = `${avg} / 5 (${list.length} Review${list.length > 1 ? 's' : ''})`;
       }
+      const controls = document.getElementById('reviews-carousel-controls');
+      if (controls) controls.classList.toggle('hidden', list.length <= 1);
       grid.innerHTML = list.map(r => {
         const stars = Math.min(5, Math.max(1, Math.round(Number(r.rating) || 5)));
         return `
-          <article class="review-card rounded-3xl bg-ivory border border-deep-sage/12 p-6 flex flex-col justify-between gap-4 shadow-soft">
+          <article class="review-card shrink-0 snap-start w-[82vw] sm:w-[340px] md:w-[360px] rounded-3xl bg-ivory border border-deep-sage/12 p-6 flex flex-col justify-between gap-4 shadow-soft">
             <div class="space-y-3">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-gold text-sm tracking-wider" aria-label="${stars} out of 5 stars">${'★'.repeat(stars)}${'☆'.repeat(5 - stars)}</span>
@@ -3680,6 +3695,13 @@
           </article>
         `;
       }).join('');
+    }
+
+    function scrollReviewsCarousel(direction) {
+      const grid = document.getElementById('reviews-grid');
+      if (!grid) return;
+      const step = Math.max(300, Math.round(grid.clientWidth * 0.8));
+      grid.scrollBy({ left: direction * step, behavior: 'smooth' });
     }
 
     function openReviewModal() {
