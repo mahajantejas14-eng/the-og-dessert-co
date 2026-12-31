@@ -20,29 +20,85 @@
     }
   ],
   "menuOverrides": {
+    "tiramisu-classic": {
+      "price": 249,
+      "outOfStock": false,
+      "dailyStock": 10
+    },
     "tiramisu-hazelnut": {
       "price": 279,
-      "outOfStock": true
+      "outOfStock": false,
+      "dailyStock": 50
+    },
+    "tiramisu-biscoff": {
+      "price": 299,
+      "outOfStock": false,
+      "dailyStock": 20
+    },
+    "brownie-dark": {
+      "price": 149,
+      "outOfStock": false,
+      "dailyStock": 30
     },
     "brownie-nutella": {
       "price": 189,
-      "outOfStock": true
+      "outOfStock": false,
+      "dailyStock": 21
+    },
+    "brownie-biscoff": {
+      "price": 199,
+      "outOfStock": false,
+      "dailyStock": 41
     },
     "tres-classic": {
       "price": 229,
-      "outOfStock": true
+      "outOfStock": false,
+      "dailyStock": 78
+    },
+    "tres-rose": {
+      "price": 259,
+      "outOfStock": false,
+      "dailyStock": 90
+    },
+    "tres-choco": {
+      "price": 259,
+      "outOfStock": false,
+      "dailyStock": 51
+    },
+    "tres-rasmalai": {
+      "price": 269,
+      "outOfStock": false,
+      "dailyStock": 6
+    },
+    "combo-trio": {
+      "price": 579,
+      "outOfStock": false,
+      "dailyStock": 2
+    },
+    "combo-datenight": {
+      "price": 519,
+      "outOfStock": false,
+      "dailyStock": 1
     },
     "combo-brownie4": {
       "price": 649,
-      "outOfStock": true
+      "outOfStock": false,
+      "dailyStock": 3
+    },
+    "addon-choco-dip": {
+      "price": 39,
+      "outOfStock": false,
+      "dailyStock": 1
     },
     "addon-nutella-dip": {
       "price": 59,
-      "outOfStock": true
+      "outOfStock": false,
+      "dailyStock": 2
     },
     "addon-crumble": {
       "price": 39,
-      "outOfStock": true
+      "outOfStock": false,
+      "dailyStock": 1
     }
   },
   "storeSettings": {
