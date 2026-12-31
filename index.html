@@ -1098,9 +1098,14 @@
                 <svg class="w-4 h-4 text-sage absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
                 <input id="admin-menu-search" type="text" maxlength="60" placeholder="Search dessert to edit price or stock..." oninput="renderAdminMenuEditor()" class="w-full pl-10 pr-3.5 py-2 rounded-xl bg-cream border border-deep-sage/15 text-xs text-forest-dark placeholder:text-deep-sage/45 focus:outline-none focus:border-gold" />
               </div>
-              <span id="admin-stock-summary" class="shrink-0 text-[11px] font-semibold px-3 py-1.5 rounded-full bg-cream border border-gold/30 text-forest-dark text-center">
-                17 items • All In Stock
-              </span>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="syncLiveStockForAdmin()" class="px-3 py-1.5 rounded-full bg-gold-light border border-gold text-[11px] font-bold text-espresso hover:bg-gold hover:text-ivory transition-colors whitespace-nowrap">
+                  Sync Qty ↻
+                </button>
+                <span id="admin-stock-summary" class="text-[11px] font-semibold px-3 py-1.5 rounded-full bg-cream border border-gold/30 text-forest-dark text-center whitespace-nowrap">
+                  17 items • All In Stock
+                </span>
+              </div>
             </div>
 
             <div id="admin-menu-list" class="space-y-5"></div>
@@ -1896,9 +1901,14 @@
           if (!ov || typeof ov !== 'object') return;
           const basePrice = BASE_MENU_PRICES[item.id];
           const price = Math.min(50000, Math.max(1, Math.round(Number(ov.price) || basePrice)));
-          const outOfStock = Boolean(ov.outOfStock);
-          if (price !== basePrice || outOfStock) {
-            menuOverrides[item.id] = { price, outOfStock };
+          const rawStock = ov.dailyStock;
+          const hasDailyStock = rawStock !== undefined && rawStock !== null && rawStock !== '' && !Number.isNaN(Number(rawStock));
+          const dailyStock = hasDailyStock ? Math.min(999, Math.max(0, Math.floor(Number(rawStock)))) : null;
+          const outOfStock = Boolean(ov.outOfStock) || (dailyStock === 0);
+          if (price !== basePrice || outOfStock || dailyStock !== null) {
+            const entry = { price, outOfStock };
+            if (dailyStock !== null) entry.dailyStock = dailyStock;
+            menuOverrides[item.id] = entry;
           }
         });
       }
@@ -1985,7 +1995,9 @@
       MENU_ITEMS.forEach(item => {
         const ov = overrides[item.id];
         item.price = (ov && typeof ov.price === 'number' && ov.price > 0) ? ov.price : BASE_MENU_PRICES[item.id];
-        item.outOfStock = Boolean(ov && ov.outOfStock);
+        const hasStock = ov && typeof ov.dailyStock === 'number' && !Number.isNaN(ov.dailyStock);
+        item.dailyStock = hasStock ? Math.max(0, Math.floor(ov.dailyStock)) : null;
+        item.outOfStock = Boolean((ov && ov.outOfStock) || (item.dailyStock === 0));
       });
 
       // Keep saved cart strictly verified against live menu prices & stock
@@ -1995,6 +2007,11 @@
         if (!item || item.outOfStock) {
           cartChanged = true;
           return false;
+        }
+        if (typeof item.dailyStock === 'number' && c.qty > item.dailyStock) {
+          c.qty = item.dailyStock;
+          cartChanged = true;
+          if (c.qty <= 0) return false;
         }
         if (c.cartId.startsWith('datenight-')) {
           const verified = c.tubId && c.brownies ? computeCustomDateNightPrice(c.tubId, c.brownies) : null;
@@ -2021,7 +2038,172 @@
 
     function isMenuItemOutOfStock(menuId) {
       const item = MENU_ITEMS.find(m => m.id === menuId);
-      return Boolean(item && item.outOfStock);
+      return Boolean(item && (item.outOfStock || (typeof item.dailyStock === 'number' && item.dailyStock <= 0)));
+    }
+
+    function getRemainingStock(menuId) {
+      const item = MENU_ITEMS.find(m => m.id === menuId);
+      if (!item || typeof item.dailyStock !== 'number') return null;
+      return Math.max(0, Math.floor(item.dailyStock));
+    }
+
+    function getCartItemLimitReached(menuId, addingQty = 1) {
+      const rem = getRemainingStock(menuId);
+      if (rem === null) return false;
+      const inCart = getCartItemQty(menuId);
+      return (inCart + addingQty) > rem;
+    }
+
+    async function loadLiveStockFromSheet() {
+      const endpoint = sanitizeExternalUrl((OFFERS_STATE.storeSettings && OFFERS_STATE.storeSettings.reviewsEndpoint) || '');
+      if (!endpoint) return false;
+      try {
+        const sep = endpoint.includes('?') ? '&' : '?';
+        const res = await fetch(`${endpoint}${sep}action=stock&t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return false;
+        const data = await res.json();
+        const stockMap = (data && typeof data.stock === 'object') ? data.stock : null;
+        if (!stockMap) return false;
+
+        if (!OFFERS_STATE.menuOverrides) OFFERS_STATE.menuOverrides = {};
+        let changed = false;
+        MENU_ITEMS.forEach(item => {
+          if (!Object.prototype.hasOwnProperty.call(stockMap, item.id)) return;
+          const raw = stockMap[item.id];
+          const prev = OFFERS_STATE.menuOverrides[item.id] || { price: item.price, outOfStock: false };
+          if (raw === null || raw === '' || raw === undefined) {
+            if (typeof prev.dailyStock === 'number') {
+              delete prev.dailyStock;
+              if (prev.price === BASE_MENU_PRICES[item.id] && !prev.outOfStock) {
+                delete OFFERS_STATE.menuOverrides[item.id];
+              } else {
+                OFFERS_STATE.menuOverrides[item.id] = prev;
+              }
+              changed = true;
+            }
+            return;
+          }
+          const qty = Math.min(999, Math.max(0, Math.floor(Number(raw) || 0)));
+          if (prev.dailyStock !== qty || (qty === 0 && !prev.outOfStock)) {
+            OFFERS_STATE.menuOverrides[item.id] = {
+              price: prev.price || BASE_MENU_PRICES[item.id],
+              outOfStock: qty === 0 ? true : Boolean(prev.outOfStock && prev.dailyStock === 0 ? false : prev.outOfStock),
+              dailyStock: qty
+            };
+            changed = true;
+          }
+        });
+
+        if (changed) {
+          applyMenuOverrides();
+          renderRepeatOrderUI();
+          renderMenu();
+          renderCart();
+        }
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function syncLiveStockForAdmin() {
+      resetAdminIdleTimer();
+      const endpoint = sanitizeExternalUrl((adminDraftOffers && adminDraftOffers.storeSettings && adminDraftOffers.storeSettings.reviewsEndpoint) || (OFFERS_STATE.storeSettings && OFFERS_STATE.storeSettings.reviewsEndpoint) || '');
+      if (!endpoint) {
+        showToast('Add your Google Apps Script Webhook URL in Reviews tab first');
+        return;
+      }
+      try {
+        const sep = endpoint.includes('?') ? '&' : '?';
+        const res = await fetch(`${endpoint}${sep}action=stock&t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error('fetch failed');
+        const data = await res.json();
+        const stockMap = (data && typeof data.stock === 'object') ? data.stock : null;
+        if (!stockMap) {
+          showToast('Update Apps Script Code.gs to enable live stock sync');
+          return;
+        }
+        if (!adminDraftOffers.menuOverrides) adminDraftOffers.menuOverrides = {};
+        let updated = 0;
+        MENU_ITEMS.forEach(item => {
+          if (!Object.prototype.hasOwnProperty.call(stockMap, item.id)) return;
+          const raw = stockMap[item.id];
+          const cur = getAdminDraftItemState(item.id);
+          if (raw === null || raw === '' || raw === undefined) {
+            if (cur.dailyStock !== null) {
+              updateAdminDraftMenuItem(item.id, 'dailyStock', '');
+              updated += 1;
+            }
+          } else {
+            const qty = Math.min(999, Math.max(0, Math.floor(Number(raw) || 0)));
+            if (cur.dailyStock !== qty) {
+              adminDraftOffers.menuOverrides[item.id] = {
+                price: cur.price,
+                outOfStock: qty === 0 ? true : false,
+                dailyStock: qty
+              };
+              updated += 1;
+            }
+          }
+        });
+        renderAdminMenuEditor();
+        showToast(updated > 0 ? `Synced live qty for ${updated} item(s)!` : 'All item quantities are already up to date');
+      } catch (e) {
+        showToast('Could not sync live stock from Sheet');
+      }
+    }
+
+    async function pushStockToSheet(menuOverrides) {
+      const endpoint = sanitizeExternalUrl((OFFERS_STATE.storeSettings && OFFERS_STATE.storeSettings.reviewsEndpoint) || '');
+      if (!endpoint) return;
+      const stock = {};
+      MENU_ITEMS.forEach(item => {
+        const ov = menuOverrides && menuOverrides[item.id];
+        stock[item.id] = (ov && typeof ov.dailyStock === 'number') ? Math.max(0, Math.floor(ov.dailyStock)) : '';
+      });
+      try {
+        await fetch(endpoint, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'setStock', stock })
+        });
+      } catch (e) {}
+    }
+
+    async function deductStockInSheet(orderId, orderItems) {
+      if (!Array.isArray(orderItems) || orderItems.length === 0) return;
+      // 1. Immediately update local state so customer sees updated limit instantly
+      let localChanged = false;
+      if (!OFFERS_STATE.menuOverrides) OFFERS_STATE.menuOverrides = {};
+      orderItems.forEach(entry => {
+        const item = MENU_ITEMS.find(m => m.id === entry.id);
+        if (!item || typeof item.dailyStock !== 'number') return;
+        const nextQty = Math.max(0, item.dailyStock - entry.qty);
+        OFFERS_STATE.menuOverrides[item.id] = {
+          price: item.price,
+          outOfStock: nextQty === 0 ? true : Boolean(item.outOfStock),
+          dailyStock: nextQty
+        };
+        localChanged = true;
+      });
+      if (localChanged) applyMenuOverrides();
+
+      // 2. Push atomic deduction to Google Sheet via Apps Script webhook
+      const endpoint = sanitizeExternalUrl((OFFERS_STATE.storeSettings && OFFERS_STATE.storeSettings.reviewsEndpoint) || '');
+      if (!endpoint) return;
+      try {
+        await fetch(endpoint, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'order',
+            orderId,
+            items: orderItems.map(i => ({ id: i.id, name: i.name, qty: i.qty }))
+          })
+        });
+      } catch (e) {}
     }
 
     function getDateNightBasePrice() {
@@ -2060,6 +2242,7 @@
       renderRepeatOrderUI();
       renderMenu();
       renderCart();
+      loadLiveStockFromSheet();
     }
 
     function renderOffersUI() {
@@ -2565,9 +2748,12 @@
 
     function getAdminDraftItemState(itemId) {
       const ov = (adminDraftOffers && adminDraftOffers.menuOverrides && adminDraftOffers.menuOverrides[itemId]) || null;
+      const hasStock = ov && typeof ov.dailyStock === 'number' && !Number.isNaN(ov.dailyStock);
+      const dailyStock = hasStock ? Math.max(0, Math.floor(ov.dailyStock)) : null;
       return {
         price: ov && typeof ov.price === 'number' ? ov.price : BASE_MENU_PRICES[itemId],
-        outOfStock: Boolean(ov && ov.outOfStock)
+        dailyStock,
+        outOfStock: Boolean((ov && ov.outOfStock) || dailyStock === 0)
       };
     }
 
@@ -2576,19 +2762,50 @@
       if (!adminDraftOffers) return;
       if (!adminDraftOffers.menuOverrides) adminDraftOffers.menuOverrides = {};
       const current = getAdminDraftItemState(itemId);
-      const next = {
-        price: field === 'price' ? Math.min(50000, Math.max(1, parseInt(value, 10) || BASE_MENU_PRICES[itemId])) : current.price,
-        outOfStock: field === 'outOfStock' ? Boolean(value) : current.outOfStock
-      };
+      let price = current.price;
+      let dailyStock = current.dailyStock;
+      let outOfStock = current.outOfStock;
 
-      if (next.price === BASE_MENU_PRICES[itemId] && !next.outOfStock) {
-        delete adminDraftOffers.menuOverrides[itemId];
-      } else {
-        adminDraftOffers.menuOverrides[itemId] = next;
+      if (field === 'price') {
+        price = Math.min(50000, Math.max(1, parseInt(value, 10) || BASE_MENU_PRICES[itemId]));
+      } else if (field === 'dailyStock') {
+        const trimmed = String(value == null ? '' : value).trim();
+        if (trimmed === '') {
+          dailyStock = null;
+          if (current.dailyStock === 0) outOfStock = false;
+        } else {
+          dailyStock = Math.min(999, Math.max(0, Math.floor(Number(trimmed) || 0)));
+          outOfStock = dailyStock === 0;
+        }
+      } else if (field === 'outOfStock') {
+        outOfStock = Boolean(value);
+        if (!outOfStock && dailyStock === 0) {
+          dailyStock = null;
+        }
       }
 
-      if (field === 'outOfStock') {
-        renderAdminMenuEditor();
+      if (price === BASE_MENU_PRICES[itemId] && !outOfStock && dailyStock === null) {
+        delete adminDraftOffers.menuOverrides[itemId];
+      } else {
+        const entry = { price, outOfStock };
+        if (dailyStock !== null) entry.dailyStock = dailyStock;
+        adminDraftOffers.menuOverrides[itemId] = entry;
+      }
+
+      if (field === 'outOfStock' || field === 'dailyStock') {
+        if (field === 'outOfStock') renderAdminMenuEditor();
+        else {
+          updateAdminStockSummary();
+          const rowBadge = document.getElementById(`admin-item-badge-${itemId}`);
+          if (rowBadge) {
+            rowBadge.textContent = outOfStock ? 'Out of Stock' : (dailyStock !== null ? `${dailyStock} left` : 'In Stock');
+            rowBadge.className = outOfStock
+              ? 'shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-700 border border-red-200'
+              : (dailyStock !== null && dailyStock <= 3
+                ? 'shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200'
+                : 'shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200');
+          }
+        }
       } else {
         updateAdminStockSummary();
       }
@@ -2630,14 +2847,28 @@
                     <div class="min-w-0 flex-1">
                       <div class="flex items-center gap-2">
                         <p class="font-serif text-sm font-semibold text-forest-dark truncate">${escapeHTML(item.name)}</p>
-                        <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full ${inStock ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-red-100 text-red-700 border border-red-200'}">
-                          ${inStock ? 'In Stock' : 'Out of Stock'}
+                        <span id="admin-item-badge-${item.id}" class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full ${inStock ? (st.dailyStock !== null && st.dailyStock <= 3 ? 'bg-amber-100 text-amber-800 border border-amber-200' : 'bg-emerald-50 text-emerald-700 border border-emerald-200') : 'bg-red-100 text-red-700 border border-red-200'}">
+                          ${inStock ? (st.dailyStock !== null ? `${st.dailyStock} left` : 'In Stock') : 'Out of Stock'}
                         </span>
                       </div>
                       <p class="text-[10px] text-sage mt-0.5">${escapeHTML(item.weight)}</p>
                     </div>
 
-                    <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+                    <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2.5 shrink-0">
+                      <div class="inline-flex items-center gap-1 bg-ivory border border-deep-sage/20 rounded-xl px-2.5 py-1" title="Daily quantity limit (leave blank for unlimited)">
+                        <span class="text-[10px] font-bold text-sage">Qty</span>
+                        <input
+                          type="number"
+                          min="0"
+                          max="999"
+                          placeholder="∞"
+                          value="${st.dailyStock !== null ? st.dailyStock : ''}"
+                          aria-label="Daily quantity for ${escapeHTML(item.name)}"
+                          oninput="updateAdminDraftMenuItem('${item.id}', 'dailyStock', this.value)"
+                          class="w-12 bg-transparent text-xs font-bold text-forest-dark placeholder:text-sage/70 focus:outline-none text-right"
+                        />
+                      </div>
+
                       <div class="inline-flex items-center gap-1 bg-ivory border border-deep-sage/20 rounded-xl px-2.5 py-1">
                         <span class="text-xs font-bold text-sage">₹</span>
                         <input
@@ -2646,12 +2877,12 @@
                           value="${st.price}"
                           aria-label="Price for ${escapeHTML(item.name)}"
                           oninput="updateAdminDraftMenuItem('${item.id}', 'price', this.value)"
-                          class="w-16 bg-transparent text-xs font-bold text-forest-dark focus:outline-none text-right"
+                          class="w-14 bg-transparent text-xs font-bold text-forest-dark focus:outline-none text-right"
                         />
                       </div>
 
-                      <div class="flex items-center gap-2">
-                        <span class="text-[10px] font-semibold text-deep-sage/75">${inStock ? 'Stock ON' : 'Stock OFF'}</span>
+                      <div class="flex items-center gap-1.5">
+                        <span class="text-[10px] font-semibold text-deep-sage/75">${inStock ? 'ON' : 'OFF'}</span>
                         <label class="og-switch" aria-label="Stock toggle for ${escapeHTML(item.name)}">
                           <input type="checkbox" ${inStock ? 'checked' : ''} onchange="updateAdminDraftMenuItem('${item.id}', 'outOfStock', !this.checked)" />
                           <span class="og-slider"></span>
@@ -2775,6 +3006,7 @@
         OFFERS_STATE = cleanedPayload;
         adminDraftOffers = JSON.parse(JSON.stringify(cleanedPayload));
         saveLocalPendingReviews(cleanedPayload.pendingReviews || []);
+        pushStockToSheet(cleanedPayload.menuOverrides);
         applyMenuOverrides();
 
         if (appliedCouponCode && !getActiveCouponByCode(appliedCouponCode)) {
@@ -3910,7 +4142,9 @@
 
     function buildMenuCardHTML(item) {
       const qty = getCartItemQty(item.id);
-      const isOos = Boolean(item.outOfStock);
+      const rem = getRemainingStock(item.id);
+      const isOos = Boolean(item.outOfStock || (rem !== null && rem <= 0));
+      const atLimit = rem !== null && qty >= rem;
 
       const overlayControl = isOos
         ? `<button disabled class="w-[96px] py-1.5 rounded-xl bg-cream text-deep-sage/55 border border-deep-sage/20 font-bold text-[10px] uppercase tracking-wider shadow-sm cursor-not-allowed">SOLD OUT</button>`
@@ -3920,7 +4154,7 @@
             ? `<div onclick="event.stopPropagation()" class="inline-flex items-center justify-between w-[92px] px-2 py-1.5 rounded-xl bg-deep-sage text-ivory font-bold text-xs shadow-md">
                  <button onclick="updateItemQtyById('${item.id}', -1)" class="w-5 h-5 flex items-center justify-center rounded hover:bg-ivory/20">−</button>
                  <span>${qty}</span>
-                 <button onclick="updateItemQtyById('${item.id}', 1)" class="w-5 h-5 flex items-center justify-center rounded hover:bg-ivory/20">+</button>
+                 <button onclick="updateItemQtyById('${item.id}', 1)" ${atLimit ? 'disabled title="Max daily stock reached"' : ''} class="w-5 h-5 flex items-center justify-center rounded hover:bg-ivory/20 disabled:opacity-35 disabled:cursor-not-allowed">+</button>
                </div>`
             : `<button onclick="event.stopPropagation(); addToCart('${item.id}')" class="w-[92px] py-1.5 rounded-xl bg-ivory text-forest-dark border border-gold/80 font-bold text-xs shadow-md hover:bg-deep-sage hover:text-ivory hover:border-deep-sage transition-all">ADD</button>`;
 
@@ -3932,6 +4166,10 @@
               ${isOos
                 ? `<span class="px-2 py-0.5 rounded-md bg-red-50 text-red-700 border border-red-200 text-[10px] font-bold tracking-wide uppercase">Out of Stock</span>`
                 : (item.badge ? `<span class="px-2 py-0.5 rounded-md bg-gold-light text-espresso text-[10px] font-bold tracking-wide uppercase">${escapeHTML(item.badge)}</span>` : '')
+              }
+              ${!isOos && rem !== null && rem <= 10
+                ? `<span class="px-2 py-0.5 rounded-md ${rem <= 3 ? 'bg-amber-100 text-amber-900 border border-amber-300' : 'bg-sage-light text-deep-sage border border-deep-sage/15'} text-[10px] font-bold tracking-wide">${rem <= 3 ? `Only ${rem} left` : `${rem} left today`}</span>`
+                : ''
               }
             </div>
             <h3 class="font-serif text-base sm:text-lg font-semibold text-forest-dark leading-snug">${escapeHTML(item.name)}</h3>
@@ -4140,8 +4378,13 @@
     function addToCart(id) {
       const item = MENU_ITEMS.find(m => m.id === id);
       if (!item) return;
-      if (item.outOfStock) {
+      if (isMenuItemOutOfStock(id)) {
         showToast(`${item.name} is currently out of stock`);
+        return;
+      }
+      if (getCartItemLimitReached(id, 1)) {
+        const rem = getRemainingStock(id);
+        showToast(`Only ${rem} left for today!`);
         return;
       }
 
@@ -4159,6 +4402,11 @@
     function updateItemQtyById(id, delta) {
       const idx = cart.findIndex(c => c.cartId === id);
       if (idx === -1) return;
+      if (delta > 0 && getCartItemLimitReached(id, delta)) {
+        const rem = getRemainingStock(id);
+        showToast(`Only ${rem} available today!`);
+        return;
+      }
       cart[idx].qty = Math.min(50, cart[idx].qty + delta);
       if (cart[idx].qty <= 0) cart.splice(idx, 1);
       saveCartToStorage();
@@ -4169,6 +4417,11 @@
     function updateCartItemQty(cartId, delta) {
       const idx = cart.findIndex(c => c.cartId === cartId);
       if (idx === -1) return;
+      if (delta > 0 && getCartItemLimitReached(cart[idx].id, delta)) {
+        const rem = getRemainingStock(cart[idx].id);
+        showToast(`Only ${rem} available today!`);
+        return;
+      }
       cart[idx].qty = Math.min(50, cart[idx].qty + delta);
       if (cart[idx].qty <= 0) cart.splice(idx, 1);
       saveCartToStorage();
@@ -4360,7 +4613,7 @@
             <div class="inline-flex items-center gap-2 px-2 py-1 rounded-full bg-ivory border border-gold/45 text-xs font-bold text-forest-dark shrink-0">
               <button onclick="updateCartItemQty('${safeCartId}', -1)" class="w-5 h-5 flex items-center justify-center rounded-full hover:bg-cream">−</button>
               <span class="min-w-[14px] text-center">${item.qty}</span>
-              <button onclick="updateCartItemQty('${safeCartId}', 1)" class="w-5 h-5 flex items-center justify-center rounded-full hover:bg-cream">+</button>
+              <button onclick="updateCartItemQty('${safeCartId}', 1)" ${getCartItemLimitReached(item.id, 1) ? 'disabled title="Max daily quantity reached"' : ''} class="w-5 h-5 flex items-center justify-center rounded-full hover:bg-cream disabled:opacity-30 disabled:cursor-not-allowed">+</button>
             </div>
           </div>
         `;
@@ -4651,6 +4904,7 @@
     function confirmWhatsAppOrderSent() {
       const doneId = document.getElementById('wa-done-order-id');
       if (doneId) doneId.textContent = `Order #${currentWaOrderId}`;
+      deductStockInSheet(currentWaOrderId, cart.map(i => ({ id: i.id, name: i.name, qty: i.qty })));
       cart = [];
       appliedCouponCode = '';
       saveCartToStorage();
