@@ -3159,6 +3159,24 @@
       reader.readAsDataURL(file);
     }
 
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 15000) {
+      if (typeof AbortController === 'undefined') {
+        return fetch(url, options);
+      }
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, { ...options, signal: controller.signal });
+      } catch (err) {
+        if (err && err.name === 'AbortError') {
+          throw new Error('Network request timed out. Please check your internet and try again.');
+        }
+        throw err;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
     async function uploadImageToGitHubRepo(dataUrl, itemName) {
       if (!adminSession || !dataUrl) return '';
       const base64Body = String(dataUrl).split(',')[1] || '';
@@ -3168,7 +3186,7 @@
       const { owner, repo, branch, token } = adminSession;
       const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${filePath}`;
 
-      const res = await fetch(apiUrl, {
+      const res = await fetchWithTimeout(apiUrl, {
         method: 'PUT',
         headers: {
           Authorization: `Bearer ${token}`,
@@ -3180,7 +3198,7 @@
           content: base64Body,
           branch
         })
-      });
+      }, 20000);
       if (!res.ok) {
         throw new Error('Image upload failed. Check your passkey permissions.');
       }
@@ -3195,7 +3213,8 @@
 
       const name = (document.getElementById('admin-item-name')?.value || '').trim().slice(0, 70);
       const category = document.getElementById('admin-item-category')?.value || 'Signature Tiramisu Tubs';
-      const price = Math.min(50000, Math.max(1, Math.round(Number(document.getElementById('admin-item-price')?.value) || 0)));
+      const rawPrice = (document.getElementById('admin-item-price')?.value || '').trim();
+      const parsedPrice = Number(rawPrice);
       const weight = (document.getElementById('admin-item-weight')?.value || '1 Serving').trim().slice(0, 40) || '1 Serving';
       const rawQty = (document.getElementById('admin-item-qty')?.value || '').trim();
       const dailyStock = rawQty === '' ? null : Math.min(999, Math.max(0, Math.floor(Number(rawQty) || 0)));
@@ -3205,10 +3224,15 @@
       const bestseller = Boolean(document.getElementById('admin-item-bestseller')?.checked);
       const allergens = Array.from(document.querySelectorAll('.admin-item-allergen:checked')).map(cb => cb.value);
 
-      if (!name || price <= 0) {
-        showToast('Please enter item name and valid price.');
+      if (!name) {
+        showToast('Please enter item name.');
         return;
       }
+      if (!rawPrice || !Number.isFinite(parsedPrice) || parsedPrice < 1 || parsedPrice > 50000) {
+        showToast('Please enter a valid price between ₹1 and ₹50,000.');
+        return;
+      }
+      const price = Math.round(parsedPrice);
 
       saveBtn.disabled = true;
       saveBtn.textContent = adminPendingImageDataUrl ? 'Uploading Photo...' : 'Saving...';
@@ -3293,19 +3317,19 @@
       const { owner, repo, branch, token } = adminSession;
       const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${filePath}`;
 
-      const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, {
+      const getRes = await fetchWithTimeout(`${apiUrl}?ref=${encodeURIComponent(branch)}`, {
         method: 'GET',
         headers: {
           Authorization: `Bearer ${token}`,
           Accept: 'application/vnd.github+json'
         }
-      });
+      }, 15000);
       if (getRes.status === 404) return 'not_found';
       if (!getRes.ok) throw new Error('Could not verify image on GitHub.');
       const meta = await getRes.json();
       if (!meta || !meta.sha) throw new Error('Missing GitHub file SHA.');
 
-      const delRes = await fetch(apiUrl, {
+      const delRes = await fetchWithTimeout(apiUrl, {
         method: 'DELETE',
         headers: {
           Authorization: `Bearer ${token}`,
@@ -3317,7 +3341,7 @@
           sha: meta.sha,
           branch
         })
-      });
+      }, 15000);
       if (!delRes.ok) throw new Error('GitHub photo delete failed.');
       return 'deleted';
     }
@@ -3768,6 +3792,7 @@
             src="${safeSrc}"
             alt="${safeAlt}"
             loading="${eager ? 'eager' : 'lazy'}"
+            decoding="async"
             data-ext-index="99"
             data-fallback="${safeFallback}"
             data-name="${safeAlt}"
@@ -3794,6 +3819,7 @@
           src="${escapeHTML(initialSrc)}"
           alt="${safeAlt}"
           loading="${eager ? 'eager' : 'lazy'}"
+            decoding="async"
           data-stem="${escapeHTML(stem)}"
           data-ext-index="${initialExtIdx}"
           data-fallback="${safeFallback}"
