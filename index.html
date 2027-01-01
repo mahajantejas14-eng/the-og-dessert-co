@@ -5255,14 +5255,14 @@
 
       const overlayControl = isOos
         ? `<button disabled class="w-[96px] py-1.5 rounded-xl bg-cream text-deep-sage/55 border border-deep-sage/20 font-bold text-[10px] uppercase tracking-wider shadow-sm cursor-not-allowed">SOLD OUT</button>`
-        : item.customizable
-          ? `<button onclick="event.stopPropagation(); openCustomizer()" class="w-[92px] py-1.5 rounded-xl bg-ivory text-forest-dark border border-gold font-bold text-xs shadow-md hover:bg-gold hover:text-ivory transition-all">ADD +</button>`
-          : qty > 0
-            ? `<div onclick="event.stopPropagation()" class="inline-flex items-center justify-between w-[92px] px-2 py-1.5 rounded-xl bg-deep-sage text-ivory font-bold text-xs shadow-md">
-                 <button onclick="updateItemQtyById('${item.id}', -1)" class="w-5 h-5 flex items-center justify-center rounded hover:bg-ivory/20">−</button>
-                 <span>${qty}</span>
-                 <button onclick="updateItemQtyById('${item.id}', 1)" ${atLimit ? 'disabled title="Max daily stock reached"' : ''} class="w-5 h-5 flex items-center justify-center rounded hover:bg-ivory/20 disabled:opacity-35 disabled:cursor-not-allowed">+</button>
-               </div>`
+        : qty > 0
+          ? `<div onclick="event.stopPropagation()" class="inline-flex items-center justify-between w-[92px] px-2 py-1.5 rounded-xl bg-deep-sage text-ivory font-bold text-xs shadow-md">
+               <button onclick="updateItemQtyById('${item.id}', -1)" aria-label="Remove one" class="w-5 h-5 flex items-center justify-center rounded hover:bg-ivory/20">−</button>
+               <span>${qty}</span>
+               <button onclick="${item.customizable ? 'openCustomizer()' : `updateItemQtyById('${item.id}', 1)`}" ${atLimit ? 'disabled title="Max daily stock reached"' : ''} aria-label="${item.customizable ? 'Customize another box' : 'Add one more'}" class="w-5 h-5 flex items-center justify-center rounded hover:bg-ivory/20 disabled:opacity-35 disabled:cursor-not-allowed">+</button>
+             </div>`
+          : item.customizable
+            ? `<button onclick="event.stopPropagation(); openCustomizer()" class="w-[92px] py-1.5 rounded-xl bg-ivory text-forest-dark border border-gold font-bold text-xs shadow-md hover:bg-gold hover:text-ivory transition-all">ADD +</button>`
             : `<button onclick="event.stopPropagation(); addToCart('${item.id}')" class="w-[92px] py-1.5 rounded-xl bg-ivory text-forest-dark border border-gold/80 font-bold text-xs shadow-md hover:bg-deep-sage hover:text-ivory hover:border-deep-sage transition-all">ADD</button>`;
 
       return `
@@ -5519,7 +5519,12 @@
     }
 
     function updateItemQtyById(id, delta) {
-      const idx = cart.findIndex(c => c.cartId === id);
+      let idx = cart.findIndex(c => c.cartId === id);
+      if (idx === -1 && delta < 0) {
+        for (let i = cart.length - 1; i >= 0; i--) {
+          if (cart[i].id === id) { idx = i; break; }
+        }
+      }
       if (idx === -1) return;
       if (delta > 0 && getCartItemLimitReached(id, delta)) {
         const rem = getRemainingStock(id);
@@ -5761,6 +5766,11 @@
         showToast('Date Night Box is currently out of stock');
         return;
       }
+      if (getCartItemLimitReached('combo-datenight', 1)) {
+        const rem = getRemainingStock('combo-datenight');
+        showToast(`Max daily limit (${rem}) already in bag!`);
+        return;
+      }
       const firstAvailableTub = TUB_OPTIONS.find(t => !isMenuItemOutOfStock(t.menuId));
       selectedTubId = firstAvailableTub ? firstAvailableTub.id : '';
       selectedBrownies = {};
@@ -5865,6 +5875,11 @@
     }
 
     function addCustomDateNightBox() {
+      if (getCartItemLimitReached('combo-datenight', 1)) {
+        const rem = getRemainingStock('combo-datenight');
+        showToast(rem !== null && rem > 0 ? `Only ${rem} Date Night Box available today!` : 'Date Night Box is currently out of stock');
+        return;
+      }
       const tubObj = TUB_OPTIONS.find(t => t.id === selectedTubId && !isMenuItemOutOfStock(t.menuId));
       if (!tubObj) return;
       const computed = computeCustomDateNightPrice(tubObj.id, selectedBrownies);
