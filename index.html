@@ -1271,6 +1271,14 @@
               </div>
             </div>
 
+            <div class="rounded-2xl bg-cream/70 border border-deep-sage/15 px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="min-w-0">
+                <label for="admin-webhook-secret" class="block text-[11px] font-semibold text-forest-dark">Sheet Stock Secret Key <span class="font-normal text-sage">(Private • session only)</span></label>
+                <p class="text-[10px] text-deep-sage/75 leading-tight">Matches <code>ADMIN_SECRET</code> in Apps Script so only you can edit stock. Never saved to public <code>offers.json</code>.</p>
+              </div>
+              <input id="admin-webhook-secret" type="password" autocomplete="off" placeholder="Optional secret key" oninput="saveAdminWebhookSecret(this.value)" class="w-full sm:w-48 px-3 py-1.5 rounded-xl bg-ivory border border-deep-sage/20 text-xs text-forest-dark focus:outline-none focus:border-gold" />
+            </div>
+
             <!-- Inline Add / Edit Menu Item Form (with Image Upload to GitHub Repo) -->
             <div id="admin-item-editor-card" class="hidden p-4 sm:p-5 rounded-2xl bg-gold-light/40 border border-gold/55 space-y-3.5">
               <div class="flex items-center justify-between gap-2">
@@ -2194,7 +2202,8 @@
             .slice(0, 60)
             .map((ci, idx) => {
               if (!ci || typeof ci !== 'object') return null;
-              const id = sanitizeCartId(ci.id || `custom-${Date.now()}-${idx}`);
+              const rawId = sanitizeCartId(ci.id || `custom-${Date.now()}-${idx}`);
+              const id = /^[a-z0-9-]{2,64}$/i.test(rawId) ? rawId : '';
               const name = String(ci.name || '').trim().slice(0, 70);
               const category = validCats.includes(ci.category) ? ci.category : validCats[0];
               const price = Math.min(50000, Math.max(1, Math.round(Number(ci.price) || 1)));
@@ -2519,34 +2528,66 @@
       }
     }
 
+    const deductedOrderIds = new Set();
+
+    function getAdminWebhookSecret() {
+      const inputVal = (document.getElementById('admin-webhook-secret')?.value || '').trim();
+      if (inputVal) return inputVal;
+      return (adminSession && typeof adminSession.webhookSecret === 'string') ? adminSession.webhookSecret.trim() : '';
+    }
+
+    function saveAdminWebhookSecret(val) {
+      resetAdminIdleTimer();
+      if (!adminSession) return;
+      adminSession.webhookSecret = String(val || '').trim().slice(0, 128);
+      if (sessionStorage.getItem(CONFIG.adminSessionKey)) {
+        try { sessionStorage.setItem(CONFIG.adminSessionKey, JSON.stringify(adminSession)); } catch (e) {}
+      }
+    }
+
     async function pushStockToSheet(menuOverrides) {
       const endpoint = sanitizeExternalUrl((OFFERS_STATE.storeSettings && OFFERS_STATE.storeSettings.reviewsEndpoint) || '');
       if (!endpoint) return;
+      const secret = getAdminWebhookSecret();
       const stock = {};
       MENU_ITEMS.forEach(item => {
         const ov = menuOverrides && menuOverrides[item.id];
         stock[item.id] = (ov && typeof ov.dailyStock === 'number') ? Math.max(0, Math.floor(ov.dailyStock)) : '';
       });
       try {
-        await fetch(endpoint, {
+        await fetchWithTimeout(endpoint, {
           method: 'POST',
           mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'setStock', stock })
-        });
+          body: JSON.stringify({ action: 'setStock', secret, stock })
+        }, 12000);
       } catch (e) {}
     }
 
     async function deductStockInSheet(orderId, orderItems) {
       if (!Array.isArray(orderItems) || orderItems.length === 0) return;
+      const safeOrderId = String(orderId || '').trim().slice(0, 32);
+      if (!safeOrderId || deductedOrderIds.has(safeOrderId)) return;
+      deductedOrderIds.add(safeOrderId);
+
+      const safeItems = orderItems
+        .map(entry => ({
+          id: sanitizeCartId(entry && entry.id),
+          name: String((entry && entry.name) || '').trim().slice(0, 70),
+          qty: Math.min(10, Math.max(1, Math.floor(Number(entry && entry.qty) || 0)))
+        }))
+        .filter(entry => /^[a-z0-9-]{2,64}$/i.test(entry.id) && entry.qty > 0);
+      if (!safeItems.length) return;
+
       // 1. Immediately update local state so customer sees updated limit instantly
       let localChanged = false;
       if (!OFFERS_STATE.menuOverrides) OFFERS_STATE.menuOverrides = {};
-      orderItems.forEach(entry => {
+      safeItems.forEach(entry => {
         const item = MENU_ITEMS.find(m => m.id === entry.id);
         if (!item || typeof item.dailyStock !== 'number') return;
         const nextQty = Math.max(0, item.dailyStock - entry.qty);
         OFFERS_STATE.menuOverrides[item.id] = {
+          ...(OFFERS_STATE.menuOverrides[item.id] || {}),
           price: item.price,
           outOfStock: nextQty === 0 ? true : Boolean(item.outOfStock),
           dailyStock: nextQty
@@ -2559,16 +2600,16 @@
       const endpoint = sanitizeExternalUrl((OFFERS_STATE.storeSettings && OFFERS_STATE.storeSettings.reviewsEndpoint) || '');
       if (!endpoint) return;
       try {
-        await fetch(endpoint, {
+        await fetchWithTimeout(endpoint, {
           method: 'POST',
           mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
             action: 'order',
-            orderId,
-            items: orderItems.map(i => ({ id: i.id, name: i.name, qty: i.qty }))
+            orderId: safeOrderId,
+            items: safeItems
           })
-        });
+        }, 12000);
       } catch (e) {}
     }
 
@@ -3612,6 +3653,10 @@
     function renderAdminMenuEditor() {
       const listEl = document.getElementById('admin-menu-list');
       if (!listEl || !adminDraftOffers) return;
+      const secretEl = document.getElementById('admin-webhook-secret');
+      if (secretEl && adminSession && typeof adminSession.webhookSecret === 'string' && !secretEl.value) {
+        secretEl.value = adminSession.webhookSecret;
+      }
 
       const draftItems = getAdminDraftAllItems();
       const summaryEl = document.getElementById('admin-stock-summary');
@@ -5947,7 +5992,8 @@
     function getActiveFestival2027() {
       const params = new URLSearchParams(window.location.search || '');
       const previewSlug = (params.get('fest') || '').trim().toLowerCase();
-      if (previewSlug) {
+      const isSignedInAdmin = Boolean(adminSession || (typeof loadSavedAdminSession === 'function' && loadSavedAdminSession()));
+      if (previewSlug && isSignedInAdmin) {
         const match = FESTIVAL_CALENDAR_2027.find(f => f.slug === previewSlug);
         if (match) return { fest: match, isPreview: true };
       }
