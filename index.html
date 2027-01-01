@@ -2577,9 +2577,18 @@
       return item ? item.price : 519;
     }
 
+    function isFestivalCouponActiveToday(code) {
+      if (typeof FESTIVAL_CALENDAR_2027 === 'undefined' || typeof getCurrentISTDateString !== 'function') return true;
+      const target = String(code || '').trim().toUpperCase();
+      const fest = FESTIVAL_CALENDAR_2027.find(f => String(f.code || '').toUpperCase() === target);
+      if (!fest) return true; // Regular non-festival coupon (e.g. OG10, FIRST50)
+      const todayIST = getCurrentISTDateString();
+      return todayIST >= fest.start && todayIST <= fest.end;
+    }
+
     function getEnabledCoupons() {
       if (!OFFERS_STATE.offersEnabled) return [];
-      return (OFFERS_STATE.coupons || []).filter(c => c.enabled && c.code);
+      return (OFFERS_STATE.coupons || []).filter(c => c.enabled && c.code && isFestivalCouponActiveToday(c.code));
     }
 
     function getActiveCouponByCode(code) {
@@ -3699,6 +3708,7 @@
     function updateAdminDraftMaster() {
       resetAdminIdleTimer();
       adminDraftOffers.offersEnabled = document.getElementById('admin-master-toggle').checked;
+      if (typeof renderAdminFestivalManager === 'function') renderAdminFestivalManager();
     }
 
     function updateAdminDraftFreeDelivery(val) {
@@ -3710,7 +3720,7 @@
       resetAdminIdleTimer();
       const target = adminDraftOffers.coupons[idx];
       if (!target) return;
-      if (field === 'code') target.code = sanitizeCouponCode(val);
+      if (field === 'code') { target.code = sanitizeCouponCode(val); if (typeof renderAdminFestivalManager === 'function') renderAdminFestivalManager(); }
       else if (field === 'enabled') { target.enabled = Boolean(val); renderAdminDashboard(); }
       else if (field === 'type') {
         target.type = val === 'flat' ? 'flat' : 'percent';
@@ -5905,17 +5915,32 @@
       if (btnEl && typeof btnEl.blur === 'function') btnEl.blur();
       const track = document.getElementById('festival-banner-track');
       if (track) track.style.animationPlayState = 'running';
+      const clean = sanitizeCouponCode(code);
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(code).catch(() => {});
+        navigator.clipboard.writeText(clean).catch(() => {});
       }
-      showToast(`Code "${code}" copied! Apply it in your bag.`);
+      const liveCoupon = getActiveCouponByCode(clean);
+      if (liveCoupon) {
+        appliedCouponCode = clean;
+        saveCouponToStorage();
+        renderCart();
+        const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+        if (cart.length > 0 && liveCoupon.minOrder > 0 && subtotal < liveCoupon.minOrder) {
+          showToast(`Code "${clean}" copied! Add ₹${liveCoupon.minOrder - subtotal} more to unlock it.`);
+        } else {
+          showToast(`Code "${clean}" copied & ready in your bag!`);
+        }
+      } else {
+        showToast(`Code "${clean}" copied!`);
+      }
     }
 
-    function findActiveCouponForCode(code, offersObj) {
+    function findActiveCouponForCode(code, offersObj, ignoreDateWindow = false) {
       const state = offersObj || OFFERS_STATE;
       if (!state || state.offersEnabled === false || !Array.isArray(state.coupons)) return null;
       const target = String(code || '').trim().toUpperCase();
       if (!target) return null;
+      if (!ignoreDateWindow && !isFestivalCouponActiveToday(target)) return null;
       return state.coupons.find(c => c && c.enabled && String(c.code || '').toUpperCase() === target) || null;
     }
 
@@ -6012,11 +6037,15 @@
       if (!adminDraftOffers) return;
       const fest = FESTIVAL_CALENDAR_2027.find(f => f.slug === slug);
       if (!fest) return;
+      adminDraftOffers.offersEnabled = true;
+      adminDraftOffers.festivalBannerEnabled = true;
+      if (!Array.isArray(adminDraftOffers.enabledFestivals)) adminDraftOffers.enabledFestivals = [];
+      if (!adminDraftOffers.enabledFestivals.includes(fest.slug)) adminDraftOffers.enabledFestivals.push(fest.slug);
       if (!Array.isArray(adminDraftOffers.coupons)) adminDraftOffers.coupons = [];
       const existing = adminDraftOffers.coupons.find(c => String(c.code || '').toUpperCase() === fest.code.toUpperCase());
       if (existing) {
         existing.enabled = true;
-        showToast(`Coupon ${fest.code} turned ON!`);
+        showToast(`Coupon ${fest.code} & banner turned ON! Tap "Save & Publish Live".`);
       } else {
         const isFlat = /₹\s*(\d+)\s*OFF/i.test(fest.offer);
         const flatMatch = fest.offer.match(/₹\s*(\d+)\s*OFF/i);
@@ -6047,18 +6076,27 @@
 
       const enabledList = Array.isArray(adminDraftOffers.enabledFestivals) ? adminDraftOffers.enabledFestivals : [];
       if (summaryEl) {
-        summaryEl.textContent = masterOn
-          ? `${enabledList.length} of ${FESTIVAL_CALENDAR_2027.length} festivals enabled (tap Save & Publish Live to apply)`
-          : 'Master switch is OFF — no festival banners will show.';
+        if (!masterOn) {
+          summaryEl.innerHTML = 'Master switch is OFF — no festival banners will show.';
+        } else if (adminDraftOffers.offersEnabled === false) {
+          summaryEl.innerHTML = '<span class="text-amber-700">⚠ "All Promo Discounts" above is OFF — turn it ON to show coupon codes in banner &amp; cart.</span>';
+        } else {
+          summaryEl.textContent = `${enabledList.length} of ${FESTIVAL_CALENDAR_2027.length} festivals enabled (tap Save & Publish Live to apply)`;
+        }
       }
 
       const todayIST = getCurrentISTDateString();
       listEl.innerHTML = FESTIVAL_CALENDAR_2027.map(f => {
         const isOn = enabledList.includes(f.slug);
-        const coupon = findActiveCouponForCode(f.code, adminDraftOffers);
+        const coupon = findActiveCouponForCode(f.code, adminDraftOffers, true);
         const isLiveToday = todayIST >= f.start && todayIST <= f.end;
+        const isExpired = todayIST > f.end;
         const statusBadge = coupon
-          ? '<span class="px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[9px] font-bold">Ready</span>'
+          ? (isExpired
+              ? '<span class="px-1.5 py-0.5 rounded-full bg-stone-200 text-stone-700 text-[9px] font-bold">Expired</span>'
+              : (isLiveToday
+                  ? '<span class="px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[9px] font-bold">Live</span>'
+                  : '<span class="px-1.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[9px] font-bold">Scheduled</span>'))
           : '<span class="px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[9px] font-bold">Greeting Only</span>';
         const todayBadge = isLiveToday
           ? '<span class="px-1.5 py-0.5 rounded-full bg-deep-sage text-ivory text-[9px] font-bold">Today</span>'
