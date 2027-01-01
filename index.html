@@ -5822,15 +5822,26 @@
         const oos = isMenuItemOutOfStock(t.menuId);
         const active = !oos && t.id === selectedTubId;
         return `
-          <button onclick="selectTub('${t.id}')" ${oos ? 'disabled' : ''} class="p-3.5 rounded-2xl border text-left flex items-center justify-between transition-all ${
+          <button type="button" onclick="selectTub('${t.id}')" ${oos ? 'disabled' : ''} aria-pressed="${active ? 'true' : 'false'}" class="p-3.5 rounded-2xl border-2 text-left flex items-center justify-between gap-2.5 transition-all ${
             oos
               ? 'bg-cream/40 border-deep-sage/10 opacity-50 cursor-not-allowed'
               : active
-                ? 'bg-sage-light/85 border-deep-sage shadow-soft'
-                : 'bg-cream/60 border-deep-sage/10 hover:border-gold'
+                ? 'bg-deep-sage border-gold shadow-md ring-2 ring-gold/30'
+                : 'bg-cream/60 border-deep-sage/12 hover:border-gold/70'
           }">
-            <span class="text-xs font-semibold text-forest-dark">${escapeHTML(t.name)}</span>
-            <span class="text-xs font-bold ${oos ? 'text-red-700' : t.extra > 0 ? 'text-espresso' : 'text-sage'}">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <span class="w-4 h-4 rounded-full shrink-0 flex items-center justify-center border ${
+                oos
+                  ? 'border-deep-sage/20 bg-ivory/60'
+                  : active
+                    ? 'border-gold bg-gold text-forest-dark'
+                    : 'border-deep-sage/35 bg-ivory'
+              }">
+                ${active ? '<svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="3.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>' : ''}
+              </span>
+              <span class="text-xs font-semibold truncate ${active ? 'text-ivory' : 'text-forest-dark'}">${escapeHTML(t.name)}</span>
+            </span>
+            <span class="text-xs font-bold shrink-0 ${oos ? 'text-red-700' : active ? 'text-gold-light' : t.extra > 0 ? 'text-espresso' : 'text-sage'}">
               ${oos ? 'Sold Out' : t.extra > 0 ? '+₹' + t.extra : 'Included'}
             </span>
           </button>
