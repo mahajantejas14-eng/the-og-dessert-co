@@ -33,7 +33,7 @@
     "tiramisu-classic": {
       "price": 249,
       "outOfStock": false,
-      "dailyStock": 7
+      "dailyStock": 10
     },
     "tiramisu-hazelnut": {
       "price": 279,
