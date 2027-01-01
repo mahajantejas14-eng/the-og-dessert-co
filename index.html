@@ -2547,7 +2547,7 @@
 
     async function pushStockToSheet(menuOverrides) {
       const endpoint = sanitizeExternalUrl((OFFERS_STATE.storeSettings && OFFERS_STATE.storeSettings.reviewsEndpoint) || '');
-      if (!endpoint) return;
+      if (!endpoint) return { verified: true, rejected: false, liveStock: null };
       const secret = getAdminWebhookSecret();
       const stock = {};
       MENU_ITEMS.forEach(item => {
@@ -2561,7 +2561,53 @@
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ action: 'setStock', secret, stock })
         }, 12000);
-      } catch (e) {}
+      } catch (e) {
+        return { verified: false, rejected: false, liveStock: null };
+      }
+
+      // Verify write actually succeeded in Google Sheet (catches wrong/missing ADMIN_SECRET)
+      try {
+        await new Promise(resolve => setTimeout(resolve, 1200));
+        const sep = endpoint.includes('?') ? '&' : '?';
+        const res = await fetchWithTimeout(`${endpoint}${sep}action=stock&t=${Date.now()}`, { cache: 'no-store' }, 10000);
+        if (!res.ok) return { verified: false, rejected: false, liveStock: null };
+        const data = await res.json();
+        const liveStock = (data && typeof data.stock === 'object') ? data.stock : null;
+        if (!liveStock) return { verified: false, rejected: false, liveStock: null };
+
+        let mismatch = false;
+        Object.keys(stock).forEach(id => {
+          const wanted = stock[id] === '' ? '' : Number(stock[id]);
+          const rawActual = Object.prototype.hasOwnProperty.call(liveStock, id) ? liveStock[id] : '';
+          const actual = (rawActual === '' || rawActual === null || rawActual === undefined) ? '' : Number(rawActual);
+          if (wanted !== actual) mismatch = true;
+        });
+
+        if (mismatch) {
+          // Revert local OFFERS_STATE & adminDraftOffers back to true Sheet stock
+          [OFFERS_STATE, adminDraftOffers].forEach(targetObj => {
+            if (!targetObj) return;
+            if (!targetObj.menuOverrides) targetObj.menuOverrides = {};
+            MENU_ITEMS.forEach(item => {
+              if (!Object.prototype.hasOwnProperty.call(liveStock, item.id)) return;
+              const rawActual = liveStock[item.id];
+              const prev = targetObj.menuOverrides[item.id] || { price: item.price, outOfStock: false };
+              if (rawActual === '' || rawActual === null || rawActual === undefined) {
+                delete prev.dailyStock;
+              } else {
+                const n = Math.max(0, Math.min(999, Math.floor(Number(rawActual) || 0)));
+                prev.dailyStock = n;
+                prev.outOfStock = (n === 0);
+              }
+              targetObj.menuOverrides[item.id] = prev;
+            });
+          });
+          return { verified: false, rejected: true, liveStock };
+        }
+        return { verified: true, rejected: false, liveStock };
+      } catch (e) {
+        return { verified: false, rejected: false, liveStock: null };
+      }
     }
 
     async function deductStockInSheet(orderId, orderItems) {
@@ -3853,7 +3899,7 @@
         OFFERS_STATE = cleanedPayload;
         adminDraftOffers = JSON.parse(JSON.stringify(cleanedPayload));
         saveLocalPendingReviews(cleanedPayload.pendingReviews || []);
-        pushStockToSheet(cleanedPayload.menuOverrides);
+        const stockSyncRes = await pushStockToSheet(cleanedPayload.menuOverrides);
         applyMenuOverrides();
 
         if (appliedCouponCode && !getActiveCouponByCode(appliedCouponCode)) {
@@ -3869,11 +3915,19 @@
         renderMenu();
         renderCart();
         renderAdminDashboard();
+        if (typeof renderAdminMenuEditor === 'function') renderAdminMenuEditor();
 
-        statusEl.className = 'rounded-2xl px-4 py-3 text-xs font-medium bg-emerald-50 border border-emerald-200 text-emerald-900';
-        statusEl.innerHTML = '✓ <strong>Saved &amp; published live!</strong> Store status, links, FSSAI, discounts &amp; menu changes will update for all customers in ~30–60 seconds.';
-        statusEl.classList.remove('hidden');
-        showToast('Store changes published live!');
+        if (stockSyncRes && stockSyncRes.rejected) {
+          statusEl.className = 'rounded-2xl px-4 py-3 text-xs font-medium bg-amber-50 border border-amber-300 text-amber-900';
+          statusEl.innerHTML = '⚠ <strong>Stock NOT updated:</strong> Wrong or missing <em>Sheet Stock Secret Key</em> — quantities reverted to live Google Sheet values. Other menu/offer changes were published.';
+          statusEl.classList.remove('hidden');
+          showToast('Wrong secret key — stock reverted to live sheet!');
+        } else {
+          statusEl.className = 'rounded-2xl px-4 py-3 text-xs font-medium bg-emerald-50 border border-emerald-200 text-emerald-900';
+          statusEl.innerHTML = '✓ <strong>Saved &amp; published live!</strong> Store status, links, FSSAI, discounts &amp; menu changes will update for all customers in ~30–60 seconds.';
+          statusEl.classList.remove('hidden');
+          showToast('Store changes published live!');
+        }
       } catch (err) {
         statusEl.className = 'rounded-2xl px-4 py-3 text-xs font-medium bg-red-50 border border-red-200 text-red-800';
         statusEl.textContent = err.message || 'Could not save changes. Please try again.';
