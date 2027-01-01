@@ -289,10 +289,12 @@
     }
     body.has-fest-banner #top {
       padding-top: 9.25rem;
+      padding-top: calc(9.5rem + env(safe-area-inset-top));
     }
     @media (min-width: 640px) {
       body.has-fest-banner #top {
         padding-top: 11.25rem;
+        padding-top: calc(11.5rem + env(safe-area-inset-top));
       }
     }
     .og-fest-track {
@@ -351,11 +353,40 @@
       padding-left: max(1rem, env(safe-area-inset-left));
       padding-right: max(1rem, env(safe-area-inset-right));
     }
+    #mobile-cart-bar {
+      bottom: 1rem;
+      left: 1rem;
+      right: 1rem;
+      bottom: max(1rem, env(safe-area-inset-bottom));
+      left: max(1rem, env(safe-area-inset-left));
+      right: max(1rem, env(safe-area-inset-right));
+    }
     #floating-menu-btn {
       right: 1rem;
       bottom: 1.25rem;
       right: max(1rem, env(safe-area-inset-right));
       bottom: max(1.25rem, env(safe-area-inset-bottom));
+    }
+    #floating-menu-btn.bottom-20 {
+      bottom: 5.5rem;
+      bottom: calc(5.5rem + env(safe-area-inset-bottom));
+    }
+    /* Ensure section jumps land cleanly below sticky header (+ Dynamic Island & festival strip) */
+    #menu, #reviews, #about, #gifting, #faq, #packaging-proof {
+      scroll-margin-top: 6rem;
+      scroll-margin-top: calc(6rem + env(safe-area-inset-top));
+    }
+    body.has-fest-banner #menu,
+    body.has-fest-banner #reviews,
+    body.has-fest-banner #about,
+    body.has-fest-banner #gifting,
+    body.has-fest-banner #faq,
+    body.has-fest-banner #packaging-proof {
+      scroll-margin-top: 8.5rem;
+      scroll-margin-top: calc(8.5rem + env(safe-area-inset-top));
+    }
+    footer {
+      padding-bottom: calc(7rem + env(safe-area-inset-bottom));
     }
     #mobile-menu {
       max-height: 75vh;
@@ -370,6 +401,10 @@
       padding-bottom: 0;
       padding-bottom: env(safe-area-inset-bottom);
       box-sizing: border-box;
+    }
+    #admin-modal, #whatsapp-modal, #zomato-modal, #customizer-modal, #lightbox-modal, #review-modal {
+      padding-top: max(1rem, env(safe-area-inset-top));
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
     }
     #cart-scroll-area {
       -webkit-overflow-scrolling: touch;
@@ -387,6 +422,9 @@
       #top {
         padding-top: calc(5.5rem + env(safe-area-inset-top)) !important;
         padding-bottom: 2rem !important;
+      }
+      body.has-fest-banner #top {
+        padding-top: calc(7.75rem + env(safe-area-inset-top)) !important;
       }
       #mobile-menu {
         max-height: 68vh;
