@@ -301,9 +301,11 @@
       animation: og-fest-marquee-ltr 26s linear infinite;
       will-change: transform;
     }
-    #festival-banner-strip:hover .og-fest-track,
-    #festival-banner-strip:active .og-fest-track {
-      animation-play-state: paused;
+    /* Only pause on desktop mouse hover; prevents sticky pause on iOS/mobile taps */
+    @media (hover: hover) and (pointer: fine) {
+      #festival-banner-strip:hover .og-fest-track {
+        animation-play-state: paused;
+      }
     }
     @keyframes og-fest-marquee-ltr {
       0% { transform: translateX(-50%); }
@@ -5868,8 +5870,11 @@
       }
     }
 
-    function copyFestivalCode(code) {
+    function copyFestivalCode(code, btnEl) {
       if (!code) return;
+      if (btnEl && typeof btnEl.blur === 'function') btnEl.blur();
+      const track = document.getElementById('festival-banner-track');
+      if (track) track.style.animationPlayState = 'running';
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(code).catch(() => {});
       }
@@ -5905,7 +5910,7 @@
           <strong class="font-semibold">${escapeHTML(fest.name)}</strong>
           <span class="opacity-70">•</span>
           <span>${escapeHTML(fest.offer)}</span>
-          <button type="button" onclick="copyFestivalCode('${escapeHTML(fest.code)}')" class="px-2 py-0.5 rounded-full font-mono text-[10px] font-bold border border-white/35 hover:scale-105 transition-transform" style="color:${fest.accent}; background:rgba(0,0,0,0.22);">
+          <button type="button" onclick="copyFestivalCode('${escapeHTML(fest.code)}', this)" class="px-2 py-0.5 rounded-full font-mono text-[10px] font-bold border border-white/35 hover:scale-105 transition-transform" style="color:${fest.accent}; background:rgba(0,0,0,0.22);">
             USE: ${escapeHTML(fest.code)}
           </button>
           <span class="opacity-60">•</span>
