@@ -1,5 +1,9 @@
 {
   "offersEnabled": false,
+  "festivalBannerEnabled": true,
+  "enabledFestivals": [
+    "newyear"
+  ],
   "freeDeliveryThreshold": 499,
   "coupons": [
     {
@@ -17,6 +21,14 @@
       "value": 50,
       "maxDiscount": 0,
       "minOrder": 399
+    },
+    {
+      "code": "NEWYEAR27",
+      "enabled": true,
+      "type": "percent",
+      "value": 10,
+      "maxDiscount": 150,
+      "minOrder": 0
     }
   ],
   "menuOverrides": {
