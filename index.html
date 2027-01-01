@@ -2,7 +2,7 @@
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>The OG Dessert Co — Royal Indulgence, Delivered | Pimple Saudagar, Pune</title>
   <meta name="description" content="100% Eggless artisanal dessert cloud kitchen in Pimple Saudagar, Pune. Signature Tiramisu Tubs, Gooey Fudge Brownies, and Chilled Tres Leches delivered daily 4 PM – 1 AM." />
   <meta name="theme-color" content="#3F4F3E" />
@@ -142,9 +142,10 @@
 
     /* Glassmorphism Navbar */
     .glass-nav {
-      background: rgba(248, 244, 236, 0.86);
-      backdrop-filter: blur(16px);
+      background: #F8F4EC;
+      background: rgba(248, 244, 236, 0.92);
       -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid rgba(200, 162, 82, 0.22);
     }
 
@@ -317,6 +318,63 @@
         overflow-x: auto;
       }
     }
+
+    /* Universal Responsive, Landscape & Legacy Device Safeguards */
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+    img {
+      max-width: 100%;
+    }
+    /* Safe-area padding for notched iPhones (portrait & landscape) */
+    header.glass-nav > div:not(#festival-banner-strip) {
+      padding-left: max(1rem, env(safe-area-inset-left));
+      padding-right: max(1rem, env(safe-area-inset-right));
+    }
+    footer .og-footer-inner {
+      padding-left: max(1rem, env(safe-area-inset-left));
+      padding-right: max(1rem, env(safe-area-inset-right));
+    }
+    #floating-menu-btn {
+      right: 1rem;
+      bottom: 1.25rem;
+      right: max(1rem, env(safe-area-inset-right));
+      bottom: max(1.25rem, env(safe-area-inset-bottom));
+    }
+    #mobile-menu {
+      max-height: 75vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    /* Compact header & hero on short landscape phones */
+    @media (max-height: 520px) and (orientation: landscape) {
+      .og-header-row {
+        height: 4rem !important;
+      }
+      #nav-logo {
+        width: 2.5rem !important;
+        height: 2.5rem !important;
+      }
+      #top {
+        padding-top: 5.5rem !important;
+        padding-bottom: 2rem !important;
+      }
+      #mobile-menu {
+        max-height: 68vh;
+      }
+    }
+    /* Prevent flex/grid children from overflowing narrow/old screens */
+    @media (max-width: 400px) {
+      .og-brand-sub {
+        font-size: 9px !important;
+        letter-spacing: 0.12em !important;
+      }
+      .og-brand-title {
+        font-size: 1rem !important;
+      }
+    }
   </style>
 </head>
 <body class="paper-texture antialiased selection:bg-gold/30 selection:text-forest-dark">
@@ -356,52 +414,52 @@
       <div id="festival-banner-track" class="og-fest-track"></div>
     </div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
+      <div class="og-header-row flex items-center justify-between gap-3 h-20">
         <!-- Brand Logo & Name -->
-        <a href="#top" class="flex items-center gap-3 group focus:outline-none">
-          <div id="nav-logo" class="w-12 h-12 shrink-0 rounded-full overflow-hidden bg-ivory border border-gold/30 transition-transform duration-300 group-hover:scale-105"></div>
-          <div class="leading-tight">
-            <span class="block font-serif text-lg sm:text-xl font-semibold tracking-tight text-forest-dark">The OG Dessert Co</span>
-            <span class="block text-[11px] uppercase tracking-[0.18em] text-sage font-medium">Pimple Saudagar • Pune</span>
+        <a href="#top" class="flex items-center gap-2.5 sm:gap-3 shrink-0 min-w-0 group focus:outline-none">
+          <div id="nav-logo" class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-full overflow-hidden bg-ivory border border-gold/30 transition-transform duration-300 group-hover:scale-105"></div>
+          <div class="leading-tight min-w-0">
+            <span class="og-brand-title block font-serif text-base sm:text-xl font-semibold tracking-tight text-forest-dark whitespace-nowrap">The OG Dessert Co</span>
+            <span class="og-brand-sub block text-[10px] sm:text-[11px] uppercase tracking-[0.15em] sm:tracking-[0.18em] text-sage font-medium whitespace-nowrap">Pimple Saudagar • Pune</span>
           </div>
         </a>
 
-        <!-- Desktop Navigation Links -->
-        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-deep-sage/85">
-          <a href="#menu" class="hover:text-gold transition-colors">Menu</a>
-          <a href="#menu" onclick="selectCategory('Combos & Dessert Boxes')" class="hover:text-gold transition-colors">Combos</a>
-          <a href="#reviews" class="hover:text-gold transition-colors">Reviews</a>
-          <a href="#about" class="hover:text-gold transition-colors">About Us</a>
-          <a href="#gifting" class="hover:text-gold transition-colors">Party Orders</a>
-          <a href="#faq" class="hover:text-gold transition-colors">FAQs</a>
+        <!-- Desktop Navigation Links (1024px+ so landscape phones & portrait tablets stay clean) -->
+        <nav class="hidden lg:flex items-center gap-4 xl:gap-6 shrink-0 text-sm font-medium text-deep-sage/85">
+          <a href="#menu" class="hover:text-gold transition-colors whitespace-nowrap">Menu</a>
+          <a href="#menu" onclick="selectCategory('Combos & Dessert Boxes')" class="hover:text-gold transition-colors whitespace-nowrap">Combos</a>
+          <a href="#reviews" class="hover:text-gold transition-colors whitespace-nowrap">Reviews</a>
+          <a href="#about" class="hover:text-gold transition-colors whitespace-nowrap">About Us</a>
+          <a href="#gifting" class="hover:text-gold transition-colors whitespace-nowrap">Party Orders</a>
+          <a href="#faq" class="hover:text-gold transition-colors whitespace-nowrap">FAQs</a>
         </nav>
 
         <!-- Right Actions -->
-        <div class="flex items-center gap-2.5 sm:gap-3">
-          <button onclick="openZomatoModal()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-deep-sage text-ivory text-xs font-semibold tracking-wide hover:bg-forest-dark transition-all shadow-soft">
+        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <button onclick="openZomatoModal()" class="hidden xl:inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-deep-sage text-ivory text-xs font-semibold tracking-wide hover:bg-forest-dark transition-all shadow-soft whitespace-nowrap shrink-0">
             <span>Order on Zomato</span>
-            <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+            <svg class="w-3.5 h-3.5 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
           </button>
 
           <!-- Cart Trigger -->
-          <button onclick="toggleCart(true)" aria-label="Open Cart" class="relative inline-flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-ivory border border-gold/45 text-forest-dark hover:border-gold hover:shadow-gold-glow transition-all">
-            <svg class="w-5 h-5 text-deep-sage" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <button onclick="toggleCart(true)" aria-label="Open Cart" class="relative inline-flex items-center gap-2 px-3 sm:px-3.5 py-2.5 rounded-full bg-ivory border border-gold/45 text-forest-dark hover:border-gold hover:shadow-gold-glow transition-all whitespace-nowrap shrink-0">
+            <svg class="w-5 h-5 text-deep-sage shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"/>
             </svg>
             <span class="hidden sm:inline text-xs font-semibold">Bag</span>
             <span id="nav-cart-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-gold text-ivory text-[11px] font-bold">0</span>
           </button>
 
-          <!-- Mobile Menu Button -->
-          <button onclick="toggleMobileMenu()" aria-label="Menu" class="md:hidden p-2.5 rounded-full bg-ivory border border-deep-sage/15 text-deep-sage">
+          <!-- Mobile & Tablet Menu Button -->
+          <button onclick="toggleMobileMenu()" aria-label="Menu" class="lg:hidden p-2.5 rounded-full bg-ivory border border-deep-sage/15 text-deep-sage shrink-0">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
           </button>
         </div>
       </div>
     </div>
 
-    <!-- Mobile Dropdown -->
-    <div id="mobile-menu" class="hidden md:hidden bg-ivory/95 backdrop-blur-md border-t border-gold/20 px-4 py-4 space-y-2.5">
+    <!-- Mobile & Tablet Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-ivory border-t border-gold/20 px-4 py-4 space-y-2.5 shadow-soft">
       <a href="#menu" onclick="toggleMobileMenu()" class="block py-1.5 text-sm font-medium text-deep-sage">Explore Menu</a>
       <a href="#menu" onclick="selectCategory('Combos & Dessert Boxes'); toggleMobileMenu();" class="block py-1.5 text-sm font-medium text-deep-sage">Combos &amp; Boxes</a>
       <a href="#reviews" onclick="toggleMobileMenu()" class="block py-1.5 text-sm font-medium text-deep-sage">Customer Reviews</a>
@@ -916,8 +974,8 @@
   <!-- =========================================================
 8. EDITORIAL FOOTER (FSSAI + HYGIENE BADGES + OWNER PORTAL)
   ========================================================== -->
-  <footer class="bg-forest-dark text-ivory pt-14 pb-28 md:pb-12 mt-4">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <footer class="bg-forest-dark text-ivory pt-14 pb-28 lg:pb-24 mt-4">
+    <div class="og-footer-inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-ivory/15">
         <div class="md:col-span-5 space-y-4">
           <div class="flex items-center gap-3.5">
@@ -973,9 +1031,9 @@
         </div>
       </div>
 
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ivory/55">
+      <div class="pt-6 flex flex-col sm:flex-row flex-wrap items-center justify-center sm:justify-start gap-x-5 gap-y-2 sm:pr-36 text-xs text-ivory/55">
         <p>© 2026 The OG Dessert Co. All rights reserved.</p>
-        <button id="footer-owner-btn" type="button" onclick="handleOwnerSecretTap()" class="text-ivory/35 hover:text-gold transition-colors select-none">🔐 Owner</button>
+        <button id="footer-owner-btn" type="button" onclick="handleOwnerSecretTap()" class="inline-flex items-center gap-1 py-1 px-2 -mx-2 text-ivory/45 hover:text-gold transition-colors select-none">🔐 Owner</button>
       </div>
     </div>
   </footer>
