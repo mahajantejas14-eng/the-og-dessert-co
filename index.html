@@ -362,6 +362,19 @@
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
     }
+    #cart-drawer {
+      height: 100%;
+      height: 100dvh;
+      padding-top: 0;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: 0;
+      padding-bottom: env(safe-area-inset-bottom);
+      box-sizing: border-box;
+    }
+    #cart-scroll-area {
+      -webkit-overflow-scrolling: touch;
+      scroll-padding-bottom: 24px;
+    }
     /* Compact header & hero on short landscape phones */
     @media (max-height: 520px) and (orientation: landscape) {
       .og-header-row {
@@ -1125,8 +1138,10 @@
       </div>
     </div>
 
-    <!-- Drawer Body -->
-    <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3.5"></div>
+    <!-- Unified Scrollable Drawer Body (keeps promo box & checkout usable with iOS keyboard & landscape) -->
+    <div id="cart-scroll-area" class="flex-1 min-h-0 overflow-y-auto overscroll-contain">
+    <!-- Drawer Items -->
+    <div id="cart-items-container" class="p-5 space-y-3.5"></div>
 
     <!-- Drawer Footer -->
     <div id="cart-footer" class="border-t border-deep-sage/10 bg-cream/85 p-4 sm:p-5 space-y-3.5 hidden">
@@ -1143,9 +1158,15 @@
             id="coupon-input"
             type="text"
             maxlength="18"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="characters"
+            spellcheck="false"
+            enterkeyhint="done"
             placeholder="Promo code (e.g. OG10)"
-            onkeydown="if(event.key==='Enter'){ applyCouponFromInput(); }"
-            class="flex-1 px-3.5 py-2 rounded-xl bg-ivory border border-deep-sage/15 text-xs uppercase tracking-wider font-semibold text-forest-dark placeholder:normal-case placeholder:tracking-normal placeholder:font-normal placeholder:text-deep-sage/45 focus:outline-none focus:border-gold"
+            onfocus="setTimeout(function(){ var el = document.getElementById('coupon-input'); if(el && el.scrollIntoView){ el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }, 280);"
+            onkeydown="if(event.key==='Enter'){ event.preventDefault(); applyCouponFromInput(); this.blur(); }"
+            class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-ivory border border-deep-sage/15 text-xs uppercase tracking-wider font-semibold text-forest-dark placeholder:normal-case placeholder:tracking-normal placeholder:font-normal placeholder:text-deep-sage/45 focus:outline-none focus:border-gold"
           />
           <button onclick="applyCouponFromInput()" class="px-4 py-2 rounded-xl bg-forest-dark text-gold text-xs font-bold hover:bg-deep-sage transition-colors">
             Apply
@@ -1199,6 +1220,7 @@
         </button>
       </div>
     </div>
+    </div><!-- /#cart-scroll-area -->
   </aside>
 
   <!-- =========================================================
@@ -6336,6 +6358,27 @@
 
       document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
     });
+  
+    // iOS / Mobile Keyboard fix: resize cart drawer to visualViewport height so promo input stays visible above keyboard
+    (function initCartKeyboardFix() {
+      if (!window.visualViewport) return;
+      const updateDrawerHeight = () => {
+        const drawer = document.getElementById('cart-drawer');
+        if (!drawer || drawer.classList.contains('translate-x-full')) return;
+        const vv = window.visualViewport;
+        if (window.innerWidth <= 1024 && vv.height < window.innerHeight - 80) {
+          drawer.style.height = vv.height + 'px';
+          drawer.style.top = vv.offsetTop + 'px';
+        } else {
+          drawer.style.height = '';
+          drawer.style.top = '';
+        }
+      };
+      window.visualViewport.addEventListener('resize', updateDrawerHeight);
+      window.visualViewport.addEventListener('scroll', updateDrawerHeight);
+      document.addEventListener('focusout', () => setTimeout(updateDrawerHeight, 120));
+    })();
+
   </script>
 </body>
 </html>
