@@ -402,9 +402,41 @@
       padding-bottom: env(safe-area-inset-bottom);
       box-sizing: border-box;
     }
-    #admin-modal, #whatsapp-modal, #zomato-modal, #customizer-modal, #lightbox-modal, #review-modal {
+    /* Universal Background Scroll Lock when ANY modal/drawer/sheet is open */
+    body.og-modal-open {
+      overflow: hidden !important;
+      position: fixed !important;
+      left: 0;
+      right: 0;
+      width: 100% !important;
+    }
+    #quick-menu-modal, #cart-backdrop, #admin-modal, #whatsapp-modal, #zomato-modal, #customizer-modal, #lightbox-modal, #review-modal {
       padding-top: max(1rem, env(safe-area-inset-top));
       padding-bottom: max(1rem, env(safe-area-inset-bottom));
+      overscroll-behavior: none;
+    }
+    #cart-backdrop {
+      padding-top: 0;
+      padding-bottom: 0;
+      touch-action: none;
+    }
+    /* Smooth contained scrolling inside every modal/drawer (no scroll chaining to homepage) */
+    #quick-menu-modal [class*="overflow-y-auto"],
+    #cart-scroll-area,
+    #admin-modal [class*="overflow-y-auto"],
+    #whatsapp-modal [class*="overflow-y-auto"],
+    #zomato-modal [class*="overflow-y-auto"],
+    #customizer-modal [class*="overflow-y-auto"],
+    #lightbox-modal [class*="overflow-y-auto"],
+    #review-modal [class*="overflow-y-auto"] {
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      min-height: 0;
+    }
+    #admin-modal > div {
+      max-height: 90vh;
+      max-height: 90dvh;
+      min-height: 0;
     }
     #cart-scroll-area {
       -webkit-overflow-scrolling: touch;
@@ -6415,6 +6447,86 @@
       window.visualViewport.addEventListener('resize', updateDrawerHeight);
       window.visualViewport.addEventListener('scroll', updateDrawerHeight);
       document.addEventListener('focusout', () => setTimeout(updateDrawerHeight, 120));
+    })();
+
+  
+    // Universal iOS/Android/Desktop Body Scroll Lock (prevents background page scrolling while any modal/drawer is open)
+    (function initUniversalModalScrollLock() {
+      const MODAL_IDS = [
+        'quick-menu-modal',
+        'cart-drawer',
+        'admin-modal',
+        'lightbox-modal',
+        'customizer-modal',
+        'whatsapp-modal',
+        'review-modal',
+        'zomato-modal'
+      ];
+      let savedScrollY = 0;
+      let isLocked = false;
+
+      function isAnyModalOpen() {
+        for (let i = 0; i < MODAL_IDS.length; i++) {
+          const el = document.getElementById(MODAL_IDS[i]);
+          if (!el) continue;
+          if (MODAL_IDS[i] === 'cart-drawer') {
+            if (!el.classList.contains('translate-x-full')) return true;
+          } else {
+            if (!el.classList.contains('hidden')) return true;
+          }
+        }
+        return false;
+      }
+
+      function syncBodyScrollLock() {
+        const shouldLock = isAnyModalOpen();
+        if (shouldLock && !isLocked) {
+          savedScrollY = window.scrollY || window.pageYOffset || 0;
+          document.body.style.top = (-savedScrollY) + 'px';
+          document.body.classList.add('og-modal-open');
+          isLocked = true;
+        } else if (!shouldLock && isLocked) {
+          document.body.classList.remove('og-modal-open');
+          document.body.style.top = '';
+          const htmlEl = document.documentElement;
+          const prevBehavior = htmlEl.style.scrollBehavior;
+          htmlEl.style.scrollBehavior = 'auto';
+          window.scrollTo(0, savedScrollY);
+          htmlEl.style.scrollBehavior = prevBehavior;
+          isLocked = false;
+        }
+      }
+
+      if (typeof MutationObserver === 'function') {
+        const observer = new MutationObserver(syncBodyScrollLock);
+        MODAL_IDS.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) {
+            observer.observe(el, { attributes: true, attributeFilter: ['class'] });
+          }
+        });
+      }
+
+      // Extra legacy iOS safeguard: block touchmove on pure backdrop areas outside scrollable content
+      MODAL_IDS.forEach((id) => {
+        if (id === 'cart-drawer') return;
+        const backdrop = document.getElementById(id);
+        if (!backdrop) return;
+        backdrop.addEventListener('touchmove', (e) => {
+          if (e.target === backdrop) {
+            e.preventDefault();
+          }
+        }, { passive: false });
+      });
+
+      // Also guard cart backdrop
+      const cartBackdrop = document.getElementById('cart-backdrop');
+      if (cartBackdrop) {
+        cartBackdrop.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
+      }
+
+      // Sync initial state on load
+      syncBodyScrollLock();
     })();
 
   </script>
