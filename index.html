@@ -5247,13 +5247,13 @@
       return cart.filter(i => i.id === id).reduce((sum, i) => sum + i.qty, 0);
     }
 
-    function buildMenuCardHTML(item) {
+    function buildMenuCardControlHTML(item) {
       const qty = getCartItemQty(item.id);
       const rem = getRemainingStock(item.id);
       const isOos = Boolean(item.outOfStock || (rem !== null && rem <= 0));
       const atLimit = rem !== null && qty >= rem;
 
-      const overlayControl = isOos
+      return isOos
         ? `<button disabled class="w-[96px] py-1.5 rounded-xl bg-cream text-deep-sage/55 border border-deep-sage/20 font-bold text-[10px] uppercase tracking-wider shadow-sm cursor-not-allowed">SOLD OUT</button>`
         : qty > 0
           ? `<div onclick="event.stopPropagation()" class="inline-flex items-center justify-between w-[92px] px-2 py-1.5 rounded-xl bg-deep-sage text-ivory font-bold text-xs shadow-md">
@@ -5264,6 +5264,31 @@
           : item.customizable
             ? `<button onclick="event.stopPropagation(); openCustomizer()" class="w-[92px] py-1.5 rounded-xl bg-ivory text-forest-dark border border-gold font-bold text-xs shadow-md hover:bg-gold hover:text-ivory transition-all">ADD +</button>`
             : `<button onclick="event.stopPropagation(); addToCart('${item.id}')" class="w-[92px] py-1.5 rounded-xl bg-ivory text-forest-dark border border-gold/80 font-bold text-xs shadow-md hover:bg-deep-sage hover:text-ivory hover:border-deep-sage transition-all">ADD</button>`;
+    }
+
+    function updateMenuCardControl(id) {
+      const item = MENU_ITEMS.find(m => m.id === id);
+      if (!item) return;
+      const slots = document.querySelectorAll(`[data-item-ctrl="${id}"]`);
+      if (!slots || !slots.length) return;
+      const html = buildMenuCardControlHTML(item);
+      slots.forEach(slot => { slot.innerHTML = html; });
+    }
+
+    function updateAllMenuCardControls() {
+      const slots = document.querySelectorAll('[data-item-ctrl]');
+      if (!slots || !slots.length) return;
+      slots.forEach(slot => {
+        const id = slot.getAttribute('data-item-ctrl');
+        const item = MENU_ITEMS.find(m => m.id === id);
+        if (item) slot.innerHTML = buildMenuCardControlHTML(item);
+      });
+    }
+
+    function buildMenuCardHTML(item) {
+      const rem = getRemainingStock(item.id);
+      const isOos = Boolean(item.outOfStock || (rem !== null && rem <= 0));
+      const overlayControl = buildMenuCardControlHTML(item);
 
       return `
         <article class="menu-card rounded-2xl bg-ivory border border-deep-sage/12 p-4 sm:p-5 flex items-start justify-between gap-4 ${isOos ? 'opacity-75' : ''}">
@@ -5295,7 +5320,7 @@
             <div onclick="openLightbox('${item.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('${item.id}');}" role="button" tabindex="0" aria-label="Zoom ${escapeHTML(item.name)} photo" class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden border border-gold/25 bg-cream img-shimmer cursor-zoom-in group shadow-soft focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 ${isOos ? 'grayscale opacity-70' : ''}">
               ${renderSmartImageHTML(item.image, item.name, 'item', item.category, 'w-full h-full object-cover transition-transform duration-300 group-hover:scale-105')}
             </div>
-            <div class="absolute bottom-0 left-1/2 -translate-x-1/2">${overlayControl}</div>
+            <div data-item-ctrl="${escapeHTML(item.id)}" class="absolute bottom-0 left-1/2 -translate-x-1/2">${overlayControl}</div>
           </div>
         </article>
       `;
@@ -5512,7 +5537,7 @@
       else cart.push({ cartId: id, id: item.id, name: item.name, price: item.price, qty: 1, meta: item.weight, image: item.image, category: item.category });
 
       saveCartToStorage();
-      renderMenu();
+      updateMenuCardControl(id);
       renderCart();
       trackEvent('add_to_cart', { item_name: item.name, value: item.price });
       showToast(`Added ${item.name}`);
@@ -5531,10 +5556,11 @@
         showToast(`Only ${rem} available today!`);
         return;
       }
+      const targetMenuId = cart[idx].id;
       cart[idx].qty = Math.min(50, cart[idx].qty + delta);
       if (cart[idx].qty <= 0) cart.splice(idx, 1);
       saveCartToStorage();
-      renderMenu();
+      updateMenuCardControl(targetMenuId);
       renderCart();
     }
 
@@ -5546,10 +5572,11 @@
         showToast(`Only ${rem} available today!`);
         return;
       }
+      const targetMenuId = cart[idx].id;
       cart[idx].qty = Math.min(50, cart[idx].qty + delta);
       if (cart[idx].qty <= 0) cart.splice(idx, 1);
       saveCartToStorage();
-      renderMenu();
+      updateMenuCardControl(targetMenuId);
       renderCart();
     }
 
@@ -5559,7 +5586,7 @@
       appliedCouponCode = '';
       saveCartToStorage();
       saveCouponToStorage();
-      renderMenu();
+      updateAllMenuCardControls();
       renderCart();
       showToast('Bag cleared');
     }
@@ -5911,7 +5938,7 @@
 
       saveCartToStorage();
       closeCustomizer();
-      renderMenu();
+      updateMenuCardControl('combo-datenight');
       renderCart();
       toggleCart(true);
       trackEvent('add_to_cart', { item_name: 'Date Night Box (Custom)', value: computed.price });
