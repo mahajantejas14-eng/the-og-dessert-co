@@ -1,6 +1,6 @@
 {
   "offersEnabled": false,
-  "festivalBannerEnabled": false,
+  "festivalBannerEnabled": true,
   "enabledFestivals": [],
   "freeDeliveryThreshold": 499,
   "coupons": [
