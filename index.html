@@ -272,6 +272,49 @@
         font-size: 16px !important;
       }
     }
+
+    /* Auto-activating 2027 Festival Marquee Strip (Left to Right) */
+    #festival-banner-strip {
+      position: relative;
+      height: 36px;
+      overflow: hidden;
+      display: none;
+      align-items: center;
+      border-bottom: 1px solid rgba(201, 169, 98, 0.35);
+      user-select: none;
+    }
+    body.has-fest-banner #festival-banner-strip {
+      display: flex;
+    }
+    body.has-fest-banner #top {
+      padding-top: 9.25rem;
+    }
+    @media (min-width: 640px) {
+      body.has-fest-banner #top {
+        padding-top: 11.25rem;
+      }
+    }
+    .og-fest-track {
+      display: flex;
+      width: max-content;
+      align-items: center;
+      animation: og-fest-marquee-ltr 26s linear infinite;
+      will-change: transform;
+    }
+    #festival-banner-strip:hover .og-fest-track,
+    #festival-banner-strip:active .og-fest-track {
+      animation-play-state: paused;
+    }
+    @keyframes og-fest-marquee-ltr {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .og-fest-track {
+        animation: none;
+        overflow-x: auto;
+      }
+    }
   </style>
 </head>
 <body class="paper-texture antialiased selection:bg-gold/30 selection:text-forest-dark">
@@ -306,6 +349,10 @@
 1. GLASSMORPHIC STICKY NAVBAR (CLEAN CUSTOMER-ONLY NAV)
   ========================================================== -->
   <header class="glass-nav fixed top-0 inset-x-0 z-40">
+    <!-- Auto-activating 2027 Festival Discount Strip (Left to Right) -->
+    <div id="festival-banner-strip" role="region" aria-label="Festival special offer">
+      <div id="festival-banner-track" class="og-fest-track"></div>
+    </div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20">
         <!-- Brand Logo & Name -->
@@ -5772,6 +5819,108 @@
       if (isCartOpen) return toggleCart(false);
     });
 
+    /* =========================================================
+       2027 AUTO-ACTIVATING FESTIVAL DISCOUNT MARQUEE (IST)
+       Preview any festival anytime with ?fest=diwali, ?fest=ganpati, etc.
+    ========================================================== */
+    const FEST_SVG_ICONS = Object.freeze({
+      sparkle: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z"/></svg>',
+      kite: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 8-8 10L4 10l8-8z" fill="currentColor" fill-opacity="0.25"/><path d="M12 2v18M4 10h16"/></svg>',
+      flag: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="5" rx="1" fill="#FF9933"/><rect x="3" y="9.5" width="18" height="5" fill="#FFFFFF"/><circle cx="12" cy="12" r="1.7" fill="#000080"/><rect x="3" y="15" width="18" height="5" rx="1" fill="#138808"/></svg>',
+      heart: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.5-9.5-9C.6 8.3 2.8 4 7 4c2.2 0 3.9 1.2 5 2.9C13.1 5.2 14.8 4 17 4c4.2 0 6.4 4.3 4.5 8-2.5 4.5-9.5 9-9.5 9z"/></svg>',
+      moon: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.5A8.5 8.5 0 019.5 4a7 7 0 1010.5 10.5z"/><circle cx="17.5" cy="6.5" r="1.5"/></svg>',
+      diya: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none"><path d="M12 3c2 2.6 2.6 4.8 0 7-2.6-2.2-2-4.4 0-7z" fill="#FFD166"/><path d="M4 13c0 4 3.6 7 8 7s8-3 8-7H4z" fill="currentColor" fill-opacity="0.9"/><path d="M4 13h16" stroke="#FFD166" stroke-width="1.5"/></svg>',
+      flower: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7" r="3" fill-opacity="0.85"/><circle cx="17" cy="11" r="3" fill-opacity="0.85"/><circle cx="15" cy="17" r="3" fill-opacity="0.85"/><circle cx="9" cy="17" r="3" fill-opacity="0.85"/><circle cx="7" cy="11" r="3" fill-opacity="0.85"/><circle cx="12" cy="12" r="2.6" fill="#FFD166"/></svg>',
+      gift: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="4" rx="1" fill="currentColor" fill-opacity="0.25"/><path d="M5 12h14v8a1 1 0 01-1 1H6a1 1 0 01-1-1v-8zM12 8v13"/><path d="M12 8c-2.5 0-4-1.2-4-2.5S9.5 3 11 4.5L12 8zm0 0c2.5 0 4-1.2 4-2.5S14.5 3 13 4.5L12 8z"/></svg>',
+      tree: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l5.5 6.5h-3L19 14h-4l4 5H5l4-5H5l4.5-5.5h-3L12 2z"/><rect x="10.5" y="19" width="3" height="3" fill="#FFD166"/></svg>',
+      rakhi: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none"><path d="M2 12h20" stroke="#FFD166" stroke-width="2.5" stroke-linecap="round"/><circle cx="12" cy="12" r="5" fill="currentColor"/><circle cx="12" cy="12" r="2.2" fill="#FFD166"/></svg>'
+    });
+
+    const FESTIVAL_CALENDAR_2027 = Object.freeze([
+      { slug: 'newyear', name: 'Happy New Year 2027', start: '2027-01-01', end: '2027-01-02', offer: '10% OFF all tubs & brownies', code: 'NEWYEAR27', icon: 'sparkle', bg: 'linear-gradient(90deg, #1F3025, #344E3E, #1F3025)', text: '#FBF7F0', accent: '#E8C97E' },
+      { slug: 'sankranti', name: 'Happy Makar Sankranti', start: '2027-01-14', end: '2027-01-15', offer: '₹50 OFF on ₹499+', code: 'SANKRANTI', icon: 'kite', bg: 'linear-gradient(90deg, #8F3E14, #C46B1E, #8F3E14)', text: '#FFF9F0', accent: '#FFE08A' },
+      { slug: 'republic', name: 'Happy Republic Day', start: '2027-01-25', end: '2027-01-26', offer: '10% OFF Celebration Treat', code: 'INDIA26', icon: 'flag', bg: 'linear-gradient(90deg, #1A2F4A, #264870, #1A2F4A)', text: '#FFFFFF', accent: '#FFD166' },
+      { slug: 'valentine', name: "Valentine's Day Special", start: '2027-02-12', end: '2027-02-14', offer: '₹60 OFF Date Night Box & ₹499+', code: 'LOVE14', icon: 'heart', bg: 'linear-gradient(90deg, #5B1E2E, #8A2B43, #5B1E2E)', text: '#FFF4F6', accent: '#FFD0DC' },
+      { slug: 'womensday', name: "Happy Women's Day", start: '2027-03-07', end: '2027-03-08', offer: '10% OFF on gifting boxes', code: 'HERDAY', icon: 'flower', bg: 'linear-gradient(90deg, #4B294B, #723E72, #4B294B)', text: '#FDF6FD', accent: '#F5D0FE' },
+      { slug: 'eid', name: 'Eid Mubarak', start: '2027-03-09', end: '2027-03-11', offer: '10% OFF festive orders', code: 'EIDMUBARAK', icon: 'moon', bg: 'linear-gradient(90deg, #133A2E, #1F5B48, #133A2E)', text: '#F4FBF7', accent: '#E8C97E' },
+      { slug: 'holi', name: 'Happy Holi', start: '2027-03-21', end: '2027-03-22', offer: '₹50 OFF on Rasmalai & ₹499+', code: 'HOLI27', icon: 'flower', bg: 'linear-gradient(90deg, #7C2258, #B8336A, #D97706)', text: '#FFFDF7', accent: '#FDE68A' },
+      { slug: 'gudipadwa', name: 'Happy Gudi Padwa', start: '2027-04-06', end: '2027-04-07', offer: '10% OFF Marathi New Year', code: 'PADWA27', icon: 'sparkle', bg: 'linear-gradient(90deg, #7A320C, #B55415, #7A320C)', text: '#FFF8EB', accent: '#FDE08D' },
+      { slug: 'mothersday', name: "Happy Mother's Day", start: '2027-05-08', end: '2027-05-09', offer: '12% OFF Sweet Gift Boxes', code: 'MAA12', icon: 'heart', bg: 'linear-gradient(90deg, #6B2D47, #974667, #6B2D47)', text: '#FFF5F8', accent: '#FDE68A' },
+      { slug: 'bakrid', name: 'Eid-ul-Adha Mubarak', start: '2027-05-16', end: '2027-05-18', offer: '10% OFF family orders', code: 'EIDADHA', icon: 'moon', bg: 'linear-gradient(90deg, #153B34, #225C51, #153B34)', text: '#F3FBF9', accent: '#E8C97E' },
+      { slug: 'fathersday', name: "Happy Father's Day", start: '2027-06-19', end: '2027-06-20', offer: '10% OFF Brownie Box of 4', code: 'DAD10', icon: 'gift', bg: 'linear-gradient(90deg, #27323A, #3C4F5C, #27323A)', text: '#F5F8FA', accent: '#E8C97E' },
+      { slug: 'independence', name: 'Happy Independence Day', start: '2027-08-14', end: '2027-08-15', offer: '10% OFF Freedom Treat', code: 'FREEDOM', icon: 'flag', bg: 'linear-gradient(90deg, #144028, #1F5B3A, #144028)', text: '#FFFFFF', accent: '#FFD166' },
+      { slug: 'rakhi', name: 'Happy Raksha Bandhan', start: '2027-08-16', end: '2027-08-17', offer: '₹75 OFF Combo Boxes (₹599+)', code: 'RAKHI27', icon: 'rakhi', bg: 'linear-gradient(90deg, #6E1F32, #A1324B, #6E1F32)', text: '#FFF5F7', accent: '#FDE08D' },
+      { slug: 'janmashtami', name: 'Happy Janmashtami', start: '2027-08-24', end: '2027-08-25', offer: '₹40 OFF on ₹399+', code: 'KRISHNA', icon: 'sparkle', bg: 'linear-gradient(90deg, #1D2B53, #304782, #1D2B53)', text: '#F4F7FF', accent: '#FFD166' },
+      { slug: 'ganpati', name: 'Ganpati Bappa Morya', start: '2027-09-03', end: '2027-09-14', offer: '10% OFF Festive Tubs & Bulk Boxes', code: 'BAPPA27', icon: 'flower', bg: 'linear-gradient(90deg, #7B1E1E, #B33A19, #7B1E1E)', text: '#FFF8F0', accent: '#FFE08A' },
+      { slug: 'dasara', name: 'Happy Dussehra', start: '2027-10-08', end: '2027-10-09', offer: '10% OFF festive desserts', code: 'DASARA27', icon: 'sparkle', bg: 'linear-gradient(90deg, #6B2E0D, #A84C13, #6B2E0D)', text: '#FFF9ED', accent: '#FFE08A' },
+      { slug: 'karwachauth', name: 'Karwa Chauth Special', start: '2027-10-17', end: '2027-10-18', offer: '₹50 OFF Date Night Box', code: 'KC27', icon: 'moon', bg: 'linear-gradient(90deg, #5B1932, #8B294E, #5B1932)', text: '#FFF4F7', accent: '#FDE08D' },
+      { slug: 'diwali', name: 'Happy Diwali 2027', start: '2027-10-26', end: '2027-10-31', offer: '15% OFF Gift Boxes & Orders (up to ₹200)', code: 'DIWALI27', icon: 'diya', bg: 'linear-gradient(90deg, #3D1C0B, #7A3412, #4F2008)', text: '#FFF8EB', accent: '#FFD166' },
+      { slug: 'childrensday', name: "Children's Day & Gurpurab", start: '2027-11-13', end: '2027-11-14', offer: '10% OFF Brownies & Tubs', code: 'JOY14', icon: 'gift', bg: 'linear-gradient(90deg, #27443E, #3E685F, #27443E)', text: '#F4FBF9', accent: '#FFE08A' },
+      { slug: 'christmas', name: 'Merry Christmas', start: '2027-12-23', end: '2027-12-26', offer: '12% OFF Brownie & Tiramisu Boxes', code: 'XMAS27', icon: 'tree', bg: 'linear-gradient(90deg, #173626, #28563E, #5B1D1D)', text: '#FFFDF7', accent: '#F5D07A' },
+      { slug: 'nye28', name: "New Year's Eve 2028", start: '2027-12-30', end: '2027-12-31', offer: '10% OFF Party Orders', code: 'NYE28', icon: 'sparkle', bg: 'linear-gradient(90deg, #1F2622, #36453C, #1F2622)', text: '#FBF7F0', accent: '#E8C97E' }
+    ]);
+
+    function getCurrentISTDateString() {
+      try {
+        return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      } catch (e) {
+        return new Date().toISOString().slice(0, 10);
+      }
+    }
+
+    function copyFestivalCode(code) {
+      if (!code) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).catch(() => {});
+      }
+      showToast(`Code "${code}" copied! Apply it in your bag.`);
+    }
+
+    function getActiveFestival2027() {
+      const params = new URLSearchParams(window.location.search || '');
+      const previewSlug = (params.get('fest') || '').trim().toLowerCase();
+      if (previewSlug) {
+        const match = FESTIVAL_CALENDAR_2027.find(f => f.slug === previewSlug);
+        if (match) return match;
+      }
+      const todayIST = getCurrentISTDateString();
+      return FESTIVAL_CALENDAR_2027.find(f => todayIST >= f.start && todayIST <= f.end) || null;
+    }
+
+    function initFestivalBanner2027() {
+      const strip = document.getElementById('festival-banner-strip');
+      const track = document.getElementById('festival-banner-track');
+      if (!strip || !track) return;
+
+      const fest = getActiveFestival2027();
+      if (!fest) {
+        document.body.classList.remove('has-fest-banner');
+        return;
+      }
+
+      const iconHtml = FEST_SVG_ICONS[fest.icon] || FEST_SVG_ICONS.sparkle;
+      const itemHtml = `
+        <span class="inline-flex items-center gap-2.5 px-6 text-[11px] sm:text-xs font-medium tracking-wide whitespace-nowrap">
+          <span style="color:${fest.accent}">${iconHtml}</span>
+          <strong class="font-semibold">${escapeHTML(fest.name)}</strong>
+          <span class="opacity-70">•</span>
+          <span>${escapeHTML(fest.offer)}</span>
+          <button type="button" onclick="copyFestivalCode('${escapeHTML(fest.code)}')" class="px-2 py-0.5 rounded-full font-mono text-[10px] font-bold border border-white/35 hover:scale-105 transition-transform" style="color:${fest.accent}; background:rgba(0,0,0,0.22);">
+            USE: ${escapeHTML(fest.code)}
+          </button>
+          <span class="opacity-60">•</span>
+          <span class="opacity-90">100% Eggless • Freshly Chilled</span>
+          <span style="color:${fest.accent}">${iconHtml}</span>
+        </span>
+      `;
+
+      // Repeat items so the marquee seamlessly loops left-to-right on wide & mobile screens
+      track.innerHTML = itemHtml.repeat(6);
+      strip.style.background = fest.bg;
+      strip.style.color = fest.text;
+      document.body.classList.add('has-fest-banner');
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       wipeLegacyLocalAdminToken();
       registerServiceWorker();
@@ -5780,6 +5929,7 @@
       updateLiveKitchenStatus();
       setInterval(updateLiveKitchenStatus, 60000);
 
+      initFestivalBanner2027();
       renderBrandAssets();
       renderReviews();
       renderOffersUI();
