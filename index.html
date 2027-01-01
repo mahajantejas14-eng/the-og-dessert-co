@@ -1468,6 +1468,10 @@
         </div>
         <h3 id="lightbox-title" class="font-serif text-2xl font-semibold text-forest-dark leading-snug"></h3>
         <p id="lightbox-desc" class="text-xs sm:text-sm text-deep-sage/80 leading-relaxed"></p>
+        <div id="lightbox-highlights" class="rounded-xl bg-cream/90 border border-gold/25 px-3.5 py-2.5 text-[11px] sm:text-xs text-deep-sage space-y-1">
+          <div class="font-semibold text-forest-dark text-[10px] uppercase tracking-wider">What's Inside &amp; Care</div>
+          <p id="lightbox-highlights-text" class="leading-relaxed"></p>
+        </div>
         <div id="lightbox-allergens" class="flex flex-wrap gap-1.5 pt-1"></div>
         <div class="pt-3 flex items-center gap-2.5">
           <button id="lightbox-add-btn" class="flex-1 py-3.5 rounded-full bg-deep-sage text-ivory text-sm font-semibold hover:bg-forest-dark disabled:opacity-45 disabled:cursor-not-allowed transition-all shadow-soft">
@@ -1578,6 +1582,11 @@
             <label for="wa-cust-note" class="block text-[11px] font-semibold text-deep-sage mb-1">Special Note / Gift Message (Optional)</label>
             <input id="wa-cust-note" type="text" maxlength="140" placeholder="e.g. Happy Birthday note / No bell please" oninput="syncWhatsAppOrderText()" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-deep-sage/15 text-xs text-forest-dark placeholder:text-deep-sage/45 focus:outline-none focus:border-gold" />
           </div>
+
+          <label for="wa-cust-cutlery" class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-cream/80 border border-deep-sage/15 text-xs text-forest-dark cursor-pointer select-none">
+            <input id="wa-cust-cutlery" type="checkbox" onchange="syncWhatsAppOrderText()" class="w-4 h-4 accent-deep-sage rounded" />
+            <span>Need wooden spoons &amp; napkins? <span class="text-sage">(Eco-friendly)</span></span>
+          </label>
         </div>
 
         <div>
@@ -4896,6 +4905,18 @@
       document.getElementById('lightbox-price').textContent = `₹${item.price}`;
       document.getElementById('lightbox-desc').textContent = item.desc;
 
+      const CATEGORY_HIGHLIGHTS = {
+        'Signature Tiramisu Tubs': '100% Eggless • Silky mascarpone cream • Fresh brewed espresso • Best served chilled (within 48 hrs)',
+        'Gooey Fudge Brownies': '100% Eggless • Belgian dark chocolate • No preservatives • Warm 15 sec before eating',
+        'Chilled Tres Leches Tubs': '100% Eggless • Signature three-milk soak • Soft vanilla/cocoa sponge • Keep refrigerated (best within 48 hrs)',
+        'Combos & Dessert Boxes': '100% Eggless • Handcrafted small-batch assortment • Packed in spill-proof chilled boxes',
+        'Add-Ons': '100% Eggless • Fresh small-batch pairing • Sealed in spill-proof mini tubs'
+      };
+      const hlEl = document.getElementById('lightbox-highlights-text');
+      if (hlEl) {
+        hlEl.textContent = item.highlights || CATEGORY_HIGHLIGHTS[item.category] || '100% Eggless • Fresh small-batch handcrafted • Keep refrigerated';
+      }
+
       const badgeEl = document.getElementById('lightbox-badge');
       if (item.outOfStock) {
         badgeEl.textContent = 'Out of Stock';
@@ -5504,6 +5525,8 @@
         `Address: ${address || '[Please add flat / society]'}`
       ];
       if (note) lines.push(`Special Note: ${note}`);
+      const needCutlery = Boolean(document.getElementById('wa-cust-cutlery')?.checked);
+      lines.push(`Cutlery: ${needCutlery ? 'Wooden spoons & napkins please' : 'No cutlery needed'}`);
 
       const msg = lines.join('\n');
       const waBase = CONFIG.whatsappNumber ? `https://wa.me/${CONFIG.whatsappNumber}` : 'https://wa.me/';
