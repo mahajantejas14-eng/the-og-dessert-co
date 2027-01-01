@@ -926,7 +926,7 @@
 
       <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ivory/55">
         <p>© 2026 The OG Dessert Co. All rights reserved.</p>
-        <button id="footer-owner-btn" onclick="openAdminModal()" class="text-ivory/35 hover:text-gold transition-colors">🔐 Owner</button>
+        <button id="footer-owner-btn" type="button" onclick="handleOwnerSecretTap()" class="text-ivory/35 hover:text-gold transition-colors select-none">🔐 Owner</button>
       </div>
     </div>
   </footer>
@@ -2654,6 +2654,24 @@
     function updateOwnerButtonIndicator(signedIn) {
       const footerBtn = document.getElementById('footer-owner-btn');
       if (footerBtn) footerBtn.textContent = signedIn ? '🔐 Owner ●' : '🔐 Owner';
+    }
+
+    let ownerTapCount = 0;
+    let ownerTapResetTimer = null;
+
+    function handleOwnerSecretTap() {
+      ownerTapCount += 1;
+      if (ownerTapResetTimer) clearTimeout(ownerTapResetTimer);
+      if (ownerTapCount >= 4) {
+        ownerTapCount = 0;
+        ownerTapResetTimer = null;
+        openAdminModal();
+        return;
+      }
+      ownerTapResetTimer = setTimeout(() => {
+        ownerTapCount = 0;
+        ownerTapResetTimer = null;
+      }, 2500);
     }
 
     function openAdminModal() {
