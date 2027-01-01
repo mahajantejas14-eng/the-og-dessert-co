@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://theogdessertco.punedessert.workers.dev/sitemap.xml
