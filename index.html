@@ -608,9 +608,28 @@
       width: 100% !important;
     }
     #quick-menu-modal, #cart-backdrop, #admin-modal, #whatsapp-modal, #zomato-modal, #customizer-modal, #lightbox-modal, #review-modal {
-      padding-top: max(1rem, env(safe-area-inset-top));
-      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+      padding-top: max(1rem, env(safe-area-inset-top, 0px));
+      padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
       overscroll-behavior: none;
+    }
+    /* Android 3-button / gesture nav bar & short viewport safety for ALL modal dialogs */
+    #lightbox-modal > div,
+    #quick-menu-modal > div,
+    #admin-modal > div,
+    #customizer-modal > div,
+    #whatsapp-modal > div,
+    #review-modal > div,
+    #zomato-modal > div {
+      max-height: calc(100vh - 2rem);
+      max-height: calc(100dvh - max(2rem, calc(env(safe-area-inset-top, 0px) + env(safe-area-inset-bottom, 0px) + 1.5rem)));
+    }
+    #lightbox-scroll-area {
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+    }
+    #lightbox-footer,
+    #cart-drawer > div:last-child {
+      padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
     }
     #cart-backdrop {
       padding-top: 0;
@@ -1958,38 +1977,40 @@
        PHOTO LIGHTBOX ZOOM MODAL (WITH 1-TAP SHARE)
   ========================================================== -->
   <div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-dark/70 backdrop-blur-sm">
-    <div onclick="event.stopPropagation()" class="bg-ivory rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-gold/35">
-      <div class="relative w-full aspect-square bg-cream">
-        <div id="lightbox-img-wrap" class="w-full h-full img-shimmer"></div>
-        <button onclick="closeLightbox()" aria-label="Close" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-ivory/90 text-forest-dark flex items-center justify-center shadow-soft hover:bg-ivory">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
-        <span id="lightbox-badge" class="hidden absolute top-3 left-3 px-3 py-1 rounded-full bg-forest-dark/90 text-gold text-[11px] font-bold uppercase tracking-wide"></span>
-      </div>
-      <div class="p-6 space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <span class="veg-dot"></span>
-            <span id="lightbox-weight" class="text-xs font-medium text-sage"></span>
+    <div onclick="event.stopPropagation()" class="relative bg-ivory rounded-3xl max-w-md w-full flex flex-col overflow-hidden shadow-2xl border border-gold/35">
+      <button onclick="closeLightbox()" aria-label="Close" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-ivory/90 text-forest-dark flex items-center justify-center shadow-soft hover:bg-ivory">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <div id="lightbox-scroll-area" class="flex-1 min-h-0 overflow-y-auto overscroll-contain">
+        <div class="relative w-full aspect-square max-h-[42dvh] bg-cream overflow-hidden">
+          <div id="lightbox-img-wrap" class="w-full h-full img-shimmer"></div>
+          <span id="lightbox-badge" class="hidden absolute top-3 left-3 px-3 py-1 rounded-full bg-forest-dark/90 text-gold text-[11px] font-bold uppercase tracking-wide"></span>
+        </div>
+        <div class="p-5 sm:p-6 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="veg-dot"></span>
+              <span id="lightbox-weight" class="text-xs font-medium text-sage"></span>
+            </div>
+            <span id="lightbox-price" class="font-serif text-xl font-bold text-forest-dark"></span>
           </div>
-          <span id="lightbox-price" class="font-serif text-xl font-bold text-forest-dark"></span>
+          <h3 id="lightbox-title" class="font-serif text-2xl font-semibold text-forest-dark leading-snug"></h3>
+          <p id="lightbox-desc" class="text-xs sm:text-sm text-deep-sage/80 leading-relaxed"></p>
+          <div id="lightbox-highlights" class="rounded-xl bg-cream/90 border border-gold/25 px-3.5 py-2.5 text-[11px] sm:text-xs text-deep-sage space-y-1">
+            <div class="font-semibold text-forest-dark text-[10px] uppercase tracking-wider">What's Inside &amp; Care</div>
+            <p id="lightbox-highlights-text" class="leading-relaxed"></p>
+          </div>
+          <div id="lightbox-allergens" class="flex flex-wrap gap-1.5 pt-1"></div>
         </div>
-        <h3 id="lightbox-title" class="font-serif text-2xl font-semibold text-forest-dark leading-snug"></h3>
-        <p id="lightbox-desc" class="text-xs sm:text-sm text-deep-sage/80 leading-relaxed"></p>
-        <div id="lightbox-highlights" class="rounded-xl bg-cream/90 border border-gold/25 px-3.5 py-2.5 text-[11px] sm:text-xs text-deep-sage space-y-1">
-          <div class="font-semibold text-forest-dark text-[10px] uppercase tracking-wider">What's Inside &amp; Care</div>
-          <p id="lightbox-highlights-text" class="leading-relaxed"></p>
-        </div>
-        <div id="lightbox-allergens" class="flex flex-wrap gap-1.5 pt-1"></div>
-        <div class="pt-3 flex items-center gap-2.5">
-          <button id="lightbox-add-btn" class="flex-1 py-3.5 rounded-full bg-deep-sage text-ivory text-sm font-semibold hover:bg-forest-dark disabled:opacity-45 disabled:cursor-not-allowed transition-all shadow-soft">
-            Add to Bag
-          </button>
-          <button id="lightbox-share-btn" aria-label="Share this dessert" title="Share this dessert" class="px-4 py-3.5 rounded-full bg-cream border border-gold/55 text-forest-dark hover:bg-gold-light/70 transition-all inline-flex items-center gap-1.5 text-xs font-semibold">
-            <svg class="w-4 h-4 text-deep-sage" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z"/></svg>
-            <span>Share</span>
-          </button>
-        </div>
+      </div>
+      <div id="lightbox-footer" class="shrink-0 px-5 sm:px-6 pt-3 pb-4 bg-ivory border-t border-gold/20 flex items-center gap-2.5">
+        <button id="lightbox-add-btn" class="flex-1 py-3.5 rounded-full bg-deep-sage text-ivory text-sm font-semibold hover:bg-forest-dark disabled:opacity-45 disabled:cursor-not-allowed transition-all shadow-soft">
+          Add to Bag
+        </button>
+        <button id="lightbox-share-btn" aria-label="Share this dessert" title="Share this dessert" class="px-4 py-3.5 rounded-full bg-cream border border-gold/55 text-forest-dark hover:bg-gold-light/70 transition-all inline-flex items-center gap-1.5 text-xs font-semibold">
+          <svg class="w-4 h-4 text-deep-sage" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z"/></svg>
+          <span>Share</span>
+        </button>
       </div>
     </div>
   </div>
@@ -1998,7 +2019,7 @@
        DATE NIGHT BOX CUSTOMIZER MODAL
   ========================================================== -->
   <div id="customizer-modal" onclick="closeCustomizer()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-dark/60 backdrop-blur-sm">
-    <div onclick="event.stopPropagation()" class="bg-ivory rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-gold/30 overflow-hidden">
+    <div onclick="event.stopPropagation()" class="bg-ivory rounded-3xl max-w-2xl w-full max-h-[90dvh] flex flex-col shadow-2xl border border-gold/30 overflow-hidden">
       <div class="px-6 py-5 bg-cream border-b border-deep-sage/10 flex items-center justify-between">
         <div>
           <span id="customizer-base-label" class="text-[11px] font-bold uppercase tracking-widest text-gold">Serves 2 • Base ₹519</span>
@@ -2043,7 +2064,7 @@
        SMART WHATSAPP CHECKOUT MODAL (WITH DELIVERY TIME SLOT PICKER)
   ========================================================== -->
   <div id="whatsapp-modal" onclick="closeWhatsAppModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-dark/60 backdrop-blur-sm">
-    <div onclick="event.stopPropagation()" class="bg-ivory rounded-3xl max-w-md w-full max-h-[92vh] overflow-y-auto p-6 shadow-2xl border border-gold/30 space-y-4">
+    <div onclick="event.stopPropagation()" class="bg-ivory rounded-3xl max-w-md w-full max-h-[92dvh] overflow-y-auto p-6 shadow-2xl border border-gold/30 space-y-4">
       <div class="flex items-center justify-between">
         <div>
           <span id="wa-modal-subtitle" class="text-[10px] font-bold uppercase tracking-widest text-gold">Direct Cloud Kitchen Order</span>
@@ -2193,7 +2214,7 @@
        CUSTOMER "LEAVE A REVIEW" MODAL (MODERATION QUEUE)
   ========================================================== -->
   <div id="review-modal" onclick="closeReviewModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-dark/65 backdrop-blur-sm">
-    <div onclick="event.stopPropagation()" class="bg-ivory rounded-3xl max-w-md w-full max-h-[92vh] overflow-y-auto p-6 shadow-2xl border border-gold/35 space-y-4">
+    <div onclick="event.stopPropagation()" class="bg-ivory rounded-3xl max-w-md w-full max-h-[92dvh] overflow-y-auto p-6 shadow-2xl border border-gold/35 space-y-4">
       <div class="flex items-center justify-between">
         <div>
           <span class="text-[10px] font-bold uppercase tracking-widest text-gold">Share Your Experience</span>
@@ -2281,7 +2302,7 @@
        ZOMATO INFO MODAL
   ========================================================== -->
   <div id="zomato-modal" onclick="closeZomatoModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-dark/60 backdrop-blur-sm">
-    <div onclick="event.stopPropagation()" class="bg-ivory rounded-3xl max-w-md w-full p-6 shadow-2xl border border-gold/30 text-center space-y-4">
+    <div onclick="event.stopPropagation()" class="bg-ivory rounded-3xl max-w-md w-full max-h-[90dvh] overflow-y-auto p-6 shadow-2xl border border-gold/30 text-center space-y-4">
       <div class="w-12 h-12 mx-auto rounded-full bg-red-50 text-red-600 flex items-center justify-center font-serif font-bold text-xl border border-red-200">Z</div>
       <h3 id="zomato-modal-title" class="font-serif text-2xl font-semibold text-forest-dark">Order on Zomato</h3>
       <p id="zomato-modal-text" class="text-sm text-deep-sage/80 leading-relaxed">
@@ -5404,6 +5425,7 @@
     function jumpToCategory(cat) {
       toggleQuickMenu(false);
       // Unlock body.og-modal-open synchronously so MutationObserver doesn't snap scroll back to savedScrollY
+      window.__ogClosingForJump = true;
       if (typeof window.__ogSyncScrollLock === 'function') {
         window.__ogSyncScrollLock();
       }
@@ -6728,18 +6750,62 @@
       ];
       let savedScrollY = 0;
       let isLocked = false;
+      let hasModalHistory = false;
+      let closingFromPopstate = false;
+      let ignoreNextPopstate = false;
+
+      // Topmost-first close order for Android Back button / swipe-back gesture
+      const CLOSE_ORDER = [
+        ['lightbox-modal', () => typeof closeLightbox === 'function' && closeLightbox()],
+        ['whatsapp-modal', () => typeof closeWhatsAppModal === 'function' && closeWhatsAppModal()],
+        ['customizer-modal', () => typeof closeCustomizer === 'function' && closeCustomizer()],
+        ['review-modal', () => typeof closeReviewModal === 'function' && closeReviewModal()],
+        ['zomato-modal', () => typeof closeZomatoModal === 'function' && closeZomatoModal()],
+        ['admin-modal', () => typeof closeAdminModal === 'function' && closeAdminModal()],
+        ['quick-menu-modal', () => typeof toggleQuickMenu === 'function' && toggleQuickMenu(false)],
+        ['cart-drawer', () => typeof toggleCart === 'function' && toggleCart(false)],
+        ['mobile-menu', () => {
+          const mm = document.getElementById('mobile-menu');
+          if (mm) mm.classList.add('hidden');
+        }]
+      ];
+
+      function isOverlayOpenById(id) {
+        const el = document.getElementById(id);
+        if (!el) return false;
+        return id === 'cart-drawer'
+          ? !el.classList.contains('translate-x-full')
+          : !el.classList.contains('hidden');
+      }
 
       function isAnyModalOpen() {
         for (let i = 0; i < MODAL_IDS.length; i++) {
-          const el = document.getElementById(MODAL_IDS[i]);
-          if (!el) continue;
-          if (MODAL_IDS[i] === 'cart-drawer') {
-            if (!el.classList.contains('translate-x-full')) return true;
-          } else {
-            if (!el.classList.contains('hidden')) return true;
-          }
+          if (isOverlayOpenById(MODAL_IDS[i])) return true;
         }
         return false;
+      }
+
+      function pushModalHistorySentinel() {
+        if (hasModalHistory || !window.history || typeof window.history.pushState !== 'function') return;
+        try {
+          window.history.pushState({ ogOverlayOpen: true }, '', window.location.href);
+          hasModalHistory = true;
+        } catch (e) {}
+      }
+
+      function popModalHistorySentinel(deferForJump) {
+        if (!hasModalHistory || closingFromPopstate || !window.history || typeof window.history.back !== 'function') return;
+        hasModalHistory = false;
+        const doPop = () => {
+          if (isAnyModalOpen()) return;
+          ignoreNextPopstate = true;
+          try { window.history.back(); } catch (e) { ignoreNextPopstate = false; }
+        };
+        if (deferForJump) {
+          setTimeout(doPop, 450);
+        } else {
+          doPop();
+        }
       }
 
       function syncBodyScrollLock() {
@@ -6749,6 +6815,7 @@
           document.body.style.top = (-savedScrollY) + 'px';
           document.body.classList.add('og-modal-open');
           isLocked = true;
+          pushModalHistorySentinel();
         } else if (!shouldLock && isLocked) {
           document.body.classList.remove('og-modal-open');
           document.body.style.top = '';
@@ -6758,8 +6825,40 @@
           window.scrollTo(0, savedScrollY);
           htmlEl.style.scrollBehavior = prevBehavior;
           isLocked = false;
+          const deferForJump = Boolean(window.__ogClosingForJump);
+          window.__ogClosingForJump = false;
+          popModalHistorySentinel(deferForJump);
         }
       }
+
+      window.addEventListener('popstate', () => {
+        if (ignoreNextPopstate) {
+          ignoreNextPopstate = false;
+          return;
+        }
+        if (!isAnyModalOpen()) {
+          hasModalHistory = false;
+          return;
+        }
+        closingFromPopstate = true;
+        try {
+          for (let i = 0; i < CLOSE_ORDER.length; i++) {
+            const [id, closeFn] = CLOSE_ORDER[i];
+            if (isOverlayOpenById(id)) {
+              closeFn();
+              break;
+            }
+          }
+        } finally {
+          closingFromPopstate = false;
+        }
+        hasModalHistory = false;
+        syncBodyScrollLock();
+        // If another modal is still open underneath (e.g. cart beneath checkout), re-arm Back button
+        if (isAnyModalOpen()) {
+          pushModalHistorySentinel();
+        }
+      });
 
       window.__ogSyncScrollLock = syncBodyScrollLock;
       if (typeof MutationObserver === 'function') {
