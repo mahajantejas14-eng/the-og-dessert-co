@@ -105,23 +105,23 @@
     "addon-choco-dip": {
       "price": 39,
       "outOfStock": false,
-      "dailyStock": 10
+      "dailyStock": 9
     },
     "addon-nutella-dip": {
       "price": 59,
       "outOfStock": false,
-      "dailyStock": 10
+      "dailyStock": 9
     },
     "addon-crumble": {
       "price": 39,
       "outOfStock": false,
-      "dailyStock": 10
+      "dailyStock": 9
     }
   },
   "customItems": [],
   "storeSettings": {
     "isOpen": true,
-    "forceOpen": true,
+    "forceOpen": false,
     "closedMessage": "Kitchen Closed Today • Back Soon",
     "zomatoUrl": "",
     "instagramUrl": "",
