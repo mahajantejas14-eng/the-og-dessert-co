@@ -35,12 +35,12 @@
     "tiramisu-classic": {
       "price": 249,
       "outOfStock": false,
-      "dailyStock": 2
+      "dailyStock": 4
     },
     "tiramisu-hazelnut": {
       "price": 279,
       "outOfStock": false,
-      "dailyStock": 2
+      "dailyStock": 10
     },
     "tiramisu-biscoff": {
       "price": 299,
@@ -50,27 +50,27 @@
     "brownie-dark": {
       "price": 149,
       "outOfStock": false,
-      "dailyStock": 1
+      "dailyStock": 10
     },
     "brownie-walnut": {
       "price": 169,
       "outOfStock": false,
-      "dailyStock": 9
+      "dailyStock": 6
     },
     "brownie-nutella": {
       "price": 189,
       "outOfStock": false,
-      "dailyStock": 9
+      "dailyStock": 4
     },
     "brownie-biscoff": {
       "price": 199,
       "outOfStock": false,
-      "dailyStock": 9
+      "dailyStock": 1
     },
     "tres-classic": {
       "price": 229,
       "outOfStock": false,
-      "dailyStock": 9
+      "dailyStock": 3
     },
     "tres-rose": {
       "price": 259,
