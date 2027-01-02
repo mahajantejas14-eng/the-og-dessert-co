@@ -126,7 +126,7 @@
     "zomatoUrl": "",
     "instagramUrl": "",
     "fssaiNumber": "215XXXXXXXXXXX",
-    "googleReviewUrl": "",
+    "googleReviewUrl": "https://g.page/r/CV-0Uh0AoP0OECE/review",
     "reviewsEndpoint": "https://script.google.com/macros/s/AKfycbw-u5eT5FLMVWij1FH_L7SDVNja_9CUVs6uiwzp3l3K0LE5q7io4qS4gBnlg3gKUzd0WA/exec"
   },
   "reviews": [
@@ -158,5 +158,24 @@
       "createdAt": "2026-12-10T15:00:00Z"
     }
   ],
-  "pendingReviews": []
+  "pendingReviews": [
+    {
+      "id": "rev-1798884273367",
+      "name": "Thanks",
+      "area": "Pimple Saudagar",
+      "rating": 5,
+      "ordered": "The OG Classic Tiramisu",
+      "quote": "Thanks",
+      "createdAt": "2027-01-02T10:04:33.367Z"
+    },
+    {
+      "id": "rev-1798885199251",
+      "name": "Tejas Mahajan",
+      "area": "Pimple Saudagar",
+      "rating": 5,
+      "ordered": "The OG Classic Tiramisu",
+      "quote": "Test 2",
+      "createdAt": "2027-01-02T10:19:59.252Z"
+    }
+  ]
 }
