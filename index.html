@@ -5403,15 +5403,28 @@
 
     function jumpToCategory(cat) {
       toggleQuickMenu(false);
+      // Unlock body.og-modal-open synchronously so MutationObserver doesn't snap scroll back to savedScrollY
+      if (typeof window.__ogSyncScrollLock === 'function') {
+        window.__ogSyncScrollLock();
+      }
       if (activeCategory !== 'All' && activeCategory !== cat) {
         activeCategory = 'All';
         renderCategoryPills();
         renderMenu();
       }
-      const target = document.getElementById(slugifyCat(cat));
-      if (target) {
-        const y = target.getBoundingClientRect().top + window.scrollY - 140;
+      const doScroll = () => {
+        const target = document.getElementById(slugifyCat(cat));
+        if (!target) return;
+        const headerEl = document.querySelector('header');
+        const offset = (headerEl ? headerEl.getBoundingClientRect().height : 80) + 20;
+        const currentY = window.scrollY || window.pageYOffset || 0;
+        const y = Math.max(0, target.getBoundingClientRect().top + currentY - offset);
         window.scrollTo({ top: y, behavior: 'smooth' });
+      };
+      if (typeof requestAnimationFrame === 'function') {
+        requestAnimationFrame(() => requestAnimationFrame(doScroll));
+      } else {
+        setTimeout(doScroll, 20);
       }
     }
 
@@ -6748,6 +6761,7 @@
         }
       }
 
+      window.__ogSyncScrollLock = syncBodyScrollLock;
       if (typeof MutationObserver === 'function') {
         const observer = new MutationObserver(syncBodyScrollLock);
         MODAL_IDS.forEach((id) => {
