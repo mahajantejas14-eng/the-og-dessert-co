@@ -120,7 +120,7 @@
   },
   "customItems": [],
   "storeSettings": {
-    "isOpen": false,
+    "isOpen": true,
     "forceOpen": false,
     "closedMessage": "Kitchen Closed Today • Back Soon",
     "zomatoUrl": "",
