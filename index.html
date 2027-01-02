@@ -2281,7 +2281,7 @@
         <div class="w-12 h-12 mx-auto rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center text-xl">✓</div>
         <h4 class="font-serif text-xl font-semibold text-forest-dark">Thank You for Your Review!</h4>
         <p id="customer-review-success-msg" class="text-xs text-deep-sage/80 leading-relaxed">
-          Your feedback has been sent to our admin portal for approval. Once approved, it will go live on the website automatically.
+          Thank you! Your review has been received and will appear live on our website shortly after a quick authenticity &amp; spam check.
         </p>
         <div class="pt-2 flex flex-col gap-2">
           <a id="rev-whatsapp-notify-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-full bg-deep-sage text-ivory text-xs font-semibold hover:bg-forest-dark transition-all shadow-soft">
@@ -5235,8 +5235,8 @@
       const successMsg = document.getElementById('customer-review-success-msg');
       if (successMsg) {
         successMsg.textContent = sentRemote
-          ? 'Your review has been submitted to our admin inbox for approval. Once approved, it will appear live on the website automatically.'
-          : 'Your review is saved for approval! Tap below to also send a copy on WhatsApp so our kitchen can approve and publish it right away.';
+          ? 'Your review has been received and will appear live on our website shortly after a quick authenticity & spam check.'
+          : 'Your review is saved! Tap below to send a copy on WhatsApp so our team can verify and publish it right away.';
       }
 
       document.getElementById('customer-review-form').classList.add('hidden');
