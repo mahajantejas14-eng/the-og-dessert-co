@@ -121,7 +121,7 @@
   "customItems": [],
   "storeSettings": {
     "isOpen": true,
-    "forceOpen": false,
+    "forceOpen": true,
     "closedMessage": "Kitchen Closed Today • Back Soon",
     "zomatoUrl": "",
     "instagramUrl": "",
