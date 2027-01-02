@@ -2227,6 +2227,10 @@
 
       <!-- Form View -->
       <form id="customer-review-form" onsubmit="submitCustomerReview(event)" class="space-y-3.5">
+        <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
+          <label for="rev-cust-website">Website</label>
+          <input id="rev-cust-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
         <div>
           <label class="block text-[11px] font-semibold text-deep-sage mb-1.5">Your Rating</label>
           <div id="review-star-picker" class="inline-flex items-center gap-1.5">
@@ -5174,6 +5178,20 @@
 
     async function submitCustomerReview(event) {
       event.preventDefault();
+      // Silent honeypot trap: bots auto-fill hidden fields; real users never see it
+      const hpField = (document.getElementById('rev-cust-website')?.value || '').trim();
+      if (hpField) {
+        showToast('Thank you for your feedback!');
+        return;
+      }
+      // 60-second cooldown to prevent rapid-fire spam submissions
+      try {
+        const lastTs = Number(localStorage.getItem('og_last_review_ts') || 0);
+        if (lastTs && (Date.now() - lastTs) < 60000) {
+          showToast('Please wait a minute before submitting another review.');
+          return;
+        }
+      } catch (e) {}
       const name = (document.getElementById('rev-cust-name')?.value || '').trim().slice(0, 50);
       const area = (document.getElementById('rev-cust-area')?.value || 'Pimple Saudagar').trim().slice(0, 40);
       const ordered = (document.getElementById('rev-cust-ordered')?.value || 'The OG Dessert Co').trim().slice(0, 60);
@@ -5243,6 +5261,7 @@
       document.getElementById('customer-review-success').classList.remove('hidden');
       submitBtn.disabled = false;
       submitBtn.textContent = 'Submit Review for Approval';
+      try { localStorage.setItem('og_last_review_ts', String(Date.now())); } catch (e) {}
       trackEvent('submit_review', { rating: selectedCustomerRating });
       showToast('Review submitted for approval!');
     }
@@ -7078,6 +7097,25 @@
       if (cartBackdrop) {
         cartBackdrop.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
       }
+
+      // Anti-clickjacking safeguard (in addition to X-Frame-Options & CSP frame-ancestors in _headers)
+      try {
+        if (window.top !== window.self) {
+          window.top.location = window.self.location.href;
+        }
+      } catch (e) {}
+
+      // Gentle protection on dessert photos only (preserves text/coupon copy, SEO & accessibility)
+      document.addEventListener('contextmenu', (e) => {
+        if (e.target && e.target.tagName === 'IMG') {
+          e.preventDefault();
+        }
+      });
+      document.addEventListener('dragstart', (e) => {
+        if (e.target && e.target.tagName === 'IMG') {
+          e.preventDefault();
+        }
+      });
 
       // Sync initial state on load
       syncBodyScrollLock();
